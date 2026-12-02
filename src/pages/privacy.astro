@@ -1,0 +1,123 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BIZ, LINKS } from '../consts';
+const toc: [string, string][] = [
+  ['who', 'Who we are'], ['collect', 'What we collect'], ['use', 'How we use it'], ['gdpr', 'Legal basis (GDPR)'],
+  ['sharing', 'Sharing'], ['retention', 'Retention'], ['rights', 'Your rights'], ['cookies', 'Cookies'],
+  ['security', 'Security'], ['transfers', 'International transfers'], ['children', 'Children'], ['changes', 'Changes'], ['contact', 'Contact'],
+];
+---
+<Legal title="Privacy Policy" path="/privacy" description="How MsgCRM (RadhaMadhav WebStore LLP) collects, uses and protects your personal data." intro="We collect only what we need to run MsgCRM, we never sell your data, and you stay in control of it." toc={toc}>
+  <div class="note"><p><strong>In short:</strong> MsgCRM is operated by {BIZ.legalName}. We collect the data needed to provide the service, protect it with industry-standard security, never sell it to third parties, and you can access, correct or delete it at any time.</p></div>
+
+  <h2 id="who">1. Who we are</h2>
+  <p>MsgCRM is a product of {BIZ.brand} ({BIZ.legalName}), a business registered in India with its address at {BIZ.address}. We run this website at <a href={BIZ.site}>msgcrm.in</a> and the MsgCRM application at <a href={LINKS.login}>msg.msgcrm.in</a>.</p>
+  <p>For any privacy question, email <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a> or call <a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a>.</p>
+
+  <h2 id="collect">2. Information we collect</h2>
+  <h3>2.1 Information you give us</h3>
+  <ul>
+    <li><strong>Account details:</strong> your name, email address, phone number, business name and password when you sign up.</li>
+    <li><strong>Billing details:</strong> payments are handled by Razorpay. We do not store your full card details on our servers.</li>
+    <li><strong>Communications:</strong> messages, emails and support tickets you send us.</li>
+    <li><strong>Business data:</strong> WhatsApp contacts, message templates, campaigns, CRM records and anything else you upload or create in MsgCRM.</li>
+  </ul>
+  <h3>2.2 Information collected automatically</h3>
+  <ul>
+    <li><strong>Usage data:</strong> pages and features you use, clicks, session length and similar interaction data.</li>
+    <li><strong>Device data:</strong> IP address, browser, operating system, screen resolution and device identifiers.</li>
+    <li><strong>Cookies and tokens:</strong> session, authentication and preference cookies (see section 8).</li>
+    <li><strong>Logs:</strong> server access logs with timestamps, requested URLs and status codes.</li>
+  </ul>
+  <h3>2.3 Information from third parties</h3>
+  <ul>
+    <li>Data from services you connect and authorise, such as Facebook Lead Ads, Google Sheets or the WhatsApp Business API.</li>
+    <li>Basic profile information from Google or Facebook if you sign in with them.</li>
+  </ul>
+
+  <h2 id="use">3. How we use your information</h2>
+  <ul>
+    <li><strong>To provide the service:</strong> create and run your account, process payments and deliver features such as chatbots, CRM, campaigns and analytics.</li>
+    <li><strong>To support you:</strong> answer questions, troubleshoot problems and give technical help.</li>
+    <li><strong>To improve MsgCRM:</strong> understand how features are used, fix bugs and build new ones.</li>
+    <li><strong>To keep things secure:</strong> detect suspicious activity and prevent fraud and unauthorised access.</li>
+    <li><strong>To meet legal duties:</strong> comply with Indian law, the GDPR and other rules that apply.</li>
+    <li><strong>To keep you informed:</strong> product updates and offers, only with your consent. You can unsubscribe at any time.</li>
+    <li><strong>For billing:</strong> process payments, issue invoices and manage subscriptions.</li>
+  </ul>
+
+  <h2 id="gdpr">4. Legal basis for processing (GDPR)</h2>
+  <p>If you are in the European Economic Area, we rely on these legal bases:</p>
+  <ul>
+    <li><strong>Contract:</strong> processing needed to provide the service under our <a href="/terms">Terms of Service</a>.</li>
+    <li><strong>Legitimate interests:</strong> security monitoring, fraud prevention and product improvement.</li>
+    <li><strong>Consent:</strong> marketing emails and optional analytics. You can withdraw consent at any time.</li>
+    <li><strong>Legal obligation:</strong> where the law or a court order requires it.</li>
+  </ul>
+
+  <h2 id="sharing">5. Sharing your data</h2>
+  <p>We do not sell your personal data. We share it only in these cases:</p>
+  <ul>
+    <li><strong>Service providers</strong> who help us run MsgCRM, such as Razorpay (payments), our cloud hosting providers and OpenAI (AI features). They are bound by data processing agreements.</li>
+    <li><strong>WhatsApp / Meta:</strong> data needed to send messages through the official WhatsApp Business API is shared with Meta Platforms, Inc. under Meta’s privacy policy.</li>
+    <li><strong>Legal requirements:</strong> where Indian law, a court order or a government authority requires it, or to protect rights and safety.</li>
+    <li><strong>Business transfers:</strong> if we merge, are acquired or sell assets, your data may transfer with appropriate safeguards.</li>
+  </ul>
+
+  <h2 id="retention">6. How long we keep data</h2>
+  <ul>
+    <li><strong>Account data:</strong> while your account is active, plus 90 days after cancellation.</li>
+    <li><strong>Billing records:</strong> 7 years, as required under Indian GST law.</li>
+    <li><strong>Support communications:</strong> 2 years.</li>
+    <li><strong>Marketing data:</strong> until you unsubscribe or ask us to delete it.</li>
+  </ul>
+  <p>When we no longer need data, we delete or anonymise it securely.</p>
+
+  <h2 id="rights">7. Your rights</h2>
+  <p>Depending on where you live, you can ask us to:</p>
+  <ul>
+    <li>give you a copy of the personal data we hold about you;</li>
+    <li>correct data that is wrong or incomplete;</li>
+    <li>delete your personal data;</li>
+    <li>send your data to you in a machine-readable format;</li>
+    <li>limit how we process your data, or stop processing based on legitimate interests or for direct marketing;</li>
+    <li>withdraw any consent you have given.</li>
+  </ul>
+  <p>Email <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a> to make a request. We reply within 30 days.</p>
+
+  <h2 id="cookies">8. Cookies</h2>
+  <ul>
+    <li><strong>Essential cookies</strong> keep you logged in and protect forms (CSRF). They cannot be turned off.</li>
+    <li><strong>Analytics cookies</strong> (Google Analytics) help us understand how the platform is used. You can opt out in your browser.</li>
+    <li><strong>Preference cookies</strong> remember your language, theme and display settings.</li>
+    <li><strong>Marketing cookies</strong> measure our ads, and are used only with your consent.</li>
+  </ul>
+  <p>You can manage cookies in your browser settings. Blocking essential cookies may stop parts of the platform from working.</p>
+
+  <h2 id="security">9. Security</h2>
+  <ul>
+    <li>TLS 1.3 encryption for data in transit and AES-256 encryption for data at rest</li>
+    <li>Regular security audits and penetration testing</li>
+    <li>Multi-factor authentication available on all accounts</li>
+    <li>Role-based access controls inside the platform</li>
+    <li>Daily automated, encrypted backups</li>
+    <li>Round-the-clock monitoring for suspicious activity</li>
+  </ul>
+
+  <h2 id="transfers">10. International data transfers</h2>
+  <p>MsgCRM mainly stores data on servers in India. Where data is transferred abroad, for example to OpenAI servers in the United States for AI features, we use safeguards such as Standard Contractual Clauses and GDPR-compliant data processing agreements.</p>
+
+  <h2 id="children">11. Children’s privacy</h2>
+  <p>MsgCRM is not meant for anyone under 18, and we do not knowingly collect data from minors. If you think we have, contact us and we will delete it promptly.</p>
+
+  <h2 id="changes">12. Changes to this policy</h2>
+  <p>We may update this policy from time to time. For significant changes, we will notify you by email or with a clear notice on the platform at least 2 days before they take effect. Using MsgCRM after that date means you accept the updated policy.</p>
+
+  <h2 id="contact">13. Contact us</h2>
+  <p>
+    Email: <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
+    Phone: <a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a><br />
+    WhatsApp: <a href={BIZ.whatsapp}>Chat with us</a><br />
+    Address: {BIZ.legalName}, {BIZ.address}
+  </p>
+</Legal>

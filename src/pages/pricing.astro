@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Pricing from '../components/Pricing.astro';
+import Cta from '../components/Cta.astro';
+import { TRIAL_DAYS, BIZ } from '../consts';
+const faqs = [
+  ['Is there a free trial?', `Yes. Every new business gets one ${TRIAL_DAYS}-day free trial with full access to Business plan features. No credit card is needed.`],
+  ['Can I switch plans later?', 'Yes. Upgrade or downgrade from your dashboard at any time. Changes apply from your next billing cycle.'],
+  ['How can I pay?', 'Cards, UPI, net banking and wallets through Razorpay. Corporate billing is available for larger teams.'],
+  ['Is there a contract or lock-in?', 'No. Choose monthly or annual billing and cancel any time before your next renewal.'],
+  ['Do you offer refunds?', 'Subscription payments are non-refundable, which is why we offer a free trial first. See our Refund Policy for the exceptions.'],
+  ['Are WhatsApp conversation charges included?', 'Meta charges for some WhatsApp Business API conversations separately. Those charges are billed by Meta and are not part of your MsgCRM plan.'],
+];
+---
+<Base title="Pricing" description={`MsgCRM pricing: Business at ₹799/month and Premium at ₹999/month, or save 20% with annual billing. ${TRIAL_DAYS}-day free trial, no credit card.`} path="/pricing">
+  <section class="page-hero">
+    <div class="wrap center">
+      <span class="eyebrow">Pricing</span>
+      <h1>Simple, honest pricing</h1>
+      <p class="lead">Start free, then pick the plan that fits. No hidden fees and no lock-in.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap"><Pricing /></div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="center"><h2>Pricing questions</h2><p class="lead">Still unsure? Message us on <a href={BIZ.whatsapp}>WhatsApp</a> or call {BIZ.phone}.</p></div>
+      <div class="faq" style="margin-top:28px">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { BIZ, LINKS } from '../consts';
+
+interface Props { title: string; description: string; path: string; noindex?: boolean }
+const { title, description, path, noindex = false } = Astro.props;
+const canonical = `${BIZ.site}${path}`;
+const fullTitle = path === '/' ? title : `${title} | MsgCRM`;
+const nav = [
+  { href: '/#features', label: 'Features' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: LINKS.docs, label: 'Docs' },
+  { href: LINKS.support, label: 'Support' },
+  { href: '/contact', label: 'Contact' },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0A1F1A" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MsgCRM" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${BIZ.site}/og.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="/" aria-label="MsgCRM home"><img src="/brand/msgcrm-logo.svg" alt="MsgCRM" width="150" height="30" /></a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost login" href={LINKS.login}>Log in</a>
+        <a class="btn btn-primary signup" href={LINKS.signup}>Start free trial</a>
+        <button class="menu-btn" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><Icon name="menu" size={24} /></button>
+      </div>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="/brand/msgcrm-logo-dark.svg" alt="MsgCRM" width="150" height="30" />
+          <p>WhatsApp-first CRM and automation for growing businesses.</p>
+          <p>
+            <a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a><br />
+            <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
+            {BIZ.address}
+          </p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href={LINKS.apk}>Android app</a></li>
+            <li><a href={LINKS.signup}>Start free trial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href={LINKS.docs}>Documentation</a></li>
+            <li><a href={LINKS.support}>Support portal</a></li>
+            <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/refund-policy">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© {year} MsgCRM by {BIZ.brand} ({BIZ.legalName}).</span>
+        <span>Made in Thane, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const links = document.getElementById('nav-links');
+    btn?.addEventListener('click', () => {
+      const open = links?.classList.toggle('open') ?? false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Pricing from '../components/Pricing.astro';
+import Cta from '../components/Cta.astro';
+import { LINKS, BIZ, TRIAL_DAYS } from '../consts';
+
+const features = [
+  ['chat', 'Multi-number WhatsApp', 'Connect several numbers and run every team inbox from one dashboard.'],
+  ['bot', 'AI chatbot', 'Bots powered by OpenAI and Gemini answer customers around the clock.'],
+  ['flow', 'Visual bot builder', 'Drag and drop flows with triggers, conditions and hand-offs. No code.'],
+  ['megaphone', 'Bulk campaigns', 'Send to thousands with scheduling, timers and smart routing.'],
+  ['inbox', 'Live chat & agents', 'Shared inbox with agent assignment, notes and real-time replies.'],
+  ['kanban', 'CRM pipeline', 'Track leads and deals on a Kanban board with tags and stages.'],
+  ['receipt', 'Invoices & payments', 'Create invoices, send them on WhatsApp and collect via Razorpay.'],
+  ['phone', 'Call responder', 'Handle WhatsApp calls with auto-responses and IVR-style flows.'],
+  ['template', 'Template builder', 'Rich templates with media, buttons, lists, carousels and polls.'],
+  ['zap', 'Auto responder', 'Keyword replies with media and buttons, live in minutes.'],
+  ['sheet', 'Google Sheets sync', 'Two-way sync of contacts and leads with your spreadsheets.'],
+  ['users', 'Facebook lead sync', 'New Facebook Lead Ads go straight into your CRM.'],
+  ['form', 'WhatsApp forms', 'Collect details through a guided WhatsApp conversation.'],
+  ['link', 'Short links', 'Trackable short links with click analytics.'],
+  ['chart', 'Analytics', 'Delivery, engagement and campaign reports in real time.'],
+  ['code', 'API & webhooks', 'REST API and webhooks to plug MsgCRM into your own stack.'],
+];
+const integrations = ['WhatsApp', 'Instagram', 'Facebook', 'Telegram', 'Google Sheets', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini'];
+const faqs = [
+  ['Can I connect more than one WhatsApp number?', 'Yes. Business includes 6 connected accounts and Premium includes 20, all managed from one dashboard.'],
+  ['Do I need technical skills to build a chatbot?', 'No. The visual bot builder is drag and drop. Most people have a working bot within a few minutes.'],
+  ['Does MsgCRM use the official WhatsApp API?', 'Yes. MsgCRM works with the official WhatsApp Business (Meta Cloud) API. You remain responsible for following Meta’s messaging policies.'],
+  ['What happens when my free trial ends?', `Your ${TRIAL_DAYS}-day trial does not charge you automatically. Pick a plan to keep going and your data and settings stay as they are.`],
+  ['Can my team share one account?', 'Yes. Add agents, managers and admins with role-based permissions and work from a shared inbox.'],
+  ['Is there a mobile app?', 'Yes. Android users can install our app. On iPhone and iPad, MsgCRM works in any modern browser.'],
+];
+---
+<Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM and automation platform: AI chatbots, bulk campaigns, shared inbox, CRM pipeline, invoicing and more in one dashboard." path="/">
+  <style>
+    .hero { background: radial-gradient(1200px 500px at 80% -10%, rgba(142,229,0,.18), transparent 60%), linear-gradient(180deg, #f4f8f5, #fff); padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 18px; }
+    .ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; padding: 0; margin: 0; list-style: none; }
+    .ticks li::before { content: '✓'; color: var(--green); font-weight: 700; margin-right: 6px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; font-size: .85rem; margin-bottom: 20px; }
+    .pill b { background: var(--deep); color: var(--lime); border-radius: 999px; padding: 3px 9px; font-size: .72rem; }
+    .phone { width: min(360px, 100%); margin-inline: auto; background: var(--deep); border-radius: 36px; padding: 12px; box-shadow: 0 30px 80px rgba(10,31,26,.25); }
+    .screen { background: #efeae2; border-radius: 26px; overflow: hidden; }
+    .chat-top { background: #075e54; color: #fff; display: flex; gap: 10px; align-items: center; padding: 14px 16px; }
+    .chat-top img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 4px; }
+    .chat-top small { display: block; opacity: .8; font-size: .72rem; }
+    .msgs { padding: 16px 12px 20px; display: grid; gap: 8px; font-size: .86rem; }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 10px; box-shadow: 0 1px 1px rgba(0,0,0,.08); line-height: 1.4; }
+    .msg.in { background: #fff; justify-self: start; border-top-left-radius: 2px; }
+    .msg.out { background: #d9fdd3; justify-self: end; border-top-right-radius: 2px; }
+    .msg .btns { display: grid; gap: 4px; margin-top: 8px; }
+    .msg .btns span { text-align: center; color: #027eb5; border-top: 1px solid #eee; padding-top: 6px; font-weight: 500; }
+    .tag { justify-self: center; background: #fff; color: var(--green); font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; counter-reset: s; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+    .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--deep); color: var(--lime); font: 700 1rem var(--font-head); }
+    .steps p { margin: 0; color: var(--muted); }
+    .flow { display: grid; gap: 10px; }
+    .node { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow); }
+    .node .icon { margin: 0; flex: none; }
+    .node small { display: block; color: var(--muted); }
+    .connector { width: 2px; height: 18px; background: var(--line); margin-left: 36px; }
+    .logos { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+    .logos span { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .92rem; }
+    .help .card { display: flex; flex-direction: column; }
+    .help .card a { margin-top: 16px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  </style>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><b>NEW</b> AI chatbot, campaign timers & smart routing</span>
+        <h1>Run your business on <em>WhatsApp</em>, on autopilot.</h1>
+        <p class="lead">MsgCRM puts your WhatsApp chats, AI chatbots, bulk campaigns, CRM pipeline and invoices in one dashboard, so your team can reply faster and close more deals.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={LINKS.signup}>Start {TRIAL_DAYS}-day free trial <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost" href="/pricing">See pricing</a>
+        </div>
+        <ul class="ticks">
+          <li>No credit card</li><li>Official WhatsApp API</li><li>Cancel anytime</li>
+        </ul>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="chat-top"><img src="/favicon.svg" alt="" /><div><strong>MsgCRM Assistant</strong><small>online · AI bot</small></div></div>
+          <div class="msgs">
+            <div class="msg out">Hi, what are your plans?</div>
+            <div class="msg in">Hi! 👋 We have two plans, Business (₹799/mo) and Premium (₹999/mo). Both include the AI chatbot, bulk campaigns and CRM.
+              <div class="btns"><span>Start free trial</span><span>Talk to sales</span></div>
+            </div>
+            <div class="msg out">Talk to sales</div>
+            <div class="tag">Lead tagged “Hot” · assigned to Priya</div>
+            <div class="msg in">Connecting you with Priya from our team now.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Everything in one place</span>
+        <h2>50+ modules, one dashboard</h2>
+        <p class="lead">From the first message to the paid invoice, every tool your team needs is built in.</p>
+      </div>
+      <div class="grid grid-4" style="margin-top:40px">
+        {features.map(([icon, t, d]) => (
+          <div class="card"><div class="icon"><Icon name={icon} /></div><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Automation</span>
+        <h2>Build flows without writing code</h2>
+        <p class="lead">Connect WhatsApp, AI and your CRM in a visual builder. Set it up once and let it work every hour of the day.</p>
+        <ol class="steps">
+          <li><div><h3>Pick a trigger</h3><p>An incoming message, a new lead, a keyword or a schedule.</p></div></li>
+          <li><div><h3>Let AI decide</h3><p>OpenAI or Gemini reads the message, qualifies the lead and picks the next step.</p></div></li>
+          <li><div><h3>Act automatically</h3><p>Send templates, media and buttons, tag the contact and hand off to the right agent.</p></div></li>
+        </ol>
+      </div>
+      <div class="flow" aria-hidden="true">
+        <div class="node"><div class="icon"><Icon name="zap" /></div><div><strong>New WhatsApp message</strong><small>Keyword matched: “pricing”</small></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="icon"><Icon name="sparkles" /></div><div><strong>AI decision</strong><small>Is this a qualified lead?</small></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="icon"><Icon name="template" /></div><div><strong>Send pricing template</strong><small>With buttons and catalogue</small></div></div>
+        <div class="connector"></div>
+        <div class="node"><div class="icon"><Icon name="kanban" /></div><div><strong>Add to CRM pipeline</strong><small>Tag “Hot lead” · assign agent</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="grid" style="gap:14px">
+        <div class="card"><div class="icon"><Icon name="bot" /></div><h3>Remembers the conversation</h3><p>Context memory means the bot follows the thread like a human agent would.</p></div>
+        <div class="card"><div class="icon"><Icon name="cart" /></div><h3>Catalogue, cart and orders</h3><p>Customers browse products, add to cart and order without leaving WhatsApp.</p></div>
+        <div class="card"><div class="icon"><Icon name="users" /></div><h3>Smooth human hand-off</h3><p>Tricky questions go to the right agent, who gets notified straight away.</p></div>
+      </div>
+      <div>
+        <span class="eyebrow">AI chatbots</span>
+        <h2>Chatbots that qualify leads and close deals</h2>
+        <p class="lead">Answer questions, send product cards and book follow-ups automatically, and bring in a person only when it matters.</p>
+        <a class="btn btn-primary" href={LINKS.signup} style="margin-top:12px">Try the AI chatbot</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap center">
+      <span class="eyebrow">Integrations</span>
+      <h2>Works with the tools you already use</h2>
+      <div class="logos">{integrations.map((i) => <span>{i}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple plans, no surprises</h2>
+      <p class="lead">Start with a free trial and choose monthly or annual billing when you are ready.</p>
+      <Pricing />
+    </div>
+  </section>
+
+  <section class="section soft help">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">We’ve got your back</span><h2>Help whenever you need it</h2></div>
+      <div class="grid grid-3" style="margin-top:36px">
+        <div class="card"><div class="icon"><Icon name="life" /></div><h3>Support portal</h3><p>Raise a ticket with secure OTP login and get status updates on WhatsApp.</p><a href={LINKS.support}>Open support portal <Icon name="arrow" size={16} /></a></div>
+        <div class="card"><div class="icon"><Icon name="book" /></div><h3>Documentation</h3><p>Step-by-step guides for every module, from connecting a number to the API.</p><a href={LINKS.docs}>Read the docs <Icon name="arrow" size={16} /></a></div>
+        <div class="card"><div class="icon"><Icon name="android" /></div><h3>Android app</h3><p>Manage chats and leads from your phone. On iPhone, use any browser.</p><a href={LINKS.apk}>Download the app <Icon name="arrow" size={16} /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+      <div class="faq" style="margin-top:32px">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

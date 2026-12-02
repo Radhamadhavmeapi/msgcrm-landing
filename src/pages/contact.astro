@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { BIZ, LINKS } from '../consts';
+---
+<Base title="Contact us" description="Contact MsgCRM by WhatsApp, phone or email. Our team replies Mon–Sat, 9 AM – 7 PM IST." path="/contact">
+  <style>
+    .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+    .channels { display: grid; gap: 14px; }
+    .channels .card { display: flex; gap: 14px; align-items: flex-start; }
+    .channels .icon { margin: 0; flex: none; }
+    .channels h3 { margin-bottom: 2px; }
+    .channels a { font-weight: 600; text-decoration: none; }
+  </style>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Talk to us</h1>
+      <p class="lead">WhatsApp is the fastest way to reach us. During business hours we usually reply within 30 minutes.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap contact">
+      <div class="channels">
+        <div class="card"><div class="icon"><Icon name="chat" /></div><div><h3>WhatsApp</h3><p>Fastest response</p><a href={BIZ.whatsapp}>Chat with us</a></div></div>
+        <div class="card"><div class="icon"><Icon name="phone" /></div><div><h3>Phone</h3><p>{BIZ.hours}</p><a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a></div></div>
+        <div class="card"><div class="icon"><Icon name="mail" /></div><div><h3>Email</h3><p>Replies within 2–4 business hours</p><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></div></div>
+        <div class="card"><div class="icon"><Icon name="life" /></div><div><h3>Existing customer?</h3><p>Raise a ticket so we can track it for you.</p><a href={LINKS.support}>Open support portal</a></div></div>
+        <div class="card"><div class="icon"><Icon name="pin" /></div><div><h3>Office</h3><p>{BIZ.legalName}<br />{BIZ.address}</p></div></div>
+      </div>
+      <div class="card" style="padding:28px">
+        <h2 style="font-size:1.5rem">Send us a message</h2>
+        <p>Fill this in and choose how to send it. Nothing is stored on this website.</p>
+        <form class="form" id="contact-form" style="margin-top:18px">
+          <div class="row">
+            <label>Your name *<input name="name" required autocomplete="name" /></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <div class="row">
+            <label>Email<input name="email" type="email" autocomplete="email" /></label>
+            <label>Topic
+              <select name="topic">
+                <option>Sales enquiry</option><option>Technical support</option><option>Billing & payments</option>
+                <option>Account access</option><option>Feature request</option><option>Partnership</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label>Message *<textarea name="message" required></textarea></label>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-via="whatsapp"><Icon name="chat" size={18} /> Send on WhatsApp</button>
+            <button class="btn btn-ghost" type="submit" data-via="email"><Icon name="mail" size={18} /> Send by email</button>
+          </div>
+          <p class="hint">This opens WhatsApp or your email app with the message filled in.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script define:vars={{ wa: BIZ.phoneRaw.replace('+', ''), email: BIZ.email }}>
+    const form = document.getElementById('contact-form');
+    let via = 'whatsapp';
+    form.querySelectorAll('[data-via]').forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const subject = `${d.get('topic')} — ${d.get('name')}`;
+      const body = [`Name: ${d.get('name')}`, d.get('phone') && `Phone: ${d.get('phone')}`, d.get('email') && `Email: ${d.get('email')}`, `Topic: ${d.get('topic')}`, '', d.get('message')].filter((x) => x !== null && x !== '').join('\n');
+      const url = via === 'email'
+        ? `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        : `https://wa.me/${wa}?text=${encodeURIComponent(body)}`;
+      window.open(url, via === 'email' ? '_self' : '_blank', 'noopener');
+    });
+  </script>
+</Base>

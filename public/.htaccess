@@ -1,0 +1,51 @@
+# msgcrm.in — Astro static site (Apache / LiteSpeed)
+#
+# IMPORTANT: this file sits at the root of public_html. support.msgcrm.in and
+# documentation.msgcrm.in are served from folders inside it (public_html/support,
+# public_html/documentation), so Apache can apply these rules to them as well.
+# Every rule is therefore limited to the msgcrm.in / www.msgcrm.in host, and the
+# paths /support, /documentation, /Documentation and /MsgCRM.apk are never touched.
+
+# Prefer the new static homepage; keep index.php as a fallback for PHP folders.
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 1. Main site only: leave every other host (subdomains) alone.
+RewriteCond %{HTTP_HOST} !^(www\.)?msgcrm\.in$ [NC]
+RewriteRule ^ - [L]
+
+# 2. Protected paths: no HTTPS redirect, no rewrites.
+RewriteRule ^(support|documentation|Documentation)(/|$) - [L]
+RewriteRule ^MsgCRM\.apk$ - [L]
+
+# 3. www -> apex, and force HTTPS (one hop for http://www).
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# 4. Old PHP site URLs -> new pages (301).
+RewriteCond %{THE_REQUEST} \s/+index\.(php|html)[\s?] [NC]
+RewriteRule ^index\.(php|html)$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^pricing\.php$          https://%{HTTP_HOST}/pricing       [R=301,L,NC]
+RewriteRule ^privacy_policy\.php$   https://%{HTTP_HOST}/privacy       [R=301,L,NC]
+RewriteRule ^terms_of_service\.php$ https://%{HTTP_HOST}/terms         [R=301,L,NC]
+RewriteRule ^refund_policy\.php$    https://%{HTTP_HOST}/refund-policy [R=301,L,NC]
+RewriteRule ^contact_us\.php$       https://%{HTTP_HOST}/contact       [R=301,L,NC]
+
+# 5. Canonical clean URLs: /pricing.html -> /pricing, /pricing/ -> /pricing.
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# 6. Serve /pricing from pricing.html.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^ %{REQUEST_URI}.html [L]
+</IfModule>

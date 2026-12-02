@@ -1,0 +1,44 @@
+---
+import { PLANS, PLAN_FEATURES, LINKS, TRIAL_DAYS } from '../consts';
+---
+<div class="center">
+  <div class="billing-toggle" role="group" aria-label="Billing period">
+    <button type="button" data-bill="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" data-bill="annual" aria-pressed="false">Annually <span class="save">save 20%</span></button>
+  </div>
+</div>
+<div class="plans">
+  {PLANS.map((p) => (
+    <div class:list={['plan', { featured: p.featured }]}>
+      {p.featured && <span class="badge">Most popular</span>}
+      <h3>{p.name}</h3>
+      <p>{p.blurb}</p>
+      <div class="price">
+        ₹<span data-monthly={p.monthly} data-annual={p.annual}>{p.monthly}</span><small>/month</small>
+      </div>
+      <div class="price-note" data-note>Billed monthly. Prices in INR.</div>
+      <ul>
+        <li><strong>{p.accounts} connected accounts</strong></li>
+        {PLAN_FEATURES.map((f) => <li>{f}</li>)}
+        <li>{p.maxFile} max file size</li>
+        {p.extras.map((f) => <li>{f}</li>)}
+      </ul>
+      <a class:list={['btn', p.featured ? 'btn-lime' : 'btn-primary']} href={LINKS.signup}>Start {TRIAL_DAYS}-day free trial</a>
+    </div>
+  ))}
+</div>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-bill]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const mode = b.dataset.bill as 'monthly' | 'annual';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-monthly]').forEach((el) => {
+        el.textContent = el.dataset[mode] ?? '';
+      });
+      document.querySelectorAll<HTMLElement>('[data-note]').forEach((el) => {
+        el.textContent = mode === 'annual' ? 'Per month, billed annually. Prices in INR.' : 'Billed monthly. Prices in INR.';
+      });
+    }),
+  );
+</script>
