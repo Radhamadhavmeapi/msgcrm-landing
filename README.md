@@ -21,7 +21,13 @@ git push origin main deploy
 
 - `src/consts.ts`: business details, links, trial length and plan prices. Change them here and every page updates.
 - `src/pages/`: `/`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/refund-policy`, `/404`.
-- `public/.htaccess`: HTTPS, www → apex, 301s from the old PHP URLs, and clean URLs (`/pricing` serves `pricing.html`).
+- `public/.htaccess`: becomes `public_html/site/.htaccess`. Clean URLs (`/pricing` serves `pricing.html`) and blocks direct `/site/...` URLs.
+- `hosting/root.htaccess`: the router for `public_html/.htaccess`. It is **not** deployed by Git, so upload it by hand. It handles HTTPS, www → apex and the 301s from the old PHP URLs, and serves the new site from `site/`.
+
+## How it is hosted
+
+Hostinger Git-deploys the `deploy` branch into `public_html/site` (Git deploy needs an empty folder, and
+`public_html` already holds other things). The root `.htaccess` router serves `msgcrm.in` from that folder.
 
 ## Do not break
 

@@ -1,0 +1,57 @@
+# public_html/.htaccess for msgcrm.in: the ROUTER.
+# Not deployed by Git. Upload it by hand (back up the old one first).
+#
+# The new Astro site is Git-deployed into public_html/site. This file serves it at
+# the root of msgcrm.in, while leaving everything else exactly as it was:
+#   - other hosts (support.msgcrm.in, documentation.msgcrm.in live in subfolders here)
+#   - /support, /documentation, /Documentation, /MsgCRM.apk
+#   - any other existing file in public_html that the new site does not replace
+
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 1. Main site only: leave every other host alone.
+RewriteCond %{HTTP_HOST} !^(www\.)?msgcrm\.in$ [NC]
+RewriteRule ^ - [L]
+
+# 2. Protected paths and SSL validation: no redirects, no rewrites.
+RewriteRule ^(support|documentation|Documentation)(/|$) - [L]
+RewriteRule ^MsgCRM\.apk$ - [L]
+RewriteRule ^\.well-known/ - [L]
+
+# 3. Never expose Git metadata.
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# 4. www -> apex, and force HTTPS.
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# 5. Old PHP site URLs -> new pages (301).
+RewriteCond %{THE_REQUEST} \s/+index\.(php|html)[\s?] [NC]
+RewriteRule ^index\.(php|html)$ https://%{HTTP_HOST}/ [R=301,L]
+RewriteRule ^pricing\.php$          https://%{HTTP_HOST}/pricing       [R=301,L,NC]
+RewriteRule ^privacy_policy\.php$   https://%{HTTP_HOST}/privacy       [R=301,L,NC]
+RewriteRule ^terms_of_service\.php$ https://%{HTTP_HOST}/terms         [R=301,L,NC]
+RewriteRule ^refund_policy\.php$    https://%{HTTP_HOST}/refund-policy [R=301,L,NC]
+RewriteRule ^contact_us\.php$       https://%{HTTP_HOST}/contact       [R=301,L,NC]
+
+# 6. Canonical clean URLs for the new pages: /pricing.html and /pricing/ -> /pricing.
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteCond %{DOCUMENT_ROOT}/site/%1.html -f
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+RewriteCond %{DOCUMENT_ROOT}/site/$1.html -f
+RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# 7. Serve the new site from site/ when it has the requested page or file.
+RewriteCond %{REQUEST_URI} !^/site/
+RewriteCond %{DOCUMENT_ROOT}/site%{REQUEST_URI} -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/site%{REQUEST_URI}.html -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/site%{REQUEST_URI}index.html -f
+RewriteRule ^(.*)$ site/$1 [L]
+</IfModule>
