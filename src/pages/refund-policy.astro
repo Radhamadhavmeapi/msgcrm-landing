@@ -2,7 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import { BIZ, TRIAL_DAYS } from '../config';
 const toc: [string, string][] = [
-  ['no-refund', 'No refunds'], ['why', 'Why: try it first'], ['exception', 'The one exception'], ['annual', 'Annual plans'],
+  ['no-refund', 'No refunds'], ['why', 'Why: try it first'], ['exception', 'The one exception'], ['cancel', 'Cancelling'],
   ['duplicate', 'Duplicate payments'], ['chargebacks', 'Chargebacks'], ['changes', 'Changes'], ['contact', 'Contact'],
 ];
 ---
@@ -12,12 +12,12 @@ const toc: [string, string][] = [
   <h2 id="no-refund">1. Subscriptions are non-refundable</h2>
   <p>All subscription payments to MsgCRM ({BIZ.legalName}) are non-refundable. Once a payment is processed and your subscription is active, we do not give refunds, credits or pro-rated refunds for:</p>
   <ul>
-    <li>partly used monthly or annual periods;</li>
+    <li>partly used billing periods;</li>
     <li>features or modules you did not use;</li>
     <li>downgrading to a lower plan mid-cycle;</li>
     <li>cancelling before the end of a billing cycle;</li>
     <li>changing your mind or moving to another platform;</li>
-    <li>WhatsApp number bans or restrictions imposed by Meta;</li>
+    <li>WhatsApp number bans or restrictions imposed by WhatsApp or Meta;</li>
     <li>failures of third-party services such as OpenAI, Razorpay or cloud providers;</li>
     <li>user error, misconfiguration or not using the platform.</li>
   </ul>
@@ -44,14 +44,14 @@ const toc: [string, string][] = [
   </ul>
   <h3>3.2 What does not count</h3>
   <ul>
-    <li>WhatsApp API outages caused by Meta</li>
+    <li>WhatsApp outages or changes made by WhatsApp or Meta</li>
     <li>Slowness or reduced performance</li>
     <li>A single feature being temporarily unavailable while others work</li>
     <li>Scheduled maintenance</li>
     <li>Failures of third-party integrations such as OpenAI, Google Sheets or Shopify</li>
     <li>Problems caused by your own configuration</li>
     <li>Restrictions applied because you broke our Terms of Service</li>
-    <li>WhatsApp number bans or restrictions imposed by Meta</li>
+    <li>WhatsApp number bans or restrictions imposed by WhatsApp or Meta</li>
   </ul>
   <h3>3.3 How to claim</h3>
   <ol>
@@ -62,11 +62,12 @@ const toc: [string, string][] = [
     <li>Approved refunds go back to your original payment method within 10–14 business days.</li>
   </ol>
 
-  <h2 id="annual">4. Cancelling an annual plan</h2>
+  <h2 id="cancel">4. Cancelling your plan</h2>
   <ul>
-    <li>You can cancel at any time and keep access until the end of your annual period.</li>
-    <li>We do not refund the remaining months.</li>
-    <li>You will not be charged for the next year.</li>
+    <li>Plans are billed monthly. You can cancel at any time from your dashboard.</li>
+    <li>You keep access until the end of the month you have paid for.</li>
+    <li>We do not refund the rest of that month.</li>
+    <li>You will not be charged again after you cancel.</li>
   </ul>
 
   <h2 id="duplicate">5. Duplicate payments</h2>
