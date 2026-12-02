@@ -4,8 +4,9 @@
 export const URLS = {
   appSignup: 'https://login.msgcrm.in/register',
   appLogin: 'https://login.msgcrm.in/login',
-  helpCentre: 'https://login.msgcrm.in/help', // needs login for now
-  apiDocs: '/developers',
+  helpCentre: 'https://login.msgcrm.in/docs',
+  apiDocs: 'https://login.msgcrm.in/docs/api', // full API reference
+  developers: '/developers', // our own API overview page
   support: '/contact', // WhatsApp + email
   apiBase: 'https://loginapi.msgcrm.in/api/v1',
   openApiSpec: 'https://loginapi.msgcrm.in/api/v1/openapi.json',

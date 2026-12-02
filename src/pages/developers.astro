@@ -188,7 +188,7 @@ const toc: [string, string][] = [['overview', 'Overview'], ['auth', 'Authenticat
       <p class="lead">Send WhatsApp messages, manage contacts and run campaigns and chatbot flows from your own software, with a simple JSON REST API.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={URLS.appSignup}>Get your API key <Icon name="arrow" size={18} /></a>
-        <a class="btn btn-ghost" href={URLS.openApiSpec}>OpenAPI spec (JSON)</a>
+        <a class="btn btn-ghost" href={URLS.apiDocs}>Full API reference</a>
       </div>
     </div>
   </section>
@@ -199,7 +199,7 @@ const toc: [string, string][] = [['overview', 'Overview'], ['auth', 'Authenticat
         <h2 id="overview">Overview</h2>
         <p>All requests go to this base URL and send and receive JSON:</p>
         <pre><code>{base}</code></pre>
-        <p>The full machine-readable reference is the <a href={URLS.openApiSpec}>OpenAPI 3.1 specification</a>. You can import it into Postman, Insomnia or your code generator.</p>
+        <p>This page is a quick overview. Every endpoint, field and response is in the <a href={URLS.apiDocs}>full API reference</a>, and the machine-readable <a href={URLS.openApiSpec}>OpenAPI 3.1 specification</a> is also available. You can import it into Postman, Insomnia or your code generator.</p>
 
         <h2 id="auth">Authentication & API keys</h2>
         <p>Create an API key in your MsgCRM account. Keys start with <code>msk_</code>. Send yours in the <code>Authorization</code> header of every request:</p>
@@ -249,7 +249,7 @@ const toc: [string, string][] = [['overview', 'Overview'], ['auth', 'Authenticat
           <p>Create a free account, connect a number and generate your first API key in minutes.</p>
           <div class="actions">
             <a class="btn btn-lime" href={URLS.appSignup}>Get your API key</a>
-            <a class="btn btn-outline-light" href={URLS.support}>Talk to us</a>
+            <a class="btn btn-outline-light" href={URLS.apiDocs}>Full API reference</a>
           </div>
         </div>
       </article>
