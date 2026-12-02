@@ -2,201 +2,430 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Pricing from '../components/Pricing.astro';
-import Cta from '../components/Cta.astro';
-import { URLS, BIZ, TRIAL_DAYS } from '../config';
+import { URLS, BIZ, TRIAL_DAYS, PLANS } from '../config';
 
-const features = [
-  ['chat', 'Multi-number WhatsApp', 'Connect several numbers and run every team inbox from one dashboard.'],
-  ['bot', 'AI chatbot', 'Bots powered by OpenAI and Gemini answer customers around the clock.'],
-  ['flow', 'Visual bot builder', 'Drag and drop flows with triggers, conditions and hand-offs. No code.'],
-  ['megaphone', 'Bulk campaigns', 'Send to thousands with scheduling, timers and smart routing.'],
-  ['inbox', 'Live chat & agents', 'Shared inbox with agent assignment, notes and real-time replies.'],
-  ['kanban', 'CRM pipeline', 'Track leads and deals on a Kanban board with tags and stages.'],
-  ['receipt', 'Invoices & payments', 'Create invoices, send them on WhatsApp and collect via Razorpay.'],
-  ['phone', 'Call responder', 'Handle WhatsApp calls with auto-responses and IVR-style flows.'],
-  ['template', 'Template builder', 'Rich templates with media, buttons, lists, carousels and polls.'],
-  ['zap', 'Auto responder', 'Keyword replies with media and buttons, live in minutes.'],
-  ['sheet', 'Google Sheets sync', 'Two-way sync of contacts and leads with your spreadsheets.'],
-  ['users', 'Facebook lead sync', 'New Facebook Lead Ads go straight into your CRM.'],
-  ['form', 'WhatsApp forms', 'Collect details through a guided WhatsApp conversation.'],
-  ['link', 'Short links', 'Trackable short links with click analytics.'],
-  ['chart', 'Analytics', 'Delivery, engagement and campaign reports in real time.'],
-  ['code', 'API & webhooks', 'REST API and webhooks to plug MsgCRM into your own stack.'],
+const recipients = [
+  ['AK', 'Aarav Kulkarni', 'Your order #1042 is out for delivery'],
+  ['PS', 'Priya Shah', 'Your order #1043 is out for delivery'],
+  ['RM', 'Rohan Mehta', 'Your order #1044 is out for delivery'],
+  ['NJ', 'Neha Joshi', 'Your order #1045 is out for delivery'],
+  ['VP', 'Vikram Patil', 'Your order #1046 is out for delivery'],
 ];
-const integrations = ['WhatsApp', 'Instagram', 'Facebook', 'Telegram', 'Google Sheets', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini'];
+const integrations = ['WhatsApp', 'Google Sheets', 'Facebook Lead Ads', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini', 'Webhooks', 'REST API'];
+const premium = PLANS.find((p) => p.featured) ?? PLANS[0];
+const lowest = Math.min(...PLANS.map((p) => p.price));
 const faqs = [
   ['Can I connect more than one WhatsApp number?', 'Yes. Starter includes 2 WhatsApp numbers and Premium includes 5, all managed from one dashboard.'],
-  ['Do I need technical skills to build a chatbot?', 'No. The visual bot builder is drag and drop. Most people have a working bot within a few minutes.'],
+  ['Do I need technical skills to build a chatbot?', 'No. The visual flow builder is drag and drop. Most people have a working bot within a few minutes.'],
   ['How do I connect my WhatsApp number?', 'Scan a QR code or enter a pairing code from your phone, just like linking WhatsApp Web. You remain responsible for following WhatsApp’s terms and messaging policies.'],
   ['What happens when my free trial ends?', `Your ${TRIAL_DAYS}-day trial does not charge you automatically. Pick a plan to keep going and your data and settings stay as they are.`],
   ['Can my team share one account?', 'Yes. Add agents, managers and admins with role-based permissions and work from a shared inbox.'],
   ['Can I use MsgCRM on my phone?', 'Yes. MsgCRM works in any modern browser on Android, iPhone and iPad, as well as on desktop.'],
 ];
+// Decorative QR-style pattern: three finder squares plus a fixed pseudo-random fill.
+const qrCells = Array.from({ length: 121 }, (_, i) => {
+  const x = i % 11, y = Math.floor(i / 11);
+  const finder = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7);
+  if (finder) return !((x === 1 && y === 1) || (x === 9 && y === 1) || (x === 1 && y === 9));
+  return (x * 7 + y * 13 + x * y) % 3 === 0;
+});
+const curl = `curl ${URLS.apiBase}/messages \\
+  -H "Authorization: Bearer msk_…" \\
+  -H "Idempotency-Key: order-1042" \\
+  -d '{"number_id": 12, "to": "+919876543210",
+       "type": "text", "text": "Hi {{name}}, your order shipped!"}'`;
 ---
-<Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM and automation platform: AI chatbots, bulk campaigns, shared inbox, CRM pipeline, invoicing and more in one dashboard." path="/">
+<Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM: link your numbers by QR code, send paced campaigns, automate replies with chatbots and AI, and answer customers together in a shared inbox." path="/">
   <style>
-    .hero { background: radial-gradient(1200px 500px at 80% -10%, rgba(142,229,0,.18), transparent 60%), linear-gradient(180deg, #f4f8f5, #fff); padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-    .hero h1 em { font-style: normal; color: var(--green); }
-    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 18px; }
-    .ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; padding: 0; margin: 0; list-style: none; }
-    .ticks li::before { content: '✓'; color: var(--green); font-weight: 700; margin-right: 6px; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 6px; font-size: .85rem; margin-bottom: 20px; }
-    .pill b { background: var(--deep); color: var(--lime); border-radius: 999px; padding: 3px 9px; font-size: .72rem; }
-    .phone { width: min(360px, 100%); margin-inline: auto; background: var(--deep); border-radius: 36px; padding: 12px; box-shadow: 0 30px 80px rgba(10,31,26,.25); }
-    .screen { background: #efeae2; border-radius: 26px; overflow: hidden; }
-    .chat-top { background: #075e54; color: #fff; display: flex; gap: 10px; align-items: center; padding: 14px 16px; }
-    .chat-top img { width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 4px; }
-    .chat-top small { display: block; opacity: .8; font-size: .72rem; }
-    .msgs { padding: 16px 12px 20px; display: grid; gap: 8px; font-size: .86rem; }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 10px; box-shadow: 0 1px 1px rgba(0,0,0,.08); line-height: 1.4; }
-    .msg.in { background: #fff; justify-self: start; border-top-left-radius: 2px; }
-    .msg.out { background: #d9fdd3; justify-self: end; border-top-right-radius: 2px; }
-    .msg .btns { display: grid; gap: 4px; margin-top: 8px; }
-    .msg .btns span { text-align: center; color: #027eb5; border-top: 1px solid #eee; padding-top: 6px; font-weight: 500; }
-    .tag { justify-self: center; background: #fff; color: var(--green); font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--deep); color: #fff; padding: clamp(56px, 8vw, 104px) 0 clamp(72px, 9vw, 120px); isolation: isolate; }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(700px 420px at 88% 8%, rgba(142,229,0,.20), transparent 60%),
+        radial-gradient(600px 400px at 0% 100%, rgba(5,133,21,.45), transparent 60%); }
+    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5;
+      background-image: radial-gradient(rgba(230,244,234,.10) 1px, transparent 1px); background-size: 22px 22px;
+      mask-image: linear-gradient(180deg, #000 30%, transparent 95%); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.04; letter-spacing: -.025em; margin-bottom: 22px; max-width: 14ch; }
+    .hero .lead { color: #c9d6d0; max-width: 54ch; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 26px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+    .hero-facts li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(230,244,234,.16); border-radius: 999px; padding: 7px 14px; font-size: .88rem; color: #e6f4ea; }
+    .hero-facts li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
 
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
-    .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; counter-reset: s; }
-    .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
-    .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--deep); color: var(--lime); font: 700 1rem var(--font-head); }
-    .steps p { margin: 0; color: var(--muted); }
-    .flow { display: grid; gap: 10px; }
-    .node { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow); }
-    .node .icon { margin: 0; flex: none; }
-    .node small { display: block; color: var(--muted); }
-    .connector { width: 2px; height: 18px; background: var(--line); margin-left: 36px; }
-    .logos { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
-    .logos span { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .92rem; }
-    .help .card { display: flex; flex-direction: column; }
-    .help .card a { margin-top: 16px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+    /* Campaign console: the one orchestrated animation */
+    .console { position: relative; background: #fff; color: var(--ink); border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(230,244,234,.08); overflow: hidden; }
+    .console-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .console-top strong { font-family: var(--font-head); font-size: .98rem; }
+    .console-top small { display: block; color: var(--muted); font-size: .78rem; }
+    .live { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 600; color: var(--green); background: var(--mint); padding: 5px 10px; border-radius: 999px; }
+    .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+    .counters { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+    .counters div { padding: 12px 16px; border-right: 1px solid var(--line); }
+    .counters div:last-child { border-right: 0; }
+    .counters dt { font-size: .74rem; color: var(--muted); }
+    .counters dd { margin: 0; font: 700 1.35rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+    .counters .read dd { color: var(--green); }
+    .bar { height: 4px; background: var(--mint); }
+    .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--lime)); transition: width .5s ease; }
+    .rows { list-style: none; margin: 0; padding: 8px 0; }
+    .rows li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 9px 20px; font-size: .88rem; }
+    .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 .74rem var(--font-body); background: var(--mint); color: var(--green); }
+    .rows .who b { display: block; font-weight: 600; }
+    .rows .who span { color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+    .rows .who { min-width: 0; }
+    .tick { font-size: .78rem; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; min-width: 86px; justify-content: flex-end; }
+    .tick svg { width: 18px; height: 12px; }
+    .tick[data-s="queued"] { color: #9aa5a0; }
+    .tick[data-s="read"] { color: var(--green); }
+    .reply { margin: 4px 20px 18px; padding: 12px 14px; border-radius: 14px; background: var(--deep); color: #e6f4ea; font-size: .86rem; display: grid; gap: 8px;
+      opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+    .reply.show { opacity: 1; transform: none; }
+    .reply .route { display: inline-flex; gap: 6px; align-items: center; font-size: .76rem; color: var(--lime); font-weight: 600; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+    /* ---------- Fact strip ---------- */
+    .facts { border-bottom: 1px solid var(--line); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .facts div { padding: 26px 20px; border-right: 1px solid var(--line); }
+    .facts div:last-child { border-right: 0; }
+    .facts b { display: block; font: 700 1.5rem/1.2 var(--font-head); color: var(--ink); }
+    .facts span { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) { .facts .wrap { grid-template-columns: 1fr 1fr; } .facts div:nth-child(2) { border-right: 0; } .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+
+    /* ---------- Journey (a real sequence) ---------- */
+    .journey { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+    .journey::before { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; height: 2px; background: var(--line); }
+    .journey::after { content: ''; position: absolute; top: 22px; left: 22px; height: 2px; width: 0; background: linear-gradient(90deg, var(--green), var(--lime)); transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+    .journey.drawn::after { width: calc(100% - 44px); }
+    .journey li { position: relative; }
+    .journey .dot { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); color: var(--green); font: 700 1rem var(--font-head); transition: background .3s, border-color .3s, color .3s; }
+    .journey.drawn .dot { background: var(--deep); border-color: var(--deep); color: var(--lime); }
+    .journey.drawn li:nth-child(2) .dot { transition-delay: .35s; } .journey.drawn li:nth-child(3) .dot { transition-delay: .7s; } .journey.drawn li:nth-child(4) .dot { transition-delay: 1.05s; }
+    .journey h3 { margin: 18px 0 6px; }
+    .journey p { color: var(--muted); margin: 0; font-size: .95rem; }
+    @media (max-width: 860px) {
+      .journey { grid-template-columns: 1fr; gap: 28px; }
+      .journey::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; }
+      .journey::after { top: 22px; left: 21px; width: 2px; height: 0; transition: height 1.4s cubic-bezier(.2,.7,.2,1); }
+      .journey.drawn::after { width: 2px; height: calc(100% - 44px); }
+      .journey li { padding-left: 64px; }
+      .journey .dot { position: absolute; left: 0; top: 0; }
+      .journey h3 { margin-top: 8px; }
+    }
+
+    /* ---------- Bento of product previews ---------- */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 44px; }
+    .tile { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+    .tile h3 { margin: 0; }
+    .tile p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .tile .demo { margin-top: auto; padding-top: 20px; }
+    .t-flow { grid-column: span 4; } .t-inbox { grid-column: span 2; grid-row: span 2; }
+    .t-ai { grid-column: span 2; } .t-crm { grid-column: span 2; }
+    .t-api { grid-column: span 3; background: var(--deep); border-color: var(--deep); color: #fff; } .t-api p { color: #a9bcb3; }
+    .t-qr { grid-column: span 3; }
+    @media (max-width: 980px) { .bento { grid-template-columns: 1fr 1fr; } .t-flow, .t-api, .t-qr { grid-column: span 2; } .t-inbox, .t-ai, .t-crm { grid-column: span 1; grid-row: auto; } }
+    @media (max-width: 620px) { .bento { grid-template-columns: 1fr; } .bento > * { grid-column: auto !important; } }
+
+    .nodes { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+    .node { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .82rem; background: var(--bg-soft); display: flex; gap: 8px; align-items: center; }
+    .node svg { color: var(--green); width: 16px; height: 16px; }
+    .node.on { background: var(--deep); color: #fff; border-color: var(--deep); } .node.on svg { color: var(--lime); }
+    .wire { width: 28px; height: 2px; background: repeating-linear-gradient(90deg, var(--green) 0 5px, transparent 5px 9px); background-size: 18px 2px; animation: flowwire 1s linear infinite; }
+    @keyframes flowwire { to { background-position: 18px 0; } }
+    .branch { display: grid; gap: 8px; }
+
+    .chats { display: grid; gap: 8px; }
+    .chat { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 12px; font-size: .82rem; }
+    .chat.sel { background: var(--mint); }
+    .chat .av { width: 30px; height: 30px; font-size: .68rem; }
+    .chat b { display: block; font-weight: 600; } .chat span { color: var(--muted); font-size: .76rem; }
+    .chat em { font-style: normal; font-size: .7rem; font-weight: 600; background: var(--green); color: #fff; border-radius: 999px; padding: 2px 7px; }
+    .chat i { font-style: normal; font-size: .7rem; color: var(--muted); }
+
+    .bubble { background: var(--bg-soft); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: .84rem; }
+    .suggest { margin-top: 8px; border: 1.5px dashed var(--green); border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: .84rem; background: #fff; }
+    .suggest small { display: flex; gap: 6px; align-items: center; color: var(--green); font-weight: 600; font-size: .72rem; margin-bottom: 4px; }
+    .suggest small svg { width: 14px; height: 14px; }
+
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: .72rem; }
+    .cols div { background: var(--bg-soft); border-radius: 10px; padding: 8px; display: grid; gap: 6px; align-content: start; }
+    .cols b { color: var(--muted); font-weight: 600; }
+    .cols span { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+    .cols span.hot { border-color: var(--green); box-shadow: inset 3px 0 0 var(--green); }
+
+    .t-api pre { margin: 0; background: rgba(0,0,0,.25); border: 1px solid rgba(230,244,234,.1); border-radius: 12px; padding: 14px; overflow-x: auto; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: #e6f4ea; }
+    .t-api a { color: var(--lime); font-weight: 600; text-decoration: none; margin-top: 12px; display: inline-flex; gap: 6px; align-items: center; }
+
+    .qr-row { display: flex; gap: 18px; align-items: center; }
+    .qr { width: 104px; height: 104px; flex: none; display: grid; grid-template-columns: repeat(11, 1fr); gap: 1px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }
+    .qr i { background: var(--ink); border-radius: 1px; } .qr i.o { background: transparent; }
+    .linkpill { display: grid; gap: 8px; font-size: .84rem; }
+    .linkpill code { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: .8rem ui-monospace, Menlo, monospace; color: var(--green); }
+
+    /* ---------- Integrations marquee ---------- */
+    .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); margin-top: 30px; }
+    .marquee-track { display: flex; gap: 12px; width: max-content; animation: marquee 32s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee span { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Resellers teaser ---------- */
+    .resell { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; background: var(--mint); border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
+    @media (max-width: 860px) { .resell { grid-template-columns: 1fr; } }
+    .resell ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+    .resell li { display: flex; gap: 10px; } .resell li svg { color: var(--green); flex: none; margin-top: 2px; }
+    .brandcard { background: #fff; border-radius: 20px; padding: 22px; box-shadow: var(--shadow); display: grid; gap: 12px; }
+    .brandcard .yourlogo { display: flex; gap: 10px; align-items: center; font: 700 1.1rem var(--font-head); }
+    .brandcard .yourlogo i { width: 32px; height: 32px; border-radius: 10px; background: var(--green); }
+    .brandcard .dom { font: .82rem ui-monospace, Menlo, monospace; background: var(--bg-soft); border-radius: 8px; padding: 8px 10px; color: var(--muted); }
+    .brandcard .pr { display: flex; justify-content: space-between; font-size: .88rem; border-top: 1px solid var(--line); padding-top: 10px; }
+
+    /* ---------- Final CTA ---------- */
+    .final { text-align: center; }
+    .final h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 18ch; margin-inline: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live::before, .wire, .marquee-track { animation: none !important; }
+      .journey::after, .journey .dot, .reply, .bar span { transition: none !important; }
+    }
   </style>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill"><b>NEW</b> AI chatbot, campaign timers & smart routing</span>
-        <h1>Run your business on <em>WhatsApp</em>, on autopilot.</h1>
-        <p class="lead">MsgCRM puts your WhatsApp chats, AI chatbots, bulk campaigns, CRM pipeline and invoices in one dashboard, so your team can reply faster and close more deals.</p>
+        <h1>Sell, send and support on WhatsApp from one dashboard.</h1>
+        <p class="lead">Link your numbers by QR code, send campaigns that pace themselves, let chatbots and AI take the first reply, and answer everything else together in a shared inbox.</p>
         <div class="actions">
-          <a class="btn btn-primary" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial <Icon name="arrow" size={18} /></a>
-          <a class="btn btn-ghost" href="/pricing">See pricing</a>
+          <a class="btn btn-lime" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a>
+          <a class="btn btn-outline-light" href="/features">Explore features</a>
         </div>
-        <ul class="ticks">
-          <li>No credit card</li><li>Link by QR code</li><li>Cancel anytime</li>
+        <ul class="hero-facts">
+          <li>No credit card needed</li>
+          <li>Plans from ₹{lowest}/month</li>
+          <li>Developer API included</li>
         </ul>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="chat-top"><img src="/favicon.svg" alt="" /><div><strong>MsgCRM Assistant</strong><small>online · AI bot</small></div></div>
-          <div class="msgs">
-            <div class="msg out">Hi, what are your plans?</div>
-            <div class="msg in">Hi! 👋 We have two plans, Starter (₹599/mo) and Premium (₹799/mo). Both include the AI chatbot, campaigns and CRM.
-              <div class="btns"><span>Start free trial</span><span>Talk to sales</span></div>
-            </div>
-            <div class="msg out">Talk to sales</div>
-            <div class="tag">Lead tagged “Hot” · assigned to Priya</div>
-            <div class="msg in">Connecting you with Priya from our team now.</div>
-          </div>
+
+      <div class="console" id="console" aria-label="Example campaign sending to five customers">
+        <div class="console-top">
+          <div><strong>Order updates</strong><small>Campaign · 2 numbers rotating</small></div>
+          <span class="live">Sending</span>
+        </div>
+        <dl class="counters">
+          <div><dt>Sent</dt><dd data-c="sent">0</dd></div>
+          <div><dt>Delivered</dt><dd data-c="delivered">0</dd></div>
+          <div class="read"><dt>Read</dt><dd data-c="read">0</dd></div>
+          <div><dt>Replied</dt><dd data-c="replied">0</dd></div>
+        </dl>
+        <div class="bar"><span></span></div>
+        <ul class="rows">
+          {recipients.map(([ini, name, msg]) => (
+            <li><span class="av">{ini}</span><span class="who"><b>{name}</b><span>{msg}</span></span><span class="tick" data-s="queued">Queued</span></li>
+          ))}
+        </ul>
+        <div class="reply" aria-live="polite">
+          <span>Priya Shah: “Can I change the delivery address?”</span>
+          <span class="route"><Icon name="inbox" size={14} /> Assigned to Live Chat · Support team</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="features">
+  <section class="facts" aria-label="Plan highlights">
     <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Everything in one place</span>
-        <h2>50+ modules, one dashboard</h2>
-        <p class="lead">From the first message to the paid invoice, every tool your team needs is built in.</p>
-      </div>
-      <div class="grid grid-4" style="margin-top:40px">
-        {features.map(([icon, t, d]) => (
-          <div class="card"><div class="icon"><Icon name={icon} /></div><h3>{t}</h3><p>{d}</p></div>
-        ))}
-      </div>
-      <p class="center" style="margin-top:32px"><a class="btn btn-ghost" href="/features">See all features <Icon name="arrow" size={18} /></a></p>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">Automation</span>
-        <h2>Build flows without writing code</h2>
-        <p class="lead">Connect WhatsApp, AI and your CRM in a visual builder. Set it up once and let it work every hour of the day.</p>
-        <ol class="steps">
-          <li><div><h3>Pick a trigger</h3><p>An incoming message, a new lead, a keyword or a schedule.</p></div></li>
-          <li><div><h3>Let AI decide</h3><p>OpenAI or Gemini reads the message, qualifies the lead and picks the next step.</p></div></li>
-          <li><div><h3>Act automatically</h3><p>Send templates, media and buttons, tag the contact and hand off to the right agent.</p></div></li>
-        </ol>
-      </div>
-      <div class="flow" aria-hidden="true">
-        <div class="node"><div class="icon"><Icon name="zap" /></div><div><strong>New WhatsApp message</strong><small>Keyword matched: “pricing”</small></div></div>
-        <div class="connector"></div>
-        <div class="node"><div class="icon"><Icon name="sparkles" /></div><div><strong>AI decision</strong><small>Is this a qualified lead?</small></div></div>
-        <div class="connector"></div>
-        <div class="node"><div class="icon"><Icon name="template" /></div><div><strong>Send pricing template</strong><small>With buttons and catalogue</small></div></div>
-        <div class="connector"></div>
-        <div class="node"><div class="icon"><Icon name="kanban" /></div><div><strong>Add to CRM pipeline</strong><small>Tag “Hot lead” · assign agent</small></div></div>
-      </div>
+      <div><b>{TRIAL_DAYS} days</b><span>free trial, full access</span></div>
+      <div><b>₹{lowest}</b><span>per month to start</span></div>
+      <div><b>{premium.limits.numbers} numbers</b><span>on {premium.name}</span></div>
+      <div><b>Unlimited</b><span>messages on {premium.name}</span></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap split">
-      <div class="grid" style="gap:14px">
-        <div class="card"><div class="icon"><Icon name="bot" /></div><h3>Remembers the conversation</h3><p>Context memory means the bot follows the thread like a human agent would.</p></div>
-        <div class="card"><div class="icon"><Icon name="cart" /></div><h3>Catalogue, cart and orders</h3><p>Customers browse products, add to cart and order without leaving WhatsApp.</p></div>
-        <div class="card"><div class="icon"><Icon name="users" /></div><h3>Smooth human hand-off</h3><p>Tricky questions go to the right agent, who gets notified straight away.</p></div>
-      </div>
-      <div>
-        <span class="eyebrow">AI chatbots</span>
-        <h2>Chatbots that qualify leads and close deals</h2>
-        <p class="lead">Answer questions, send product cards and book follow-ups automatically, and bring in a person only when it matters.</p>
-        <a class="btn btn-primary" href={URLS.appSignup} style="margin-top:12px">Try the AI chatbot</a>
-      </div>
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>From a linked number to a happy customer</h2>
+      <ol class="journey" id="journey">
+        <li><span class="dot">1</span><h3>Link your number</h3><p>Scan a QR code or enter a pairing code. Add up to {premium.limits.numbers} numbers on {premium.name}.</p></li>
+        <li><span class="dot">2</span><h3>Build your audience</h3><p>Import contacts, add tags and custom fields, and sort leads into your pipeline.</p></li>
+        <li><span class="dot">3</span><h3>Send at the right pace</h3><p>Quick sends, templates and campaigns with random delays and number rotation.</p></li>
+        <li><span class="dot">4</span><h3>Reply together</h3><p>Chatbots and AI answer first, then your team picks up in the shared inbox.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="section soft" id="features">
+    <div class="wrap">
+      <span class="eyebrow">Inside MsgCRM</span>
+      <h2>Everything your team needs, already built in</h2>
+      <p class="lead">One workspace for messaging, automation, CRM and your developers.</p>
+      <div class="bento">
+        <article class="tile t-flow">
+          <h3>Chatbot flow builder</h3>
+          <p>Drag, drop and publish conversations with questions, buttons and branches. No code.</p>
+          <div class="demo nodes" aria-hidden="true">
+            <span class="node on"><Icon name="zap" size={16} /> Keyword “price”</span><span class="wire"></span>
+            <span class="node"><Icon name="sparkles" size={16} /> AI: qualified?</span><span class="wire"></span>
+            <span class="branch"><span class="node"><Icon name="template" size={16} /> Send price list</span><span class="node"><Icon name="users" size={16} /> Hand to agent</span></span>
+          </div>
+        </article>
+        <article class="tile t-inbox">
+          <h3>Live Chat team inbox</h3>
+          <p>Every number in one inbox. Assign chats and keep notes.</p>
+          <div class="demo chats" aria-hidden="true">
+            <div class="chat sel"><span class="av">PS</span><span><b>Priya Shah</b><span>Can I change the address?</span></span><em>2</em></div>
+            <div class="chat"><span class="av">AK</span><span><b>Aarav K.</b><span>Thanks, received!</span></span><i>2m</i></div>
+            <div class="chat"><span class="av">NJ</span><span><b>Neha Joshi</b><span>Is COD available?</span></span><i>5m</i></div>
+            <div class="chat"><span class="av">RM</span><span><b>Rohan Mehta</b><span>Booked for Friday</span></span><i>9m</i></div>
+            <div class="chat"><span class="av">VP</span><span><b>Vikram Patil</b><span>Send the invoice please</span></span><i>14m</i></div>
+          </div>
+        </article>
+        <article class="tile t-ai">
+          <h3>AI replies</h3>
+          <p>OpenAI or Gemini drafts answers and qualifies leads.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="bubble">Do you deliver to Pune?</div>
+            <div class="suggest"><small><Icon name="sparkles" size={14} /> Suggested reply</small>Yes! Pune orders arrive in 2–3 days.</div>
+          </div>
+        </article>
+        <article class="tile t-crm">
+          <h3>CRM pipeline</h3>
+          <p>Tags, custom fields and deal stages.</p>
+          <div class="demo cols" aria-hidden="true">
+            <div><b>New</b><span>Neha J.</span><span>Vikram P.</span></div>
+            <div><b>Talking</b><span class="hot">Priya S.</span></div>
+            <div><b>Won</b><span>Aarav K.</span></div>
+          </div>
+        </article>
+        <article class="tile t-api">
+          <h3>Developer API & webhooks</h3>
+          <p>Send messages, sync contacts and start flows from your own software.</p>
+          <div class="demo"><pre><code>{curl}</code></pre><a href={URLS.apiDocs}>Read the API docs <Icon name="arrow" size={16} /></a></div>
+        </article>
+        <article class="tile t-qr">
+          <h3>Links, QR codes & website widget</h3>
+          <p>Turn visitors and walk-in customers into WhatsApp chats.</p>
+          <div class="demo qr-row" aria-hidden="true">
+            <div class="qr">{qrCells.map((on) => <i class={on ? undefined : 'o'}></i>)}</div>
+            <div class="linkpill"><span>Click-to-chat link</span><code>wa.me/91…?text=Hi</code><span>Short link with click tracking</span></div>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/features">See all features</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="int-h">
     <div class="wrap center">
-      <span class="eyebrow">Integrations</span>
-      <h2>Works with the tools you already use</h2>
-      <div class="logos">{integrations.map((i) => <span>{i}</span>)}</div>
+      <h2 id="int-h">Works with the tools you already use</h2>
     </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">{[...integrations, ...integrations].map((i) => <span>{i}</span>)}</div>
+    </div>
+    <p class="sr-only">Integrations: {integrations.join(', ')}.</p>
   </section>
 
-  <section class="section" id="pricing">
+  <section class="section soft" id="pricing">
     <div class="wrap center">
       <span class="eyebrow">Pricing</span>
-      <h2>Simple plans, no surprises</h2>
-      <p class="lead">Start with a free trial, then pick the plan that fits. Billed monthly, cancel anytime.</p>
-      <Pricing />
-    </div>
-  </section>
-
-  <section class="section soft help">
-    <div class="wrap">
-      <div class="center"><span class="eyebrow">We’ve got your back</span><h2>Help whenever you need it</h2></div>
-      <div class="grid grid-3" style="margin-top:36px">
-        <div class="card"><div class="icon"><Icon name="chat" /></div><h3>WhatsApp &amp; email support</h3><p>Message our team on WhatsApp or email us. We reply fast during business hours.</p><a href={URLS.support}>Contact support <Icon name="arrow" size={16} /></a></div>
-        <div class="card"><div class="icon"><Icon name="book" /></div><h3>Help centre</h3><p>Step-by-step guides for every module, inside your MsgCRM account.</p><a href={URLS.helpCentre}>Open the help centre <Icon name="arrow" size={16} /></a></div>
-        <div class="card"><div class="icon"><Icon name="code" /></div><h3>Developer API</h3><p>Send messages, sync contacts and start campaigns from your own systems.</p><a href={URLS.apiDocs}>Read the API docs <Icon name="arrow" size={16} /></a></div>
-      </div>
+      <h2>Simple monthly plans</h2>
+      <p class="lead">Start with a {TRIAL_DAYS}-day free trial, then pick the plan that fits. Cancel any time.</p>
+      <div style="margin-top:36px"><Pricing /></div>
     </div>
   </section>
 
   <section class="section">
+    <div class="wrap resell">
+      <div>
+        <span class="eyebrow">For agencies and resellers</span>
+        <h2>Sell MsgCRM under your own brand</h2>
+        <p class="lead">Your logo, your domain and your prices, with a reseller panel to manage every customer.</p>
+        <ul>
+          <li><Icon name="globe" size={18} /> Runs on your domain with your branding</li>
+          <li><Icon name="receipt" size={18} /> You set the plans and keep the margin</li>
+          <li><Icon name="cart" size={18} /> Collect payments with your own methods</li>
+        </ul>
+        <p style="margin-top:24px"><a class="btn btn-primary" href="/resellers">See the reseller program</a></p>
+      </div>
+      <div class="brandcard" aria-hidden="true">
+        <div class="yourlogo"><i></i> YourBrand CRM</div>
+        <div class="dom">https://chat.yourbrand.com</div>
+        <div class="pr"><span>Growth plan</span><b>₹ your price</b></div>
+        <div class="pr"><span>Customers</span><b>128 active</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
     <div class="wrap">
-      <div class="center"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+      <div class="center"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
       <div class="faq" style="margin-top:32px">
         {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>
 
-  <Cta />
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band final">
+        <h2>Your next customer is already on WhatsApp</h2>
+        <p>Create your workspace, link a number by QR code and send your first campaign today.</p>
+        <div class="actions">
+          <a class="btn btn-lime" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a>
+          <a class="btn btn-outline-light" href={BIZ.whatsapp}>Talk to us on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero campaign console
+    const box = document.getElementById('console');
+    if (box) {
+      const ticks = [...box.querySelectorAll<HTMLElement>('.tick')];
+      const bar = box.querySelector<HTMLElement>('.bar span')!;
+      const reply = box.querySelector<HTMLElement>('.reply')!;
+      const c = (k: string) => box.querySelector<HTMLElement>(`[data-c="${k}"]`)!;
+      const single = '<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5.5 10 12 2"/></svg>';
+      const double = '<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5 4.5 10 11 2M7.5 9 9 10 15.5 2"/></svg>';
+      const label: Record<string, string> = { queued: 'Queued', sent: `${single} Sent`, delivered: `${double} Delivered`, read: `${double} Read` };
+      const order = ['queued', 'sent', 'delivered', 'read'];
+      const set = (t: HTMLElement, s: string) => { t.dataset.s = s; t.innerHTML = label[s]; };
+      const count = () => {
+        const st = ticks.map((t) => order.indexOf(t.dataset.s!));
+        c('sent').textContent = String(st.filter((x) => x >= 1).length);
+        c('delivered').textContent = String(st.filter((x) => x >= 2).length);
+        c('read').textContent = String(st.filter((x) => x >= 3).length);
+        bar.style.width = `${(st.reduce((a, b) => a + b, 0) / (ticks.length * 3)) * 100}%`;
+      };
+      const finalState = () => { ticks.forEach((t) => set(t, 'read')); count(); c('replied').textContent = '1'; reply.classList.add('show'); };
+      if (reduce) finalState();
+      else {
+        const steps: [number, number][] = [];
+        ticks.forEach((_, i) => { steps.push([i, 1]); });
+        ticks.forEach((_, i) => { steps.push([i, 2]); });
+        [1, 0, 3, 2, 4].forEach((i) => steps.push([i, 3]));
+        const run = () => {
+          ticks.forEach((t) => set(t, 'queued')); c('replied').textContent = '0'; reply.classList.remove('show'); count();
+          let k = 0;
+          const timer = setInterval(() => {
+            if (k < steps.length) { const [i, s] = steps[k++]; set(ticks[i], order[s]); count(); if (k === 12) { c('replied').textContent = '1'; reply.classList.add('show'); } }
+            else { clearInterval(timer); setTimeout(run, 3800); }
+          }, 420);
+        };
+        setTimeout(run, 600);
+      }
+    }
+
+    // Journey line draws once when scrolled into view
+    const journey = document.getElementById('journey');
+    if (journey) {
+      if (reduce || !('IntersectionObserver' in window)) journey.classList.add('drawn');
+      else new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { journey.classList.add('drawn'); o.disconnect(); } }), { threshold: 0.4 }).observe(journey);
+    }
+  </script>
 </Base>

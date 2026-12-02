@@ -9,6 +9,7 @@
   --line: #e3e9e5;
   --bg: #ffffff;
   --bg-soft: #f4f8f5;
+  --mint: #e6f4ea;
   --card: #ffffff;
   --radius: 16px;
   --shadow: 0 1px 2px rgba(10, 31, 26, .06), 0 8px 24px rgba(10, 31, 26, .06);
@@ -38,10 +39,15 @@ p { margin: 0 0 1em; }
 .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
 .section { padding: clamp(56px, 8vw, 96px) 0; }
 .section.soft { background: var(--bg-soft); }
-.eyebrow {
-  display: inline-block; font: 600 .8rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
-  color: var(--green); margin-bottom: 14px;
-}
+.eyebrow { display: inline-block; font: 600 .95rem/1.2 var(--font-body); color: var(--green); margin-bottom: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Announcement banner */
+.announce { background: var(--deep); color: #e6f4ea; font-size: .88rem; }
+.announce .wrap { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 0; text-align: center; }
+.announce b { background: var(--lime); color: var(--deep); font-size: .72rem; border-radius: 999px; padding: 3px 9px; }
+.announce a { color: var(--lime); font-weight: 600; text-decoration: none; }
+.announce a:hover { text-decoration: underline; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
 .center { text-align: center; }
 .center .lead { margin-inline: auto; }
@@ -193,3 +199,5 @@ p { margin: 0 0 1em; }
 .form textarea { min-height: 140px; resize: vertical; }
 .form .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .form .hint { font-size: .85rem; color: var(--muted); margin: 0; }
+
+@media (max-width: 620px) { .hide-sm { display: none; } }

@@ -12,6 +12,7 @@ const nav = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/resellers', label: 'Resellers' },
   { href: URLS.apiDocs, label: 'Developers' },
+  { href: URLS.helpCentre, label: 'Docs' },
   { href: URLS.support, label: 'Contact' },
 ];
 const year = new Date().getFullYear();
@@ -43,6 +44,9 @@ const year = new Date().getFullYear();
   <slot name="head" />
 </head>
 <body>
+  <div class="announce" role="region" aria-label="Announcement">
+    <div class="wrap"><b>New</b><span>Developer API is live<span class="hide-sm">: send WhatsApp messages from your own software</span>.</span><a href={URLS.apiDocs}>Read the API docs</a></div>
+  </div>
   <header class="site-header">
     <div class="wrap nav">
       <a class="logo" href="/" aria-label="MsgCRM home"><img src="/brand/msgcrm-logo.svg" alt="MsgCRM" width="150" height="30" /></a>
