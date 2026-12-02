@@ -1,4 +1,4 @@
-const pages = ['/', '/pricing', '/contact', '/privacy', '/terms', '/refund-policy'];
+const pages = ['/', '/features', '/pricing', '/resellers', '/developers', '/contact', '/privacy', '/terms', '/refund-policy'];
 
 export function GET() {
   const urls = pages

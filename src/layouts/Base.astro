@@ -1,18 +1,18 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { BIZ, LINKS } from '../consts';
+import { BIZ, URLS } from '../config';
 
 interface Props { title: string; description: string; path: string; noindex?: boolean }
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = `${BIZ.site}${path}`;
 const fullTitle = path === '/' ? title : `${title} | MsgCRM`;
 const nav = [
-  { href: '/#features', label: 'Features' },
+  { href: '/features', label: 'Features' },
   { href: '/pricing', label: 'Pricing' },
-  { href: LINKS.docs, label: 'Docs' },
-  { href: LINKS.support, label: 'Support' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/resellers', label: 'Resellers' },
+  { href: URLS.apiDocs, label: 'Developers' },
+  { href: URLS.support, label: 'Contact' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -48,10 +48,12 @@ const year = new Date().getFullYear();
       <a class="logo" href="/" aria-label="MsgCRM home"><img src="/brand/msgcrm-logo.svg" alt="MsgCRM" width="150" height="30" /></a>
       <nav class="nav-links" id="nav-links" aria-label="Main">
         {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
+        <a class="mobile-only" href={URLS.appLogin}>Log in</a>
+        <a class="mobile-only btn btn-primary" href={URLS.appSignup}>Start free trial</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-ghost login" href={LINKS.login}>Log in</a>
-        <a class="btn btn-primary signup" href={LINKS.signup}>Start free trial</a>
+        <a class="btn btn-ghost login" href={URLS.appLogin}>Log in</a>
+        <a class="btn btn-primary signup" href={URLS.appSignup}>Start free trial</a>
         <button class="menu-btn" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><Icon name="menu" size={24} /></button>
       </div>
     </div>
@@ -74,19 +76,21 @@ const year = new Date().getFullYear();
         <div>
           <h4>Product</h4>
           <ul>
-            <li><a href="/#features">Features</a></li>
+            <li><a href="/features">Features</a></li>
             <li><a href="/pricing">Pricing</a></li>
-            <li><a href={LINKS.apk}>Android app</a></li>
-            <li><a href={LINKS.signup}>Start free trial</a></li>
+            <li><a href="/resellers">Resellers</a></li>
+            <li><a href={URLS.apiDocs}>Developers &amp; API</a></li>
+            <li><a href={URLS.appSignup}>Start free trial</a></li>
           </ul>
         </div>
         <div>
           <h4>Help</h4>
           <ul>
-            <li><a href={LINKS.docs}>Documentation</a></li>
-            <li><a href={LINKS.support}>Support portal</a></li>
+            <li><a href={URLS.helpCentre}>Help centre</a></li>
+            <li><a href={URLS.apiDocs}>API docs</a></li>
             <li><a href={BIZ.whatsapp}>WhatsApp us</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><a href={URLS.support}>Contact &amp; support</a></li>
+            <li><a href={URLS.appLogin}>Log in</a></li>
           </ul>
         </div>
         <div>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { URLS, BIZ } from '../config';
+const perks = [
+  ['globe', 'Your brand and domain', 'Run the platform on your own domain with your logo, colours and name. Your customers never see MsgCRM.'],
+  ['receipt', 'Your prices', 'Create your own plans and set your own prices. You keep the margin.'],
+  ['kanban', 'Reseller panel', 'Create customer accounts, assign plans, top up and suspend, all from one panel.'],
+  ['cart', 'Your payment methods', 'Collect payments through your own gateway or methods, straight into your account.'],
+  ['users', 'Customer management', 'See every customer, their plan, usage and status at a glance.'],
+  ['life', 'We handle the platform', 'Hosting, updates and WhatsApp connectivity stay with us, so you can focus on selling.'],
+];
+---
+<Base title="White-label reseller program" description="Sell MsgCRM as your own WhatsApp CRM: your brand, your domain, your prices, your payment methods, with a reseller panel to manage customers." path="/resellers">
+  <style>
+    .steps3 { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 40px 0 0; }
+    @media (max-width: 860px) { .steps3 { grid-template-columns: 1fr; } }
+    .steps3 li { counter-increment: s; }
+    .steps3 li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--deep); color: var(--lime); font: 700 1.1rem var(--font-head); margin-bottom: 14px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  </style>
+  <section class="page-hero">
+    <div class="wrap center">
+      <span class="eyebrow">Resellers</span>
+      <h1>Sell MsgCRM as your own product</h1>
+      <p class="lead">Launch a WhatsApp CRM under your brand, on your domain, at your prices. We run the platform and you own the customer relationship.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={URLS.support}>Talk to us about reselling</a>
+        <a class="btn btn-ghost" href={BIZ.whatsapp}>Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">What you get</span><h2>A complete white-label platform</h2></div>
+      <div class="grid grid-3" style="margin-top:36px">
+        {perks.map(([i, t, d]) => <div class="card"><div class="icon"><Icon name={i} /></div><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow">How it works</span><h2>Live in three steps</h2></div>
+      <ol class="steps3">
+        <li class="card"><h3>Talk to us</h3><p>Tell us about your business and customers. We agree reseller pricing and set up your panel.</p></li>
+        <li class="card"><h3>Add your brand</h3><p>Point your domain, upload your logo and colours, set your plans and prices, and connect your payment method.</p></li>
+        <li class="card"><h3>Start selling</h3><p>Sign up customers under your brand and manage them from your reseller panel. We keep the platform running.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Ready to launch your own WhatsApp CRM?</h2>
+        <p>Get reseller pricing and a walkthrough of the reseller panel.</p>
+        <div class="actions">
+          <a class="btn btn-lime" href={URLS.support}>Contact us</a>
+          <a class="btn btn-outline-light" href={BIZ.whatsapp}>WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

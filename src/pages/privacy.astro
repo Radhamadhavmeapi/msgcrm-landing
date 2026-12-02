@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { BIZ, LINKS } from '../consts';
+import { BIZ, URLS } from '../config';
 const toc: [string, string][] = [
   ['who', 'Who we are'], ['collect', 'What we collect'], ['use', 'How we use it'], ['gdpr', 'Legal basis (GDPR)'],
   ['sharing', 'Sharing'], ['retention', 'Retention'], ['rights', 'Your rights'], ['cookies', 'Cookies'],
@@ -11,7 +11,7 @@ const toc: [string, string][] = [
   <div class="note"><p><strong>In short:</strong> MsgCRM is operated by {BIZ.legalName}. We collect the data needed to provide the service, protect it with industry-standard security, never sell it to third parties, and you can access, correct or delete it at any time.</p></div>
 
   <h2 id="who">1. Who we are</h2>
-  <p>MsgCRM is a product of {BIZ.brand} ({BIZ.legalName}), a business registered in India with its address at {BIZ.address}. We run this website at <a href={BIZ.site}>msgcrm.in</a> and the MsgCRM application at <a href={LINKS.login}>msg.msgcrm.in</a>.</p>
+  <p>MsgCRM is a product of {BIZ.brand} ({BIZ.legalName}), a business registered in India with its address at {BIZ.address}. We run this website at <a href={BIZ.site}>msgcrm.in</a> and the MsgCRM application at <a href={URLS.appLogin}>{new URL(URLS.appLogin).host}</a>.</p>
   <p>For any privacy question, email <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a> or call <a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a>.</p>
 
   <h2 id="collect">2. Information we collect</h2>

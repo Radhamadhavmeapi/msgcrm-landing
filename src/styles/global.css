@@ -73,6 +73,9 @@ p { margin: 0 0 1em; }
 .nav-cta { display: flex; gap: 10px; align-items: center; }
 .nav-cta .btn { padding: 10px 18px; font-size: .92rem; }
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
+.nav-links .mobile-only { display: none; }
+.nav-links.open .mobile-only { display: inline-flex; }
+.nav-links.open .btn { color: #fff; }
 @media (max-width: 900px) {
   .menu-btn { display: block; }
   .nav-links, .nav-cta .login { display: none; }
@@ -155,7 +158,8 @@ p { margin: 0 0 1em; }
 .legal nav ol { margin: 0; padding-left: 18px; display: grid; gap: 7px; color: var(--muted); }
 .legal nav a { color: var(--muted); text-decoration: none; }
 .legal nav a:hover { color: var(--green); }
-@media (max-width: 860px) { .legal { grid-template-columns: 1fr; } .legal nav { display: none; } }
+.legal > * { min-width: 0; }
+@media (max-width: 860px) { .legal { grid-template-columns: minmax(0, 1fr); } .legal nav { display: none; } }
 .prose { max-width: 76ch; }
 .prose h2 { font-size: 1.35rem; margin-top: 2.2em; scroll-margin-top: 90px; }
 .prose h2:first-child { margin-top: 0; }

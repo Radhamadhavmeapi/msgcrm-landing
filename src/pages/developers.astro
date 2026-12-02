@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { URLS } from '../config';
+
+const base = URLS.apiBase;
+const textBody = `{"number_id": 12, "to": "+919876543210", "type": "text", "text": "Hi {{name}}, your order has shipped!"}`;
+const mediaBody = `{"number_id": 12, "to": "+919876543210", "type": "image", "media_url": "https://example.com/invoice.png", "caption": "Your invoice"}`;
+
+const examples: Record<string, { label: string; text: string; media: string }> = {
+  curl: {
+    label: 'cURL',
+    text: `curl -X POST ${base}/messages \\
+  -H "Authorization: Bearer msk_your_key" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: order-1042-shipped" \\
+  -d '${textBody}'`,
+    media: `curl -X POST ${base}/messages \\
+  -H "Authorization: Bearer msk_your_key" \\
+  -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: invoice-1042" \\
+  -d '${mediaBody}'`,
+  },
+  php: {
+    label: 'PHP',
+    text: `<?php
+$ch = curl_init('${base}/messages');
+curl_setopt_array($ch, [
+  CURLOPT_POST => true,
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_HTTPHEADER => [
+    'Authorization: Bearer msk_your_key',
+    'Content-Type: application/json',
+    'Idempotency-Key: order-1042-shipped',
+  ],
+  CURLOPT_POSTFIELDS => json_encode([
+    'number_id' => 12,
+    'to'        => '+919876543210',
+    'type'      => 'text',
+    'text'      => 'Hi {{name}}, your order has shipped!',
+  ]),
+]);
+$response = json_decode(curl_exec($ch), true);`,
+    media: `<?php
+$ch = curl_init('${base}/messages');
+curl_setopt_array($ch, [
+  CURLOPT_POST => true,
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_HTTPHEADER => [
+    'Authorization: Bearer msk_your_key',
+    'Content-Type: application/json',
+    'Idempotency-Key: invoice-1042',
+  ],
+  CURLOPT_POSTFIELDS => json_encode([
+    'number_id' => 12,
+    'to'        => '+919876543210',
+    'type'      => 'image',
+    'media_url' => 'https://example.com/invoice.png',
+    'caption'   => 'Your invoice',
+  ]),
+]);
+$response = json_decode(curl_exec($ch), true);`,
+  },
+  node: {
+    label: 'Node.js',
+    text: `const res = await fetch('${base}/messages', {
+  method: 'POST',
+  headers: {
+    Authorization: 'Bearer msk_your_key',
+    'Content-Type': 'application/json',
+    'Idempotency-Key': 'order-1042-shipped',
+  },
+  body: JSON.stringify({
+    number_id: 12,
+    to: '+919876543210',
+    type: 'text',
+    text: 'Hi {{name}}, your order has shipped!',
+  }),
+});
+const { data } = await res.json();`,
+    media: `const res = await fetch('${base}/messages', {
+  method: 'POST',
+  headers: {
+    Authorization: 'Bearer msk_your_key',
+    'Content-Type': 'application/json',
+    'Idempotency-Key': 'invoice-1042',
+  },
+  body: JSON.stringify({
+    number_id: 12,
+    to: '+919876543210',
+    type: 'image',
+    media_url: 'https://example.com/invoice.png',
+    caption: 'Your invoice',
+  }),
+});
+const { data } = await res.json();`,
+  },
+  python: {
+    label: 'Python',
+    text: `import requests
+
+res = requests.post(
+    "${base}/messages",
+    headers={
+        "Authorization": "Bearer msk_your_key",
+        "Idempotency-Key": "order-1042-shipped",
+    },
+    json={
+        "number_id": 12,
+        "to": "+919876543210",
+        "type": "text",
+        "text": "Hi {{name}}, your order has shipped!",
+    },
+)
+data = res.json()["data"]`,
+    media: `import requests
+
+res = requests.post(
+    "${base}/messages",
+    headers={
+        "Authorization": "Bearer msk_your_key",
+        "Idempotency-Key": "invoice-1042",
+    },
+    json={
+        "number_id": 12,
+        "to": "+919876543210",
+        "type": "image",
+        "media_url": "https://example.com/invoice.png",
+        "caption": "Your invoice",
+    },
+)
+data = res.json()["data"]`,
+  },
+};
+
+const verify = `// Node.js: verify a webhook before trusting it
+import crypto from 'node:crypto';
+
+function isValidWebhook(rawBody, signatureFromHeader, webhookSecret) {
+  const expected = crypto.createHmac('sha256', webhookSecret).update(rawBody).digest('hex');
+  return signatureFromHeader.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(signatureFromHeader), Buffer.from(expected));
+}`;
+
+const endpoints: [string, string, string][] = [
+  ['GET', '/me', 'Workspace, usage and the scopes of your key'],
+  ['GET', '/numbers', 'List your WhatsApp numbers'],
+  ['GET', '/numbers/{number}', 'Status of one number'],
+  ['GET', '/numbers/{number}/qr', 'Current QR or pairing code while linking'],
+  ['POST', '/messages', 'Send a message'],
+  ['POST', '/messages/bulk', 'Send the same message to many people, paced'],
+  ['GET', '/messages/{message}', 'Message status (sent, delivered, read, failed)'],
+  ['GET', '/contacts', 'List contacts'],
+  ['POST', '/contacts', 'Create a contact'],
+  ['GET', '/contacts/{contact}', 'Get a contact'],
+  ['PATCH', '/contacts/{contact}', 'Update a contact'],
+  ['DELETE', '/contacts/{contact}', 'Delete a contact'],
+  ['POST', '/contacts/{contact}/tags', 'Add tags'],
+  ['DELETE', '/contacts/{contact}/tags/{tag}', 'Remove a tag'],
+  ['GET', '/numbers/{number}/groups', 'Groups of a number'],
+  ['POST', '/groups/{group}/messages', 'Post to a group'],
+  ['POST', '/campaigns', 'Create and start a campaign'],
+  ['GET', '/campaigns/{campaign}', 'Campaign progress'],
+  ['POST', '/flows/{flow}/trigger', 'Start a published chatbot flow for a phone'],
+];
+const scopes = ['numbers.read', 'messages.send', 'messages.read', 'contacts.read', 'contacts.write', 'groups', 'campaigns', 'flows'];
+const toc: [string, string][] = [['overview', 'Overview'], ['auth', 'Authentication'], ['send', 'Send a message'], ['endpoints', 'Endpoints'], ['webhooks', 'Webhooks'], ['idempotency', 'Idempotency'], ['limits', 'Rate limits'], ['errors', 'Errors']];
+---
+<Base title="Developers & API" description="MsgCRM REST API: send WhatsApp text and media messages, manage contacts, campaigns, groups and chatbot flows, with API keys, webhooks and idempotency." path="/developers">
+  <style>
+    pre { background: var(--deep); color: #e6f4ea; border-radius: 12px; padding: 18px; overflow-x: auto; font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 1.4em; }
+    code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef4f0; padding: 2px 6px; border-radius: 6px; }
+    pre code { background: none; padding: 0; font: inherit; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: 600 .85rem var(--font-body); cursor: pointer; color: var(--muted); }
+    .tabs button[aria-selected="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: .92rem; margin-bottom: 1.4em; display: block; overflow-x: auto; }
+    .tbl th, .tbl td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl td:first-child { font-weight: 700; color: var(--green); white-space: nowrap; }
+    .tbl td:nth-child(2) { white-space: nowrap; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.4em; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  </style>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Developers</span>
+      <h1>The MsgCRM API</h1>
+      <p class="lead">Send WhatsApp messages, manage contacts and run campaigns and chatbot flows from your own software, with a simple JSON REST API.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={URLS.appSignup}>Get your API key <Icon name="arrow" size={18} /></a>
+        <a class="btn btn-ghost" href={URLS.openApiSpec}>OpenAPI spec (JSON)</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap legal">
+      <nav aria-label="On this page"><ol>{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ol></nav>
+      <article class="prose" style="max-width:none">
+        <h2 id="overview">Overview</h2>
+        <p>All requests go to this base URL and send and receive JSON:</p>
+        <pre><code>{base}</code></pre>
+        <p>The full machine-readable reference is the <a href={URLS.openApiSpec}>OpenAPI 3.1 specification</a>. You can import it into Postman, Insomnia or your code generator.</p>
+
+        <h2 id="auth">Authentication & API keys</h2>
+        <p>Create an API key in your MsgCRM account. Keys start with <code>msk_</code>. Send yours in the <code>Authorization</code> header of every request:</p>
+        <pre><code>Authorization: Bearer msk_your_key</code></pre>
+        <p>Each key has scopes, so you can give an integration only the access it needs:</p>
+        <div class="chips">{scopes.map((s) => <code>{s}</code>)}</div>
+        <p>Keep keys secret and only use them from your server. Call <code>GET /me</code> to check a key and see its scopes and your usage. A missing or invalid key returns <code>401</code>. A key without the right scope, or a plan without the feature, returns <code>403</code>.</p>
+
+        <h2 id="send">Send a message</h2>
+        <p><code>POST /messages</code> needs <code>number_id</code> (from <code>GET /numbers</code>), <code>to</code> (with country code) and <code>type</code>: <code>text</code>, <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code>, <code>template</code>, <code>location</code>, <code>contact</code>, <code>poll</code> or <code>buttons</code>. Text supports <code>{'{{name}}'}</code>, <code>{'{{custom.x}}'}</code> and spintax like <code>{'{Hi|Hello}'}</code>.</p>
+        {[['text', 'Send a text message'], ['media', 'Send a media message']].map(([kind, title]) => (
+          <div data-tabset>
+            <h3>{title}</h3>
+            <div class="tabs" role="tablist">
+              {Object.entries(examples).map(([k, ex], i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={k}>{ex.label}</button>)}
+            </div>
+            {Object.entries(examples).map(([k, ex], i) => <pre data-panel={k} hidden={i !== 0}><code>{kind === 'text' ? ex.text : ex.media}</code></pre>)}
+          </div>
+        ))}
+        <p>For media, pass a public <code>https</code> <code>media_url</code> or the <code>media_id</code> of a file in your media library. A successful send returns <code>201</code> with the message, including its <code>id</code> and <code>status</code>. Check delivery later with <code>GET /messages/{'{id}'}</code>.</p>
+
+        <h2 id="endpoints">Endpoints</h2>
+        <table class="tbl">
+          <thead><tr><th>Method</th><th>Path</th><th>What it does</th></tr></thead>
+          <tbody>{endpoints.map(([m, p, d]) => <tr><td>{m}</td><td><code>{p}</code></td><td>{d}</td></tr>)}</tbody>
+        </table>
+
+        <h2 id="webhooks">Webhooks</h2>
+        <p>Add a webhook URL in your MsgCRM account to receive events, such as incoming messages and delivery status updates, as JSON <code>POST</code> requests to your server.</p>
+        <p>Every webhook is signed with an HMAC-SHA256 signature of the raw request body, using your webhook secret. Always verify the signature before trusting a webhook. The signature header name and your secret are shown in your webhook settings.</p>
+        <pre><code>{verify}</code></pre>
+        <p>Reply with a <code>2xx</code> status quickly, then do slow work in the background.</p>
+
+        <h2 id="idempotency">Idempotency</h2>
+        <p>Add an <code>Idempotency-Key</code> header to <code>POST</code> requests, using a unique value per action such as an order ID. If a request times out and you retry it with the same key, the action is not repeated, so a customer never gets the same message twice.</p>
+
+        <h2 id="limits">Rate limits</h2>
+        <p>Limits depend on your plan and on each number’s sending caps. If you send too fast you get <code>429 Too Many Requests</code> with a <code>Retry-After</code> header. Wait that many seconds, then retry with the same <code>Idempotency-Key</code>. For large sends, use <code>POST /messages/bulk</code> or <code>POST /campaigns</code>, which pace messages for you with <code>min_delay</code> and <code>max_delay</code>.</p>
+
+        <h2 id="errors">Errors</h2>
+        <p>Errors always have the same shape:</p>
+        <pre><code>{`{"error": {"code": "opted_out", "message": "This contact has opted out.", "details": {}}}`}</code></pre>
+        <p>Common codes include <code>validation_failed</code>, <code>opted_out</code> and <code>number_not_connected</code>. Sends to opted-out contacts, disconnected numbers, or beyond your number caps or plan limits are refused with <code>422</code>.</p>
+
+        <div class="cta-band" style="margin-top:40px">
+          <h2>Start building today</h2>
+          <p>Create a free account, connect a number and generate your first API key in minutes.</p>
+          <div class="actions">
+            <a class="btn btn-lime" href={URLS.appSignup}>Get your API key</a>
+            <a class="btn btn-outline-light" href={URLS.support}>Talk to us</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-tabset]').forEach((set) => {
+      set.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.tab;
+          // switch every tab set on the page to the same language
+          document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === k)));
+          document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== k));
+        }),
+      );
+    });
+  </script>
+</Base>

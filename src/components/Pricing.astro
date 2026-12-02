@@ -1,5 +1,5 @@
 ---
-import { PLANS, PLAN_FEATURES, LINKS, TRIAL_DAYS } from '../consts';
+import { PLANS, PLAN_FEATURES, URLS, TRIAL_DAYS } from '../config';
 ---
 <div class="center">
   <div class="billing-toggle" role="group" aria-label="Billing period">
@@ -23,7 +23,7 @@ import { PLANS, PLAN_FEATURES, LINKS, TRIAL_DAYS } from '../consts';
         <li>{p.maxFile} max file size</li>
         {p.extras.map((f) => <li>{f}</li>)}
       </ul>
-      <a class:list={['btn', p.featured ? 'btn-lime' : 'btn-primary']} href={LINKS.signup}>Start {TRIAL_DAYS}-day free trial</a>
+      <a class:list={['btn', p.featured ? 'btn-lime' : 'btn-primary']} href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a>
     </div>
   ))}
 </div>

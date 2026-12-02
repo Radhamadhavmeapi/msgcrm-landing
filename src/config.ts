@@ -1,22 +1,32 @@
+// Single source of truth for every external URL and contact detail on the site.
+// Change a value here and every page picks it up on the next build.
+
+export const URLS = {
+  appSignup: 'https://login.msgcrm.in/register',
+  appLogin: 'https://login.msgcrm.in/login',
+  helpCentre: 'https://login.msgcrm.in/help', // needs login for now
+  apiDocs: '/developers',
+  support: '/contact', // WhatsApp + email
+  apiBase: 'https://loginapi.msgcrm.in/api/v1',
+  openApiSpec: 'https://loginapi.msgcrm.in/api/v1/openapi.json',
+  whatsapp: '919152346237', // digits only, used for wa.me links
+  email: 'Connect@msgcrm.in',
+};
+
+export const waLink = (text?: string) =>
+  `https://wa.me/${URLS.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
 export const BIZ = {
   product: 'MsgCRM',
   legalName: 'RadhaMadhav WebStore LLP',
   brand: 'TheWebStore028',
   address: 'Thane, Maharashtra - 421204, India',
-  email: 'Connect@msgcrm.in',
+  email: URLS.email,
   phone: '+91 91523 46237',
   phoneRaw: '+919152346237',
-  whatsapp: 'https://wa.me/919152346237',
+  whatsapp: waLink(),
   hours: 'Mon–Sat, 9 AM – 7 PM IST',
   site: 'https://msgcrm.in',
-};
-
-export const LINKS = {
-  login: 'https://msg.msgcrm.in/login',
-  signup: 'https://msg.msgcrm.in/signup',
-  support: 'https://support.msgcrm.in/',
-  docs: 'https://documentation.msgcrm.in/',
-  apk: '/MsgCRM.apk',
 };
 
 export const TRIAL_DAYS = 2;

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Pricing from '../components/Pricing.astro';
 import Cta from '../components/Cta.astro';
-import { LINKS, BIZ, TRIAL_DAYS } from '../consts';
+import { URLS, BIZ, TRIAL_DAYS } from '../config';
 
 const features = [
   ['chat', 'Multi-number WhatsApp', 'Connect several numbers and run every team inbox from one dashboard.'],
@@ -30,7 +30,7 @@ const faqs = [
   ['Does MsgCRM use the official WhatsApp API?', 'Yes. MsgCRM works with the official WhatsApp Business (Meta Cloud) API. You remain responsible for following Meta’s messaging policies.'],
   ['What happens when my free trial ends?', `Your ${TRIAL_DAYS}-day trial does not charge you automatically. Pick a plan to keep going and your data and settings stay as they are.`],
   ['Can my team share one account?', 'Yes. Add agents, managers and admins with role-based permissions and work from a shared inbox.'],
-  ['Is there a mobile app?', 'Yes. Android users can install our app. On iPhone and iPad, MsgCRM works in any modern browser.'],
+  ['Can I use MsgCRM on my phone?', 'Yes. MsgCRM works in any modern browser on Android, iPhone and iPad, as well as on desktop.'],
 ];
 ---
 <Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM and automation platform: AI chatbots, bulk campaigns, shared inbox, CRM pipeline, invoicing and more in one dashboard." path="/">
@@ -81,7 +81,7 @@ const faqs = [
         <h1>Run your business on <em>WhatsApp</em>, on autopilot.</h1>
         <p class="lead">MsgCRM puts your WhatsApp chats, AI chatbots, bulk campaigns, CRM pipeline and invoices in one dashboard, so your team can reply faster and close more deals.</p>
         <div class="actions">
-          <a class="btn btn-primary" href={LINKS.signup}>Start {TRIAL_DAYS}-day free trial <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-primary" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost" href="/pricing">See pricing</a>
         </div>
         <ul class="ticks">
@@ -117,6 +117,7 @@ const faqs = [
           <div class="card"><div class="icon"><Icon name={icon} /></div><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
+      <p class="center" style="margin-top:32px"><a class="btn btn-ghost" href="/features">See all features <Icon name="arrow" size={18} /></a></p>
     </div>
   </section>
 
@@ -155,7 +156,7 @@ const faqs = [
         <span class="eyebrow">AI chatbots</span>
         <h2>Chatbots that qualify leads and close deals</h2>
         <p class="lead">Answer questions, send product cards and book follow-ups automatically, and bring in a person only when it matters.</p>
-        <a class="btn btn-primary" href={LINKS.signup} style="margin-top:12px">Try the AI chatbot</a>
+        <a class="btn btn-primary" href={URLS.appSignup} style="margin-top:12px">Try the AI chatbot</a>
       </div>
     </div>
   </section>
@@ -181,9 +182,9 @@ const faqs = [
     <div class="wrap">
       <div class="center"><span class="eyebrow">We’ve got your back</span><h2>Help whenever you need it</h2></div>
       <div class="grid grid-3" style="margin-top:36px">
-        <div class="card"><div class="icon"><Icon name="life" /></div><h3>Support portal</h3><p>Raise a ticket with secure OTP login and get status updates on WhatsApp.</p><a href={LINKS.support}>Open support portal <Icon name="arrow" size={16} /></a></div>
-        <div class="card"><div class="icon"><Icon name="book" /></div><h3>Documentation</h3><p>Step-by-step guides for every module, from connecting a number to the API.</p><a href={LINKS.docs}>Read the docs <Icon name="arrow" size={16} /></a></div>
-        <div class="card"><div class="icon"><Icon name="android" /></div><h3>Android app</h3><p>Manage chats and leads from your phone. On iPhone, use any browser.</p><a href={LINKS.apk}>Download the app <Icon name="arrow" size={16} /></a></div>
+        <div class="card"><div class="icon"><Icon name="chat" /></div><h3>WhatsApp &amp; email support</h3><p>Message our team on WhatsApp or email us. We reply fast during business hours.</p><a href={URLS.support}>Contact support <Icon name="arrow" size={16} /></a></div>
+        <div class="card"><div class="icon"><Icon name="book" /></div><h3>Help centre</h3><p>Step-by-step guides for every module, inside your MsgCRM account.</p><a href={URLS.helpCentre}>Open the help centre <Icon name="arrow" size={16} /></a></div>
+        <div class="card"><div class="icon"><Icon name="code" /></div><h3>Developer API</h3><p>Send messages, sync contacts and start campaigns from your own systems.</p><a href={URLS.apiDocs}>Read the API docs <Icon name="arrow" size={16} /></a></div>
       </div>
     </div>
   </section>

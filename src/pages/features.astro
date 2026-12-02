@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { URLS } from '../config';
+
+const groups: { id: string; icon: string; title: string; intro: string; items: string[] }[] = [
+  { id: 'numbers', icon: 'phone', title: 'WhatsApp connection & numbers', intro: 'Connect and run several WhatsApp numbers from one workspace.',
+    items: ['Link a number by QR code or pairing code', 'Live status for every number (connected, disconnected, linking)', 'Several numbers per workspace, shared with your team', 'Choose which number sends each message or campaign'] },
+  { id: 'campaigns', icon: 'megaphone', title: 'Campaigns', intro: 'Reach thousands of contacts without blasting them all at once.',
+    items: ['Send to a list, a segment or contacts with chosen tags', 'Schedule campaigns for later', 'Paced sending with a random delay between messages', 'Rotate sending across several numbers', 'Live progress: sent, delivered, read, replied, failed and skipped', 'Opted-out contacts are skipped automatically'] },
+  { id: 'quick-send', icon: 'template', title: 'Quick Send & templates', intro: 'Send one message fast, or reuse a template every time.',
+    items: ['Text, image, video, audio and document messages', 'Location, contact card, poll and button messages', 'Reusable templates with variables', 'Personalise with {{name}}, custom fields and your own variables', 'Spintax ({Hi|Hello}) so every message reads a little differently', 'Media library for files you send often'] },
+  { id: 'crm', icon: 'kanban', title: 'Contacts, CRM & pipeline', intro: 'Every customer, conversation and deal in one place.',
+    items: ['Contact records with name, email, company and custom fields', 'Tags and segments for targeting', 'Opt-out tracking per contact', 'Sales pipeline with deal stages', 'Import and export contacts'] },
+  { id: 'inbox', icon: 'inbox', title: 'Live Chat team inbox', intro: 'Your whole team answering customers from one shared inbox.',
+    items: ['Shared inbox across all your numbers', 'Assign chats to agents', 'Internal notes and chat history', 'Hand over from chatbot to a human agent'] },
+  { id: 'automation', icon: 'zap', title: 'Automation', intro: 'Let routine replies and follow-ups run themselves.',
+    items: ['Keyword auto-replies with media and buttons', 'Triggers on new messages and new leads', 'Scheduled and drip follow-ups', 'Automatic tagging of contacts'] },
+  { id: 'flows', icon: 'flow', title: 'Chatbot flow builder', intro: 'Build conversations visually, without code.',
+    items: ['Drag-and-drop flow editor', 'Questions, conditions, buttons and branches', 'Collect answers into contact fields', 'Publish a flow and start it for any contact, including from the API'] },
+  { id: 'ai', icon: 'sparkles', title: 'AI', intro: 'AI that answers, qualifies and writes for you.',
+    items: ['AI chatbot replies using OpenAI or Gemini', 'Lead qualification and routing', 'AI help writing campaign and template text'] },
+  { id: 'groups', icon: 'users', title: 'Group tools', intro: 'Work with the WhatsApp groups your numbers belong to.',
+    items: ['List the groups for each number', 'Post messages to groups', 'Export group members to contacts'] },
+  { id: 'number-tools', icon: 'shield', title: 'Number tools', intro: 'Keep your numbers healthy and your lists clean.',
+    items: ['Per-number sending limits and caps', 'Pacing controls to send at a safe rate', 'Opt-out handling built in'] },
+  { id: 'links', icon: 'link', title: 'Links, QR codes & website widget', intro: 'Turn website visitors and offline customers into chats.',
+    items: ['Click-to-chat links with a pre-filled message', 'QR codes that open a chat with you', 'WhatsApp chat widget for your website', 'Short links with click tracking'] },
+  { id: 'api', icon: 'code', title: 'Developer API & webhooks', intro: 'Connect MsgCRM to your own software.',
+    items: ['REST API for messages, contacts, tags, groups, campaigns and flows', 'API keys with per-key scopes', 'Idempotency keys for safe retries', 'Webhooks for incoming messages and status updates', 'OpenAPI 3.1 specification'] },
+  { id: 'integrations', icon: 'globe', title: 'Integrations', intro: 'Works with the tools you already use.',
+    items: ['Google Sheets', 'Facebook Lead Ads', 'Shopify and WooCommerce', 'OpenAI and Gemini', 'Anything else through the API and webhooks'] },
+  { id: 'reports', icon: 'chart', title: 'Reports', intro: 'See what is working.',
+    items: ['Campaign results: delivered, read, replied and failed', 'Message status for every send', 'Team and inbox activity', 'Workspace usage against your plan'] },
+  { id: 'billing', icon: 'receipt', title: 'Billing', intro: 'Simple plans, paid the way you prefer.',
+    items: ['Monthly or annual plans', 'Pay by card, UPI, net banking or wallet through Razorpay', 'GST invoices for every payment', 'Upgrade or downgrade from your dashboard'] },
+  { id: 'white-label', icon: 'template', title: 'White-label', intro: 'Sell MsgCRM as your own product.',
+    items: ['Your brand, logo and domain', 'Your own prices and plans', 'Reseller panel to manage customers', 'Your own payment methods'] },
+  { id: 'security', icon: 'shield', title: 'Security & roles', intro: 'The right access for every person on your team.',
+    items: ['Role-based access for admins, managers and agents', 'Scoped API keys you can revoke at any time', 'Encrypted connections everywhere'] },
+];
+---
+<Base title="Features" description="Every MsgCRM feature: WhatsApp numbers, campaigns, templates, CRM, team inbox, chatbot flows, AI, API & webhooks, integrations, reports, white-label and more." path="/features">
+  <style>
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+    .jump a { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font-size: .88rem; color: var(--ink); text-decoration: none; }
+    .jump a:hover { border-color: var(--green); color: var(--green); }
+    .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 820px) { .groups { grid-template-columns: 1fr; } }
+    .group { scroll-margin-top: 90px; }
+    .group header { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+    .group header .icon { margin: 0; flex: none; }
+    .group h2 { font-size: 1.2rem; margin: 0; }
+    .group > p { color: var(--muted); }
+    .group ul { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 6px; color: #3a403d; font-size: .95rem; }
+    .more { margin-top: 14px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  </style>
+  <section class="page-hero">
+    <div class="wrap center">
+      <span class="eyebrow">Features</span>
+      <h1>Everything you need to sell and support on WhatsApp</h1>
+      <p class="lead">Numbers, campaigns, CRM, team inbox, chatbots, AI and an API, all in one workspace.</p>
+      <nav class="jump" aria-label="Feature areas">{groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</nav>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap groups">
+      {groups.map((g) => (
+        <article class="card group" id={g.id}>
+          <header><div class="icon"><Icon name={g.icon} /></div><h2>{g.title}</h2></header>
+          <p>{g.intro}</p>
+          <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+          {g.id === 'api' && <a class="more" href={URLS.apiDocs}>Read the API docs <Icon name="arrow" size={16} /></a>}
+          {g.id === 'white-label' && <a class="more" href="/resellers">Become a reseller <Icon name="arrow" size={16} /></a>}
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>
