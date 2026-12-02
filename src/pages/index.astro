@@ -25,9 +25,9 @@ const features = [
 ];
 const integrations = ['WhatsApp', 'Instagram', 'Facebook', 'Telegram', 'Google Sheets', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini'];
 const faqs = [
-  ['Can I connect more than one WhatsApp number?', 'Yes. Business includes 6 connected accounts and Premium includes 20, all managed from one dashboard.'],
+  ['Can I connect more than one WhatsApp number?', 'Yes. Starter includes 2 WhatsApp numbers and Premium includes 5, all managed from one dashboard.'],
   ['Do I need technical skills to build a chatbot?', 'No. The visual bot builder is drag and drop. Most people have a working bot within a few minutes.'],
-  ['Does MsgCRM use the official WhatsApp API?', 'Yes. MsgCRM works with the official WhatsApp Business (Meta Cloud) API. You remain responsible for following Meta’s messaging policies.'],
+  ['How do I connect my WhatsApp number?', 'Scan a QR code or enter a pairing code from your phone, just like linking WhatsApp Web. You remain responsible for following WhatsApp’s terms and messaging policies.'],
   ['What happens when my free trial ends?', `Your ${TRIAL_DAYS}-day trial does not charge you automatically. Pick a plan to keep going and your data and settings stay as they are.`],
   ['Can my team share one account?', 'Yes. Add agents, managers and admins with role-based permissions and work from a shared inbox.'],
   ['Can I use MsgCRM on my phone?', 'Yes. MsgCRM works in any modern browser on Android, iPhone and iPad, as well as on desktop.'],
@@ -85,7 +85,7 @@ const faqs = [
           <a class="btn btn-ghost" href="/pricing">See pricing</a>
         </div>
         <ul class="ticks">
-          <li>No credit card</li><li>Official WhatsApp API</li><li>Cancel anytime</li>
+          <li>No credit card</li><li>Link by QR code</li><li>Cancel anytime</li>
         </ul>
       </div>
       <div class="phone" aria-hidden="true">
@@ -93,7 +93,7 @@ const faqs = [
           <div class="chat-top"><img src="/favicon.svg" alt="" /><div><strong>MsgCRM Assistant</strong><small>online · AI bot</small></div></div>
           <div class="msgs">
             <div class="msg out">Hi, what are your plans?</div>
-            <div class="msg in">Hi! 👋 We have two plans, Business (₹799/mo) and Premium (₹999/mo). Both include the AI chatbot, bulk campaigns and CRM.
+            <div class="msg in">Hi! 👋 We have two plans, Starter (₹599/mo) and Premium (₹799/mo). Both include the AI chatbot, campaigns and CRM.
               <div class="btns"><span>Start free trial</span><span>Talk to sales</span></div>
             </div>
             <div class="msg out">Talk to sales</div>
@@ -173,7 +173,7 @@ const faqs = [
     <div class="wrap center">
       <span class="eyebrow">Pricing</span>
       <h2>Simple plans, no surprises</h2>
-      <p class="lead">Start with a free trial and choose monthly or annual billing when you are ready.</p>
+      <p class="lead">Start with a free trial, then pick the plan that fits. Billed monthly, cancel anytime.</p>
       <Pricing />
     </div>
   </section>

@@ -32,42 +32,33 @@ export const BIZ = {
 export const TRIAL_DAYS = 2;
 export const LEGAL_UPDATED = '2 December 2026';
 
-export const PLANS = [
+// Mirrors login.msgcrm.in/admin/plans. null = unlimited.
+export type Plan = {
+  name: string;
+  price: number;
+  blurb: string;
+  featured: boolean;
+  limits: { numbers: number | null; messages: number | null; contacts: number | null; storageMb: number | null; team: number | null; campaigns: number | null; flows: number | null; apiCalls: number | null; aiTokens: number | null };
+  features: string[];
+};
+
+export const PLAN_FEATURES = ['Developer API', 'Webhooks', 'Chatbot', 'Flow builder', 'AI features', 'Group tools', 'CRM pipeline'];
+
+export const PLANS: Plan[] = [
   {
-    name: 'Business',
-    monthly: 799,
-    annual: 639,
-    blurb: 'For growing businesses that want leads, automation and customer chats in one place.',
-    accounts: 6,
-    maxFile: '20 MB',
+    name: 'Starter',
+    price: 599,
+    blurb: 'For small teams getting started with WhatsApp sales and support.',
     featured: false,
-    extras: ['Business Profile manager'],
+    limits: { numbers: 2, messages: 10000, contacts: 10000, storageMb: null, team: 2, campaigns: 100, flows: 10, apiCalls: 10000, aiTokens: null },
+    features: PLAN_FEATURES,
   },
   {
     name: 'Premium',
-    monthly: 999,
-    annual: 799,
-    blurb: 'Everything in Business, with more connected accounts and priority support for busy teams.',
-    accounts: 20,
-    maxFile: '15 MB',
+    price: 799,
+    blurb: 'Unlimited messages, contacts and campaigns for growing businesses.',
     featured: true,
-    extras: ['Priority support'],
+    limits: { numbers: 5, messages: null, contacts: null, storageMb: null, team: 5, campaigns: null, flows: null, apiCalls: null, aiTokens: null },
+    features: PLAN_FEATURES,
   },
-];
-
-export const PLAN_FEATURES = [
-  'Bulk messaging & campaigns',
-  'AI chatbot (OpenAI & Gemini)',
-  'Autoresponder',
-  'Button, list & carousel messages',
-  'Polls & form builder',
-  'Template manager',
-  'WhatsApp Meta (Cloud) API',
-  'Number warmer',
-  'Link generator & URL shortener',
-  'OpenAI content & image generator',
-  'Image editor',
-  'Cloud import',
-  'REST API access',
-  '100 MB storage',
 ];
