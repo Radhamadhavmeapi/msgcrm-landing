@@ -22,8 +22,9 @@ RewriteRule ^(support|documentation|Documentation)(/|$) - [L]
 RewriteRule ^MsgCRM\.apk$ - [L]
 RewriteRule ^\.well-known/ - [L]
 
-# 3. Never expose Git metadata.
+# 3. Never expose Git metadata or the backup archives left in public_html.
 RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule ^(msgcrm|support)\.zip$ - [F,L,NC]
 
 # 4. www -> apex, and force HTTPS.
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
