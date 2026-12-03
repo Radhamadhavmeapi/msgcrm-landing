@@ -3,6 +3,7 @@
 // - Keeps utm_*, fbclid and gclid in sessionStorage from landing to form submit.
 // - Pixel: PageView everywhere, ViewContent when `viewContent` is set.
 // - window.msgcrmTrack.lead(eventId, formType) fires Lead with the same event_id sent to the server.
+//   LeadForm calls it only when the server answers "qualified".
 //   No personal data is ever passed to the pixel.
 import { ADS } from '../config';
 interface Props { viewContent?: string }

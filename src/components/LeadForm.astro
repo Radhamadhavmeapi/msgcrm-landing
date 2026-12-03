@@ -195,8 +195,11 @@ const siteKey = ADS.turnstileSiteKey.trim();
         try { data = await res.json(); } catch {}
         if (!res.ok) throw new Error(data.error?.message || `Something went wrong (error ${res.status}).`);
         const status = (data.status || data.result || data.data?.status || '').toLowerCase();
-        (window as any).msgcrmTrack?.lead(eventId, kind);
-        await new Promise((r) => setTimeout(r, 350)); // let the pixel request go out
+        // Meta Pixel Lead only for qualified leads (same event_id as the server, for dedup).
+        if (status === 'qualified') {
+          (window as any).msgcrmTrack?.lead(eventId, kind);
+          await new Promise((r) => setTimeout(r, 350)); // let the pixel request go out
+        }
         location.href = status === 'not_fit' ? form.dataset.notfit! : form.dataset.thanks!;
       } catch (err) {
         const msg = err instanceof TypeError ? 'We couldn’t reach our server. Check your connection and try again.' : (err as Error).message;
