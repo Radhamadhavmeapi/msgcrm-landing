@@ -72,8 +72,10 @@ const icon = generic ? chatPath : waPath;
   fab?.addEventListener('click', () => setOpen(card?.hidden ?? true));
   close?.addEventListener('click', () => { setOpen(false); fab?.focus(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card && !card.hidden) setOpen(false); });
-  // Show the greeting once per visit, after a short delay (not on small screens, to keep the page clear).
+  // Show the greeting once per visit, after a short delay (not on small screens, to keep the page clear,
+  // and never on pages with a lead form, where it would cover the form and its security check).
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === '1'; } catch {}
-  if (!seen && window.matchMedia('(min-width: 768px)').matches) setTimeout(() => { if (card?.hidden) setOpen(true); }, 9000);
+  const hasForm = !!document.querySelector('[data-lead-form]');
+  if (!seen && !hasForm && window.matchMedia('(min-width: 768px)').matches) setTimeout(() => { if (card?.hidden) setOpen(true); }, 9000);
 </script>
