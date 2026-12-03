@@ -108,7 +108,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
 </style>
 
 <script>
-  type Res = { status?: string; result?: string; data?: { status?: string }; error?: { message?: string } };
+  type Res = { status?: string; result?: string; message?: string; data?: { status?: string }; lead?: { status?: string }; errors?: Record<string, string[]>; error?: string | { message?: string } };
 
   const cookie = (n: string) => document.cookie.split('; ').find((c) => c.startsWith(n + '='))?.split('=').slice(1).join('=') || '';
   const attribution = (): Record<string, string> => {
@@ -176,7 +176,11 @@ const siteKey = ADS.turnstileSiteKey.trim();
       let fbc = cookie('_fbc');
       if (!fbc && attr.fbclid) fbc = `fb.1.${attr.fbclid_ts || Date.now()}.${attr.fbclid}`;
       const eventId = uuid();
+      // The endpoint expects form, name, business_name, email, phone, business_type for both forms.
+      if (kind === 'demo') fields.phone ||= fields.whatsapp;
+      else { fields.business_name ||= fields.agency_name; fields.business_type ||= 'Agency / reseller'; }
       const payload = {
+        form: kind,
         form_type: kind,
         ...fields,
         utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
@@ -193,8 +197,20 @@ const siteKey = ADS.turnstileSiteKey.trim();
         const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         let data: Res = {};
         try { data = await res.json(); } catch {}
-        if (!res.ok) throw new Error(data.error?.message || `Something went wrong (error ${res.status}).`);
-        const status = (data.status || data.result || data.data?.status || '').toLowerCase();
+        if (!res.ok) {
+          // Show field errors next to the matching inputs (server names map back to ours).
+          const alias: Record<string, string> = kind === 'demo' ? { phone: 'whatsapp' } : { business_name: 'agency_name' };
+          let first: HTMLElement | null = null;
+          for (const [k, list] of Object.entries(data.errors || {})) {
+            const el = form.querySelector<HTMLElement>(`[name="${alias[k] || k}"]`);
+            const err = el?.parentElement?.querySelector('.err');
+            if (el && err) { el.setAttribute('aria-invalid', 'true'); err.textContent = list[0]; first ||= el; }
+          }
+          first?.focus();
+          const em = typeof data.error === 'object' ? data.error?.message : '';
+          throw new Error(first ? 'Please check the highlighted fields.' : (em || data.message || `Something went wrong (error ${res.status}).`));
+        }
+        const status = (data.status || data.result || data.data?.status || data.lead?.status || '').toLowerCase();
         // Meta Pixel Lead only for qualified leads (same event_id as the server, for dedup).
         if (status === 'qualified') {
           (window as any).msgcrmTrack?.lead(eventId, kind);
