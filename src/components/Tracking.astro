@@ -1,11 +1,13 @@
 ---
 // Meta Pixel + attribution capture. Loaded on every page from Base.astro.
 // - Keeps utm_*, fbclid and gclid in sessionStorage from landing to form submit.
-// - Pixel: PageView everywhere, ViewContent when `viewContent` is set.
+// - Pixel: the script loads after the page load event (events queue until then); PageView everywhere, ViewContent when `viewContent` is set.
 // - window.msgcrmTrack.lead(eventId, formType) fires Lead with the same event_id sent to the server.
 //   LeadForm calls it only when the server answers "qualified".
 //   No personal data is ever passed to the pixel.
-import { ADS } from '../config';
+// - Referral: ?ref=CODE is kept in the first-party cookie msg_ref for 60 days (never overwritten)
+//   and added as ?ref=CODE to every sign-up link (URLS.appSignup).
+import { ADS, URLS } from '../config';
 interface Props { viewContent?: string }
 const { viewContent } = Astro.props;
 const pixelId = ADS.metaPixelId.trim();
@@ -32,7 +34,7 @@ const pixelId = ADS.metaPixelId.trim();
 </script>
 {pixelId && (
   <script is:inline define:vars={{ pixelId, viewContent: viewContent ?? null }}>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var L=function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState==='complete'?L():f.addEventListener('load',L)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', pixelId);
     fbq('track', 'PageView');
     if (viewContent) fbq('track', 'ViewContent', { content_name: viewContent });
@@ -45,4 +47,27 @@ const pixelId = ADS.metaPixelId.trim();
       try { if (window.fbq) window.fbq('track', 'Lead', { content_name: formType }, { eventID: eventId }); } catch (e) {}
     },
   };
+</script>
+<script is:inline define:vars={{ signup: URLS.appSignup }}>
+  (function () {
+    try {
+      var get = function () { var m = document.cookie.match(/(?:^|; )msg_ref=([A-Za-z0-9-]{1,32})(?:;|$)/); return m ? m[1] : ''; };
+      var ref = get();
+      var incoming = new URLSearchParams(location.search).get('ref');
+      if (!ref && incoming && /^[A-Za-z0-9-]{1,32}$/.test(incoming)) {
+        document.cookie = 'msg_ref=' + incoming + '; Max-Age=' + 60 * 24 * 60 * 60 + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        ref = get() || incoming;
+      }
+      if (!ref) return;
+      var tag = function () {
+        document.querySelectorAll('a[href^="' + signup + '"]').forEach(function (a) {
+          var u = new URL(a.href);
+          if (u.origin + u.pathname !== signup) return;
+          u.searchParams.set('ref', ref);
+          a.href = u.toString();
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tag); else tag();
+    } catch (e) {}
+  })();
 </script>

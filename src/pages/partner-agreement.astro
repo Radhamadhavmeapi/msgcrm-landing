@@ -1,0 +1,116 @@
+---
+// Partner Agreement, version AGREEMENT_VERSION.
+// LEGAL REVIEW NEEDED: this plain-English text was drafted for the website and must be reviewed
+// by a lawyer before it is relied on. Keep numbers in sync with src/data/partners.ts and the backend.
+import Legal from '../layouts/Legal.astro';
+import { BIZ } from '../config';
+import {
+  PARTNER_PLANS, AGREEMENT_VERSION, AGREEMENT_DATE, REFERRAL, VOLUME_DISCOUNTS, MAX_FREE_TRIALS,
+  READ_ONLY_AFTER_DAYS, DOMAIN_SLEEP_DAYS, INCLUDED_NOTE, GST_RATE, withGst, inr,
+} from '../data/partners';
+const byId = Object.fromEntries(PARTNER_PLANS.map((p) => [p.id, p]));
+const fwl = byId['free-whitelabel'], pwl = byId['paid-whitelabel'], y2 = byId['whitelabel-2yr'], rs = byId['reseller'];
+const toc: [string, string][] = [
+  ['about', 'About this agreement'], ['plans', 'Partner plans and fees'], ['billing', 'Customer accounts and billing'],
+  ['free-wl', 'Free White-label conditions'], ['referral', 'Referral commission'], ['support', 'Support'],
+  ['pricing', 'Your prices'], ['linking', 'How numbers are linked'], ['spam', 'No spam'],
+  ['compliance', 'Your customers’ compliance'], ['brand', 'Brand use'], ['termination', 'Termination and data export'],
+  ['liability', 'Liability'], ['changes', 'Changes'], ['law', 'Governing law'], ['contact', 'Contact'],
+];
+---
+<Legal title="Partner Agreement" path="/partner-agreement" description="The MsgCRM Partner Agreement for Referral, Reseller and White-label partners: plans, fees, billing, support, referral commission and rules." intro="The plain-English terms for MsgCRM partners. Please read them before you apply." toc={toc} meta={[`Version: ${AGREEMENT_VERSION}`, `Date: ${AGREEMENT_DATE}`]}>
+  <div class="note"><p>This Partner Agreement is between you (the “Partner”) and {BIZ.legalName}, which runs {BIZ.fullName} (“MsgCRM”, “we”, “us”). It adds to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>, which also apply to you. If this agreement and the Terms of Service disagree, this agreement wins for partner matters.</p></div>
+
+  <h2 id="about">1. About this agreement</h2>
+  <p>You accept this agreement when you apply to become a partner and we approve your application, or when you first use a partner feature, whichever comes first. You must be a business or a person aged 18 or over, and the details you give us must be accurate.</p>
+
+  <h2 id="plans">2. Partner plans and fees</h2>
+  <p>There are five partner plans. All prices are in Indian rupees and exclude {GST_RATE * 100}% GST, which is added to every invoice.</p>
+  <ul>
+    <li><strong>Referral:</strong> no fee. You recommend MsgCRM and earn a commission (section 5). Customers use MsgCRM.</li>
+    <li><strong>Reseller:</strong> no fee. You buy customer accounts at {inr(rs.costStarter!)} (Starter) or {inr(rs.costPremium!)} (Premium) per year, or {inr(rs.monthly!.starter)} / {inr(rs.monthly!.premium)} per month. Customers use MsgCRM.</li>
+    <li><strong>Free White-label:</strong> no platform fee. Customer accounts cost {inr(fwl.costStarter!)} (Starter) or {inr(fwl.costPremium!)} (Premium) per year. Customers see your brand and domain. Conditions apply (section 4).</li>
+    <li><strong>Paid White-label:</strong> {inr(pwl.fee)} per year ({inr(withGst(pwl.fee))} with GST), including {pwl.includedAccounts} Starter accounts. Further accounts cost {inr(pwl.costStarter!)} (Starter) or {inr(pwl.costPremium!)} (Premium) per year.</li>
+    <li><strong>2-Year White-label:</strong> {inr(y2.fee)} paid once for 24 months ({inr(withGst(y2.fee))} with GST), including {y2.includedAccounts} Starter accounts, priority support and a branded Android app. Further accounts cost the same as Paid White-label. You must keep at least 1 live paid customer.</li>
+  </ul>
+  <p>{INCLUDED_NOTE} Included accounts are valid for the term of the plan they came with and cannot be exchanged for money.</p>
+  <p><strong>Partner fees are non-refundable</strong>, including for any unused part of the term. This includes the 2-Year White-label fee, even while your custom domain is asleep under section 4. You can upgrade at any time and the unused part of your current fee is credited towards the new plan. Downgrades take effect at the end of the current term.</p>
+
+  <h2 id="billing">3. Customer accounts and billing</h2>
+  <ul>
+    <li>You pay us the wholesale price for each customer account. Customer accounts are billed yearly in advance and prorated to your billing date. Reseller partners may pay monthly instead.</li>
+    <li>Volume discounts: {VOLUME_DISCOUNTS.map((d) => `${d.off * 100}% off customer accounts from ${d.from} live paid customers`).join(', ')}.</li>
+    <li>You may run up to {MAX_FREE_TRIALS} customer trials at a time, free of charge.</li>
+    <li>We issue a GST invoice for every payment.</li>
+    <li>If a payment is still unpaid {READ_ONLY_AFTER_DAYS} days after its due date, the affected customer panels become read-only until it is paid. They come back to normal as soon as payment is received.</li>
+    <li><strong>We never delete data because a payment is late.</strong> Data is only removed as described in section 12.</li>
+    <li>Add-ons (extra numbers or agents, branded Android app, branded landing page or user guide) are billed at the prices shown on the <a href="/partners">partner page</a> when you order them.</li>
+  </ul>
+
+  <h2 id="free-wl">4. Free White-label conditions</h2>
+  <ul>
+    <li>Your white-label panel goes live when you buy your first customer account.</li>
+    <li>You need 3 paid customers within your first 3 months, and after that at least 1 live paid customer at all times.</li>
+    <li>If you miss a condition, we send you a warning. Your customers are never paused because of it.</li>
+    <li>If you have no live paid customer for {DOMAIN_SLEEP_DAYS} days, your custom domain “sleeps”: it stops serving your panel until your next paid customer, when it wakes up again. Your settings and data are kept while it sleeps.</li>
+    <li>The same domain-sleep rule applies to 2-Year White-label partners who have no live paid customer for {DOMAIN_SLEEP_DAYS} days.</li>
+  </ul>
+
+  <h2 id="referral">5. Referral commission</h2>
+  <ul>
+    <li>You earn {REFERRAL.commission * 100}% of what each customer you refer pays us in their first {REFERRAL.months} months, before GST.</li>
+    <li>A customer counts as referred when they sign up through your referral link and the referral is recorded in our system.</li>
+    <li>You can request a payout once your balance passes {inr(REFERRAL.payoutMin)}. We pay by UPI or bank transfer. You are responsible for any tax on your commission; we may deduct tax at source where the law requires.</li>
+    <li>If we refund a customer, the commission on the refunded amount is reversed and deducted from your balance.</li>
+    <li>No commission is paid on accounts you bill yourself as a Reseller or White-label partner, or on your own accounts.</li>
+    <li>Referrals obtained through spam, misleading claims or fake accounts earn no commission.</li>
+  </ul>
+
+  <h2 id="support">6. Support</h2>
+  <ul>
+    <li><strong>White-label plans:</strong> you give your customers first-line support and escalate platform problems to us. 2-Year White-label partners get priority escalation.</li>
+    <li><strong>Reseller plan:</strong> your customers’ tickets come to our team, and you can see them.</li>
+    <li><strong>Referral plan:</strong> referred customers are our customers and we support them directly.</li>
+  </ul>
+
+  <h2 id="pricing">7. Your prices</h2>
+  <p>You are free to set the prices your own customers pay. Any price we publish to end customers is a guide only. You are responsible for collecting payment from your customers and for any tax on your sales. Your payment to us does not depend on whether your customer has paid you.</p>
+
+  <h2 id="linking">8. How numbers are linked</h2>
+  <p>MsgCRM is <strong>not</strong> the official WhatsApp Business API. It links a WhatsApp number by scanning a QR code, the same way WhatsApp Web and WhatsApp’s Linked Devices work. WhatsApp may limit, restrict or ban numbers at its own discretion, for example when they are reported or misused. Neither we nor you can lift such a restriction.</p>
+  <p>We are not liable for any number that is restricted or banned, or for any loss that follows from it, and fees are not refunded because of a restriction. You must explain this to your customers before they buy.</p>
+
+  <h2 id="spam">9. No spam</h2>
+  <p>Bulk unsolicited messaging is not allowed. You and your customers may only message people who have agreed to hear from them. We may suspend any account, including yours or your customers’, that is used for spam, fraud or any other misuse, without notice where needed to protect the platform or other users.</p>
+
+  <h2 id="compliance">10. Your customers’ compliance</h2>
+  <p>You are responsible for making sure your customers use the platform lawfully and follow WhatsApp’s terms, our Terms of Service and this agreement. That includes having a lawful basis and consent for the contacts they upload and message. You must pass on terms to your customers that are at least as strict as ours. If a customer of yours breaks these rules, we may suspend that customer’s account.</p>
+
+  <h2 id="brand">11. Brand use</h2>
+  <ul>
+    <li>White-label partners may use their own name, logo and domain on the panel. Reseller and Referral partners may describe themselves as an authorised MsgCRM partner.</li>
+    <li>You may not claim to be, or to be endorsed by, WhatsApp or Meta, and you may not use their names in your brand or their logos in your marketing.</li>
+    <li>You may not make income guarantees or misleading claims about MsgCRM to your customers.</li>
+    <li>You keep the rights to your brand. We keep all rights to the MsgCRM software.</li>
+  </ul>
+
+  <h2 id="termination">12. Termination and data export</h2>
+  <ul>
+    <li>You can end this agreement at any time by writing to us. Fees already paid are not refunded.</li>
+    <li>We can end it with 30 days’ written notice, or straight away if you seriously break this agreement (for example spam, fraud or non-payment after reminders).</li>
+    <li>After termination you and your customers can export their data (such as contacts and chats) for 30 days. After that we may delete it, as described in our <a href="/privacy">Privacy Policy</a>.</li>
+    <li>If you stop being a partner, we will offer your active customers the option to continue directly with MsgCRM so their service is not interrupted.</li>
+  </ul>
+
+  <h2 id="liability">13. Liability</h2>
+  <p>To the extent the law allows, our total liability to you under this agreement is limited to the partner fees you paid us in the 12 months before the claim. We are not liable for indirect losses, lost profits or lost business, or for the actions of WhatsApp, Meta or any other third party.</p>
+
+  <h2 id="changes">14. Changes to this agreement</h2>
+  <p>We may update this agreement. We will email you at least 30 days before any change that increases your prices or reduces your rights. Changes to fees apply from your next term. The version and date at the top of this page show which version is current.</p>
+
+  <h2 id="law">15. Governing law</h2>
+  <p>This agreement is governed by the laws of India. The courts at Thane, Maharashtra have exclusive jurisdiction over any dispute.</p>
+
+  <h2 id="contact">16. Contact</h2>
+  <p>Questions about this agreement: <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a>.<br />{BIZ.legalName} · GSTIN {BIZ.gstin}</p>
+</Legal>

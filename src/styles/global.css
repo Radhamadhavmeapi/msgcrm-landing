@@ -1,6 +1,7 @@
 :root {
   --green: #058515;
   --green-600: #046b11;
+  --teal: #16bf8b;
   --lime: #8ee500;
   --deep: #0a1f1a;
   --deep-2: #0f2b24;
@@ -14,7 +15,7 @@
   --radius: 16px;
   --shadow: 0 1px 2px rgba(10, 31, 26, .06), 0 8px 24px rgba(10, 31, 26, .06);
   --font-head: 'Poppins', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: light;
 }
 
@@ -211,3 +212,6 @@ p { margin: 0 0 1em; }
 .is-minimal .nav { height: 64px; }
 .is-minimal .nav .btn { white-space: nowrap; }
 @media (max-width: 420px) { .is-minimal .nav .btn { padding: 10px 14px; font-size: .88rem; } .is-minimal .nav .logo img { height: 26px; } }
+
+/* AA contrast on tinted backgrounds */
+.page-hero .eyebrow, .note a { color: var(--green-600); }

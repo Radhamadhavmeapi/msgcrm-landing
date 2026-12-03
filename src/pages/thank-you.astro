@@ -2,15 +2,29 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { ADS, URLS, TRIAL_DAYS } from '../config';
+// One static page; ?type=partner swaps in the partner text (see script below).
 ---
 <Base title="Thank you" description="We’ve received your details." path="/thank-you" noindex minimal={{ ctaHref: URLS.appSignup, ctaLabel: 'Start free now' }}>
   <section class="section">
     <div class="wrap center" style="max-width:640px">
       <div class="icon" style="margin:0 auto 18px;width:56px;height:56px"><Icon name="clock" size={28} /></div>
       <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Thank you, we’ve got your details</h1>
-      <p class="lead">{ADS.callbackPromise} (Mon–Sat). Keep your phone handy.</p>
-      <p>Don’t want to wait? Create your account now and explore MsgCRM free for {TRIAL_DAYS} days.</p>
-      <p style="margin-top:24px"><a class="btn btn-primary" href={URLS.appSignup}>Start free now</a></p>
+      <div data-ty="default">
+        <p class="lead">{ADS.callbackPromise} (Mon–Sat). Keep your phone handy.</p>
+        <p>Don’t want to wait? Create your account now and explore MsgCRM free for {TRIAL_DAYS} days.</p>
+        <p style="margin-top:24px"><a class="btn btn-primary" href={URLS.appSignup}>Start free now</a></p>
+      </div>
+      <div data-ty="partner" hidden>
+        <p class="lead">We’ll reply within 1 working day with your partner setup details.</p>
+        <p>Meanwhile, you can read the Partner Agreement or compare the plans again.</p>
+        <p style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="/partner-agreement">Read the Partner Agreement</a><a class="btn btn-ghost" href="/partners#plans">Compare plans</a></p>
+      </div>
     </div>
   </section>
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('type') === 'partner') {
+      document.querySelector('[data-ty="default"]').hidden = true;
+      document.querySelector('[data-ty="partner"]').hidden = false;
+    }
+  </script>
 </Base>

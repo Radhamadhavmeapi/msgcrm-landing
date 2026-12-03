@@ -4,11 +4,12 @@
 // page_url and a random event_id (also used for the Meta Pixel Lead event, for dedup).
 // Response { status: "qualified" | "not_fit" } decides the redirect.
 import { ADS, DEMO_OPTIONS, PARTNER_OPTIONS } from '../config';
+import { PLAN_OPTIONS } from '../data/partners';
 interface Props { kind: 'demo' | 'partner'; submitLabel: string }
 const { kind, submitLabel } = Astro.props;
 const siteKey = ADS.turnstileSiteKey.trim();
 ---
-<form class="lead-form" data-lead-form={kind} data-endpoint={ADS.leadEndpoint} data-thanks={ADS.thankYouPath} data-notfit={ADS.notFitPath} data-turnstile={siteKey ? '1' : ''} novalidate>
+<form class="lead-form" data-lead-form={kind} data-endpoint={ADS.leadEndpoint} data-thanks={kind === 'partner' ? `${ADS.thankYouPath}?type=partner` : ADS.thankYouPath} data-notfit={ADS.notFitPath} data-turnstile={siteKey ? '1' : ''} novalidate>
   {kind === 'demo' ? (
     <>
       <div class="row">
@@ -61,16 +62,25 @@ const siteKey = ADS.turnstileSiteKey.trim();
         <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="150" /><span class="err" /></label>
         <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" /><span class="err" /></label>
       </div>
-      <label>Number of clients
-        <select name="clients" required>
-          <option value="">Choose one</option>
-          {PARTNER_OPTIONS.clients.map((o) => <option>{o}</option>)}
-        </select><span class="err" />
-      </label>
+      <div class="row">
+        <label>Partner plan
+          <select name="partner_plan" required>
+            <option value="">Choose one</option>
+            {PLAN_OPTIONS.map(([l, v]) => <option value={v}>{l}</option>)}
+          </select><span class="err" />
+        </label>
+        <label>Number of clients
+          <select name="clients_range" required>
+            <option value="">Choose one</option>
+            {PARTNER_OPTIONS.clients.map((o) => <option>{o}</option>)}
+          </select><span class="err" />
+        </label>
+      </div>
       <fieldset>
         <legend>Services you offer</legend>
         <div class="checks">{PARTNER_OPTIONS.services.map(([v, l]) => <label class="check"><input type="checkbox" name="services" value={v} /> {l}</label>)}</div>
       </fieldset>
+      <div class="agree"><label class="agree-label"><input type="checkbox" name="agree" required /> <span>I have read the <a href="/partner-agreement" target="_blank" rel="noopener">Partner Agreement</a></span></label><span class="err" /></div>
     </>
   )}
 
@@ -100,6 +110,8 @@ const siteKey = ADS.turnstileSiteKey.trim();
   .lead-form .check { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 500; cursor: pointer; }
   .lead-form .check:has(input:checked) { border-color: var(--green); background: var(--mint); color: var(--green); }
   .lead-form .check input { width: auto; accent-color: var(--green); }
+  .lead-form .agree-label { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
+  .lead-form .agree-label input { width: 20px; height: 20px; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--green); }
   .lead-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .lead-form .form-error { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 10px; padding: 12px 14px; margin: 0; font-size: .92rem; }
   .lead-form .submit { width: 100%; padding: 15px; font-size: 1.02rem; }
@@ -124,7 +136,15 @@ const siteKey = ADS.turnstileSiteKey.trim();
   function validate(form: HTMLFormElement): boolean {
     let ok = true;
     form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]').forEach((el) => {
-      if (el.type === 'checkbox' || el.name === 'company_fax') return;
+      if (el.name === 'company_fax') return;
+      if (el.type === 'checkbox') {
+        if (!el.required) return;
+        const box = el.closest('.agree'); const e2 = box?.querySelector('.err');
+        const m = (el as HTMLInputElement).checked ? '' : 'Please confirm you have read the Partner Agreement.';
+        el.setAttribute('aria-invalid', m ? 'true' : 'false'); if (e2) e2.textContent = m;
+        if (m && ok) { ok = false; el.focus(); }
+        return;
+      }
       const err = el.parentElement?.querySelector('.err');
       let msg = '';
       if (el.validity.valueMissing) msg = el.tagName === 'SELECT' ? 'Please choose one.' : messages.valueMissing;
@@ -149,7 +169,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
 
     form.addEventListener('input', (e) => {
       const el = e.target as HTMLElement;
-      if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const err = el.parentElement?.querySelector('.err'); if (err) err.textContent = ''; }
+      if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const err = (el.closest('.agree') || el.parentElement)?.querySelector('.err'); if (err) err.textContent = ''; }
     });
 
     form.addEventListener('submit', async (e) => {
@@ -165,7 +185,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
 
       const fields: Record<string, unknown> = {};
       fd.forEach((v, k) => {
-        if (k === 'company_fax' || k === 'cf-turnstile-response') return;
+        if (k === 'company_fax' || k === 'cf-turnstile-response' || k === 'agree') return;
         if (k === 'automate' || k === 'services') ((fields[k] ||= []) as string[]).push(String(v));
         else fields[k] = String(v).trim();
       });
@@ -178,7 +198,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
       const eventId = uuid();
       // The endpoint expects form, name, business_name, email, phone, business_type for both forms.
       if (kind === 'demo') fields.phone ||= fields.whatsapp;
-      else { fields.business_name ||= fields.agency_name; fields.business_type ||= 'Agency / reseller'; }
+      else { fields.business_name ||= fields.agency_name; fields.business_type ||= 'Agency / reseller'; fields.source = 'partners'; }
       const payload = {
         form: kind,
         form_type: kind,

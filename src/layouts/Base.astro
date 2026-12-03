@@ -11,14 +11,16 @@ interface Props {
   minimal?: { ctaHref: string; ctaLabel: string };
   /** Meta Pixel ViewContent name for this page. */
   viewContent?: string;
+  /** Use the plain chat icon (ad landing pages) even with the full header. */
+  genericChat?: boolean;
 }
-const { title, description, path, noindex = false, minimal, viewContent } = Astro.props;
+const { title, description, path, noindex = false, minimal, viewContent, genericChat = false } = Astro.props;
 const canonical = `${BIZ.site}${path}`;
 const fullTitle = path === '/' ? title : `${title} | MsgCRM`;
 const nav = [
   { href: '/features', label: 'Features' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/resellers', label: 'Resellers' },
+  { href: '/partners', label: 'Partners' },
   { href: URLS.developers, label: 'Developers' },
   { href: URLS.helpCentre, label: 'Docs' },
   { href: URLS.support, label: 'Contact' },
@@ -48,7 +50,9 @@ const year = new Date().getFullYear();
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" /></noscript>
   <Tracking viewContent={viewContent} />
   <slot name="head" />
 </head>
@@ -112,7 +116,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/features">Features</a></li>
             <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/resellers">Resellers</a></li>
+            <li><a href="/partners">Partners</a></li>
             <li><a href={URLS.developers}>Developers &amp; API</a></li>
             <li><a href={URLS.appSignup}>Start free trial</a></li>
             <li><a href="/about">About us</a></li>
@@ -147,7 +151,7 @@ const year = new Date().getFullYear();
   </footer>
   )}
 
-  <WhatsAppChat generic={!!minimal} />
+  <WhatsAppChat generic={!!minimal || genericChat} />
 
   <script>
     const btn = document.querySelector<HTMLButtonElement>('.menu-btn');

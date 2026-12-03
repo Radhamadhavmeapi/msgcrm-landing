@@ -1,8 +1,8 @@
 ---
 import Base from './Base.astro';
 import { LEGAL_UPDATED } from '../config';
-interface Props { title: string; description: string; path: string; intro: string; toc: [string, string][] }
-const { title, description, path, intro, toc } = Astro.props;
+interface Props { title: string; description: string; path: string; intro: string; toc: [string, string][]; meta?: string[] }
+const { title, description, path, intro, toc, meta = ['Effective: 1 January 2024', `Last updated: ${LEGAL_UPDATED}`] } = Astro.props;
 ---
 <Base title={title} description={description} path={path}>
   <section class="page-hero">
@@ -10,7 +10,7 @@ const { title, description, path, intro, toc } = Astro.props;
       <span class="eyebrow">Legal</span>
       <h1>{title}</h1>
       <p class="lead">{intro}</p>
-      <div class="meta"><span>Effective: 1 January 2024</span><span>Last updated: {LEGAL_UPDATED}</span></div>
+      <div class="meta">{meta.map((m) => <span>{m}</span>)}</div>
     </div>
   </section>
   <section class="section">
