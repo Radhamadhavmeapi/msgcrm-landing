@@ -152,7 +152,7 @@ export const WHITE_LABEL_GETS = [
 export const FAQS: [string, string][] = [
   ['Who supports my customers?', 'On white-label plans you handle first-line support and escalate to us. On Reseller, tickets come to our team and you can see them.'],
   ['Will my customers see MsgCRM?', 'On white-label, the panel, login page, emails and the device name on the customer’s phone carry your brand. On Reseller and Referral, customers use MsgCRM.'],
-  ['Is this the official WhatsApp Business API?', 'No. MsgCRM links a number by scanning a QR code, the same way WhatsApp Web works. WhatsApp can restrict numbers that are misused, and neither we nor you can lift a restriction. Bulk unsolicited messaging is not allowed, and accounts used for spam are suspended.'],
+  ['Is this the official WhatsApp Business API?', 'No. MsgCRM links a number by scanning a QR code, the same way WhatsApp Web works. WhatsApp can restrict numbers that are misused, and neither we nor you can lift a restriction. Sending unsolicited mass messages is not allowed, and accounts used for spam are suspended.'],
   ['Are there per-message fees?', 'No. Customers pay only their plan price.'],
   ['How do referral payouts work?', 'You earn 20% of what each referred customer pays in their first 12 months. You can request a payout once your balance passes ₹1,000; we pay by UPI or bank transfer.'],
   ['What if I don’t meet the Free White-label conditions?', 'You get a warning and your customers are never paused. If you have no live paid customer for 60 days, your custom domain sleeps until your next paid customer.'],

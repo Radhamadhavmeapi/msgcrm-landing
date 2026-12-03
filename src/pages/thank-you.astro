@@ -25,6 +25,8 @@ import { ADS, URLS, TRIAL_DAYS } from '../config';
     if (new URLSearchParams(location.search).get('type') === 'partner') {
       document.querySelector('[data-ty="default"]').hidden = true;
       document.querySelector('[data-ty="partner"]').hidden = false;
+      var hb = document.querySelector('.site-header .btn');
+      if (hb) { hb.textContent = 'Read the Partner Agreement'; hb.setAttribute('href', '/partner-agreement'); }
     }
   </script>
 </Base>
