@@ -20,8 +20,8 @@ const rows: [keyof Plan['limits'], string][] = [
       {p.featured && <span class="badge">Most popular</span>}
       <h3>{p.name}</h3>
       <p>{p.blurb}</p>
-      <div class="price">₹{p.price.toLocaleString('en-IN')}<small>/month</small></div>
-      <div class="price-note">Billed monthly. Prices in INR.</div>
+      <div class="price">₹{p.price.toLocaleString('en-IN')}<small>/month + GST</small></div>
+      <div class="price-note">Billed monthly in INR. GST is added at checkout.</div>
       <dl class="limits">
         {rows.map(([k, label]) => (
           <div><dt>{label}</dt><dd class:list={{ unl: p.limits[k] === null }}>{fmt(p.limits[k])}</dd></div>

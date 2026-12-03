@@ -11,13 +11,13 @@ const recipients = [
   ['NJ', 'Neha Joshi', 'Your order #1045 is out for delivery'],
   ['VP', 'Vikram Patil', 'Your order #1046 is out for delivery'],
 ];
-const integrations = ['WhatsApp', 'Google Sheets', 'Facebook Lead Ads', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini', 'Webhooks', 'REST API'];
+const integrations = ['WhatsApp', 'Google Sheets', 'Shopify', 'WooCommerce', 'Razorpay', 'OpenAI', 'Gemini', 'Webhooks', 'REST API'];
 const premium = PLANS.find((p) => p.featured) ?? PLANS[0];
 const lowest = Math.min(...PLANS.map((p) => p.price));
 const faqs = [
   ['Can I connect more than one WhatsApp number?', 'Yes. Starter includes 2 WhatsApp numbers and Premium includes 5, all managed from one dashboard.'],
   ['Do I need technical skills to build a chatbot?', 'No. The visual flow builder is drag and drop. Most people have a working bot within a few minutes.'],
-  ['How do I connect my WhatsApp number?', 'Scan a QR code or enter a pairing code from your phone, just like linking WhatsApp Web. You remain responsible for following WhatsApp’s terms and messaging policies.'],
+  ['How do I connect my WhatsApp number?', 'MsgCRM uses WhatsApp’s Linked Devices feature. Open WhatsApp on your phone, go to Linked devices and scan the QR code shown in MsgCRM. Your number keeps working on your phone as usual. You remain responsible for following WhatsApp’s terms and messaging policies.'],
   ['What happens when my free trial ends?', `Your ${TRIAL_DAYS}-day trial does not charge you automatically. Pick a plan to keep going and your data and settings stay as they are.`],
   ['Can my team share one account?', 'Yes. Add agents, managers and admins with role-based permissions and work from a shared inbox.'],
   ['Can I use MsgCRM on my phone?', 'Yes. MsgCRM works in any modern browser on Android, iPhone and iPad, as well as on desktop.'],
@@ -35,7 +35,7 @@ const curl = `curl ${URLS.apiBase}/messages \\
   -d '{"number_id": 12, "to": "+919876543210",
        "type": "text", "text": "Hi {{name}}, your order shipped!"}'`;
 ---
-<Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM: link your numbers by QR code, send paced campaigns, automate replies with chatbots and AI, and answer customers together in a shared inbox." path="/">
+<Base title="MsgCRM — WhatsApp CRM, AI Chatbot & Automation Platform" description="MsgCRM is a WhatsApp-first CRM: link your existing number with Linked Devices, send paced campaigns, automate replies with chatbots and AI, and answer customers together in a shared inbox." path="/">
   <style>
     /* ---------- Hero ---------- */
     .hero { position: relative; overflow: hidden; background: var(--deep); color: #fff; padding: clamp(56px, 8vw, 104px) 0 clamp(72px, 9vw, 120px); isolation: isolate; }
@@ -197,14 +197,14 @@ const curl = `curl ${URLS.apiBase}/messages \\
     <div class="wrap hero-grid">
       <div>
         <h1>Sell, send and support on WhatsApp from one dashboard.</h1>
-        <p class="lead">Link your numbers by QR code, send campaigns that pace themselves, let chatbots and AI take the first reply, and answer everything else together in a shared inbox.</p>
+        <p class="lead">Link your existing number in seconds with WhatsApp’s Linked Devices, send campaigns that pace themselves, let chatbots and AI take the first reply, and answer everything else together in a shared inbox.</p>
         <div class="actions">
           <a class="btn btn-lime" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a>
-          <a class="btn btn-outline-light" href="/features">Explore features</a>
+          <a class="btn btn-outline-light" href="/demo">Book a free demo</a>
         </div>
         <ul class="hero-facts">
           <li>No credit card needed</li>
-          <li>Plans from ₹{lowest}/month</li>
+          <li>Plans from ₹{lowest}/month + GST</li>
           <li>Developer API included</li>
         </ul>
       </div>
@@ -237,7 +237,7 @@ const curl = `curl ${URLS.apiBase}/messages \\
   <section class="facts" aria-label="Plan highlights">
     <div class="wrap">
       <div><b>{TRIAL_DAYS} days</b><span>free trial, full access</span></div>
-      <div><b>₹{lowest}</b><span>per month to start</span></div>
+      <div><b>₹{lowest}</b><span>per month + GST</span></div>
       <div><b>{premium.limits.numbers} numbers</b><span>on {premium.name}</span></div>
       <div><b>Unlimited</b><span>messages on {premium.name}</span></div>
     </div>
@@ -248,7 +248,7 @@ const curl = `curl ${URLS.apiBase}/messages \\
       <span class="eyebrow">How it works</span>
       <h2>From a linked number to a happy customer</h2>
       <ol class="journey" id="journey">
-        <li><span class="dot">1</span><h3>Link your number</h3><p>Scan a QR code or enter a pairing code. Add up to {premium.limits.numbers} numbers on {premium.name}.</p></li>
+        <li><span class="dot">1</span><h3>Link your number</h3><p>Scan a QR code with WhatsApp’s Linked Devices. Works with your existing number. Add up to {premium.limits.numbers} numbers on {premium.name}.</p></li>
         <li><span class="dot">2</span><h3>Build your audience</h3><p>Import contacts, add tags and custom fields, and sort leads into your pipeline.</p></li>
         <li><span class="dot">3</span><h3>Send at the right pace</h3><p>Quick sends, templates and campaigns with random delays and number rotation.</p></li>
         <li><span class="dot">4</span><h3>Reply together</h3><p>Chatbots and AI answer first, then your team picks up in the shared inbox.</p></li>
@@ -371,10 +371,10 @@ const curl = `curl ${URLS.apiBase}/messages \\
     <div class="wrap">
       <div class="cta-band final">
         <h2>Your next customer is already on WhatsApp</h2>
-        <p>Create your workspace, link a number by QR code and send your first campaign today.</p>
+        <p>Create your workspace, link your existing number in seconds and send your first campaign today.</p>
         <div class="actions">
           <a class="btn btn-lime" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a>
-          <a class="btn btn-outline-light" href={BIZ.whatsapp}>Talk to us on WhatsApp</a>
+          <a class="btn btn-outline-light" href={BIZ.whatsapp}>Get a demo on WhatsApp</a>
         </div>
       </div>
     </div>

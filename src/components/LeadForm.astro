@@ -1,0 +1,209 @@
+---
+// Lead form for /demo and /partners.
+// Posts JSON to ADS.leadEndpoint with all fields, attribution (utm_*, fbclid, _fbc, _fbp),
+// page_url and a random event_id (also used for the Meta Pixel Lead event, for dedup).
+// Response { status: "qualified" | "not_fit" } decides the redirect.
+import { ADS, DEMO_OPTIONS, PARTNER_OPTIONS } from '../config';
+interface Props { kind: 'demo' | 'partner'; submitLabel: string }
+const { kind, submitLabel } = Astro.props;
+const siteKey = ADS.turnstileSiteKey.trim();
+---
+<form class="lead-form" data-lead-form={kind} data-endpoint={ADS.leadEndpoint} data-thanks={ADS.thankYouPath} data-notfit={ADS.notFitPath} data-turnstile={siteKey ? '1' : ''} novalidate>
+  {kind === 'demo' ? (
+    <>
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name" maxlength="100" /><span class="err" /></label>
+        <label>Business name<input name="business_name" required autocomplete="organization" maxlength="150" /><span class="err" /></label>
+      </div>
+      <div class="row">
+        <label>Work email<input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="150" /><span class="err" /></label>
+        <label>WhatsApp number (for a call-back)<input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" /><span class="err" /></label>
+      </div>
+      <div class="row">
+        <label>Business type
+          <select name="business_type" required>
+            <option value="">Choose one</option>
+            {DEMO_OPTIONS.businessType.map((o) => <option>{o}</option>)}
+          </select><span class="err" />
+        </label>
+        <label>City<input name="city" required autocomplete="address-level2" maxlength="80" /><span class="err" /></label>
+      </div>
+      <div class="row">
+        <label>Team size
+          <select name="team_size" required>
+            <option value="">Choose one</option>
+            {DEMO_OPTIONS.teamSize.map((o) => <option>{o}</option>)}
+          </select><span class="err" />
+        </label>
+        <label>Customers you message each month
+          <select name="monthly_customers" required>
+            <option value="">Choose one</option>
+            {DEMO_OPTIONS.monthlyCustomers.map((o) => <option>{o}</option>)}
+          </select><span class="err" />
+        </label>
+      </div>
+      <fieldset>
+        <legend>What do you want to automate?</legend>
+        <div class="checks">{DEMO_OPTIONS.automate.map(([v, l]) => <label class="check"><input type="checkbox" name="automate" value={v} /> {l}</label>)}</div>
+      </fieldset>
+    </>
+  ) : (
+    <>
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name" maxlength="100" /><span class="err" /></label>
+        <label>Agency name<input name="agency_name" required autocomplete="organization" maxlength="150" /><span class="err" /></label>
+      </div>
+      <div class="row">
+        <label>Website<input name="website" type="url" inputmode="url" placeholder="https://" maxlength="200" /><span class="err" /></label>
+        <label>City<input name="city" required autocomplete="address-level2" maxlength="80" /><span class="err" /></label>
+      </div>
+      <div class="row">
+        <label>Email<input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="150" /><span class="err" /></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" /><span class="err" /></label>
+      </div>
+      <label>Number of clients
+        <select name="clients" required>
+          <option value="">Choose one</option>
+          {PARTNER_OPTIONS.clients.map((o) => <option>{o}</option>)}
+        </select><span class="err" />
+      </label>
+      <fieldset>
+        <legend>Services you offer</legend>
+        <div class="checks">{PARTNER_OPTIONS.services.map(([v, l]) => <label class="check"><input type="checkbox" name="services" value={v} /> {l}</label>)}</div>
+      </fieldset>
+    </>
+  )}
+
+  <!-- Honeypot: hidden from people, bots fill it in -->
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
+
+  <p class="form-error" role="alert" hidden></p>
+  <button class="btn btn-primary submit" type="submit">{submitLabel}</button>
+  <p class="hint">By submitting, you agree to be contacted about MsgCRM. See our <a href="/privacy">Privacy Policy</a>.</p>
+</form>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<style>
+  .lead-form { display: grid; gap: 16px; }
+  .lead-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 620px) { .lead-form .row { grid-template-columns: 1fr; } }
+  .lead-form label { display: grid; gap: 6px; font-weight: 500; font-size: .92rem; }
+  .lead-form input, .lead-form select { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #cdd6d1; background: #fff; color: var(--ink); }
+  .lead-form [aria-invalid="true"] { border-color: #b42318; box-shadow: 0 0 0 3px rgba(180,35,24,.12); }
+  .lead-form .err { color: #b42318; font-size: .82rem; font-weight: 500; min-height: 0; }
+  .lead-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; margin: 0; }
+  .lead-form legend { font-weight: 500; font-size: .92rem; padding: 0 6px; }
+  .lead-form .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lead-form .check { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 500; cursor: pointer; }
+  .lead-form .check:has(input:checked) { border-color: var(--green); background: var(--mint); color: var(--green); }
+  .lead-form .check input { width: auto; accent-color: var(--green); }
+  .lead-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .lead-form .form-error { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 10px; padding: 12px 14px; margin: 0; font-size: .92rem; }
+  .lead-form .submit { width: 100%; padding: 15px; font-size: 1.02rem; }
+  .lead-form .submit[disabled] { opacity: .7; cursor: progress; }
+  .lead-form .hint { font-size: .8rem; color: var(--muted); margin: 0; text-align: center; }
+</style>
+
+<script>
+  type Res = { status?: string; result?: string; data?: { status?: string }; error?: { message?: string } };
+
+  const cookie = (n: string) => document.cookie.split('; ').find((c) => c.startsWith(n + '='))?.split('=').slice(1).join('=') || '';
+  const attribution = (): Record<string, string> => {
+    try { return JSON.parse(sessionStorage.getItem('msgcrm_attr') || '{}'); } catch { return {}; }
+  };
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'ev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+
+  const messages: Record<string, string> = {
+    valueMissing: 'Please fill this in.',
+    typeMismatch: 'Please check the format.',
+  };
+
+  function validate(form: HTMLFormElement): boolean {
+    let ok = true;
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]').forEach((el) => {
+      if (el.type === 'checkbox' || el.name === 'company_fax') return;
+      const err = el.parentElement?.querySelector('.err');
+      let msg = '';
+      if (el.validity.valueMissing) msg = el.tagName === 'SELECT' ? 'Please choose one.' : messages.valueMissing;
+      else if (el.validity.typeMismatch) msg = el.type === 'email' ? 'Please enter a valid email address.' : el.type === 'url' ? 'Please enter a full web address, starting with https://' : messages.typeMismatch;
+      else if (el.type === 'tel') {
+        const digits = el.value.replace(/\D/g, '');
+        if (digits.length < 10 || digits.length > 15) msg = 'Please enter a valid phone number with country code.';
+      }
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg;
+      if (msg && ok) { ok = false; el.focus(); }
+    });
+    return ok;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+    const kind = form.dataset.leadForm!;
+    const errBox = form.querySelector<HTMLElement>('.form-error')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.textContent;
+    const showError = (msg: string) => { errBox.textContent = msg; errBox.hidden = false; };
+
+    form.addEventListener('input', (e) => {
+      const el = e.target as HTMLElement;
+      if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const err = el.parentElement?.querySelector('.err'); if (err) err.textContent = ''; }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      if (!validate(form)) return;
+
+      const fd = new FormData(form);
+      if (String(fd.get('company_fax') || '').trim()) { location.href = form.dataset.thanks!; return; } // bot
+
+      const token = String(fd.get('cf-turnstile-response') || '');
+      if (form.dataset.turnstile && !token) { showError('Please complete the security check above, then submit again.'); return; }
+
+      const fields: Record<string, unknown> = {};
+      fd.forEach((v, k) => {
+        if (k === 'company_fax' || k === 'cf-turnstile-response') return;
+        if (k === 'automate' || k === 'services') ((fields[k] ||= []) as string[]).push(String(v));
+        else fields[k] = String(v).trim();
+      });
+      if (form.querySelector('[name="automate"]') && !fields.automate) fields.automate = [];
+      if (form.querySelector('[name="services"]') && !fields.services) fields.services = [];
+
+      const attr = attribution();
+      let fbc = cookie('_fbc');
+      if (!fbc && attr.fbclid) fbc = `fb.1.${attr.fbclid_ts || Date.now()}.${attr.fbclid}`;
+      const eventId = uuid();
+      const payload = {
+        form_type: kind,
+        ...fields,
+        utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '',
+        utm_term: attr.utm_term || '', utm_content: attr.utm_content || '', utm_id: attr.utm_id || '',
+        fbclid: attr.fbclid || '', gclid: attr.gclid || '',
+        fbc, fbp: cookie('_fbp'),
+        landing_page: attr.landing_page || '', referrer: attr.first_referrer || document.referrer || '',
+        page_url: location.href, event_id: eventId,
+        turnstile_token: token,
+      };
+
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        let data: Res = {};
+        try { data = await res.json(); } catch {}
+        if (!res.ok) throw new Error(data.error?.message || `Something went wrong (error ${res.status}).`);
+        const status = (data.status || data.result || data.data?.status || '').toLowerCase();
+        (window as any).msgcrmTrack?.lead(eventId, kind);
+        await new Promise((r) => setTimeout(r, 350)); // let the pixel request go out
+        location.href = status === 'not_fit' ? form.dataset.notfit! : form.dataset.thanks!;
+      } catch (err) {
+        const msg = err instanceof TypeError ? 'We couldn’t reach our server. Check your connection and try again.' : (err as Error).message;
+        showError(`${msg} You can also reach us using the chat button.`);
+        (window as any).turnstile?.reset?.();
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  });
+</script>

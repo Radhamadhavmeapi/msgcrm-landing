@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { URLS } from '../config';
+---
+<Base title="MsgCRM is built for businesses" description="MsgCRM is a business tool." path="/business-only" noindex minimal={{ ctaHref: URLS.appSignup, ctaLabel: 'Create a free account' }}>
+  <section class="section">
+    <div class="wrap center" style="max-width:640px">
+      <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Thanks for your interest in MsgCRM</h1>
+      <p class="lead">MsgCRM is built for businesses that talk to many customers, so our team’s demos are for business owners and teams.</p>
+      <p>You’re still welcome to try it yourself. Every account can use MsgCRM free with 2 numbers and 1,000 messages a month, no credit card needed.</p>
+      <p style="margin-top:24px"><a class="btn btn-primary" href={URLS.appSignup}>Create a free account</a></p>
+      <p style="margin-top:12px"><a href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>

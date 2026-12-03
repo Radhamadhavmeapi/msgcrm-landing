@@ -1,10 +1,18 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import WhatsAppChat from '../components/WhatsAppChat.astro';
+import Tracking from '../components/Tracking.astro';
 import { BIZ, URLS } from '../config';
 
-interface Props { title: string; description: string; path: string; noindex?: boolean }
-const { title, description, path, noindex = false } = Astro.props;
+interface Props {
+  title: string; description: string; path: string; noindex?: boolean;
+  /** Ad landing mode: logo + one CTA, slim footer, no WhatsApp marks. */
+  minimal?: { ctaHref: string; ctaLabel: string };
+  /** Meta Pixel ViewContent name for this page. */
+  viewContent?: string;
+}
+const { title, description, path, noindex = false, minimal, viewContent } = Astro.props;
 const canonical = `${BIZ.site}${path}`;
 const fullTitle = path === '/' ? title : `${title} | MsgCRM`;
 const nav = [
@@ -41,9 +49,18 @@ const year = new Date().getFullYear();
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <Tracking viewContent={viewContent} />
   <slot name="head" />
 </head>
-<body>
+<body class:list={{ 'is-minimal': !!minimal }}>
+  {minimal ? (
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="/" aria-label="MsgCRM home"><img src="/brand/msgcrm-logo.svg" alt="MsgCRM" width="150" height="30" /></a>
+      <a class="btn btn-primary" href={minimal.ctaHref}>{minimal.ctaLabel}</a>
+    </div>
+  </header>
+  ) : (<>
   <div class="announce" role="region" aria-label="Announcement">
     <div class="wrap"><b>New</b><span>Developer API is live<span class="hide-sm">: send WhatsApp messages from your own software</span>.</span><a href={URLS.apiDocs}>Read the API docs</a></div>
   </div>
@@ -52,29 +69,42 @@ const year = new Date().getFullYear();
       <a class="logo" href="/" aria-label="MsgCRM home"><img src="/brand/msgcrm-logo.svg" alt="MsgCRM" width="150" height="30" /></a>
       <nav class="nav-links" id="nav-links" aria-label="Main">
         {nav.map((l) => <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.label}</a>)}
+        <a class="mobile-only" href="/demo">Book a demo</a>
         <a class="mobile-only" href={URLS.appLogin}>Log in</a>
         <a class="mobile-only btn btn-primary" href={URLS.appSignup}>Start free trial</a>
       </nav>
       <div class="nav-cta">
         <a class="btn btn-ghost login" href={URLS.appLogin}>Log in</a>
+        <a class="btn btn-ghost demo" href="/demo">Book a demo</a>
         <a class="btn btn-primary signup" href={URLS.appSignup}>Start free trial</a>
         <button class="menu-btn" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><Icon name="menu" size={24} /></button>
       </div>
     </div>
   </header>
+  </>)}
 
   <main><slot /></main>
 
+  {minimal ? (
+  <footer class="site-footer slim">
+    <div class="wrap">
+      <nav class="slim-links" aria-label="Legal">
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cancellation-refund-policy">Cancellation &amp; Refund</a><a href="/shipping-policy">Shipping &amp; Delivery</a>
+      </nav>
+      <p class="foot-legal">© {year} {BIZ.fullName}. GSTIN {BIZ.gstin}. MsgCRM is an independent product and is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc.</p>
+    </div>
+  </footer>
+  ) : (
   <footer class="site-footer">
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">
           <img src="/brand/msgcrm-logo-dark.svg" alt="MsgCRM" width="150" height="30" />
-          <p>WhatsApp-first CRM and automation for growing businesses.</p>
+          <p>WhatsApp-first CRM and automation for growing businesses. A product of {BIZ.brand}.</p>
           <p>
-            <a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a><br />
+            <a href={BIZ.whatsapp}>WhatsApp {BIZ.phone}</a><br />
             <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
-            {BIZ.address}
+            {BIZ.hours}
           </p>
         </div>
         <div>
@@ -85,6 +115,7 @@ const year = new Date().getFullYear();
             <li><a href="/resellers">Resellers</a></li>
             <li><a href={URLS.developers}>Developers &amp; API</a></li>
             <li><a href={URLS.appSignup}>Start free trial</a></li>
+            <li><a href="/about">About us</a></li>
           </ul>
         </div>
         <div>
@@ -102,16 +133,21 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/privacy">Privacy Policy</a></li>
             <li><a href="/terms">Terms of Service</a></li>
-            <li><a href="/refund-policy">Refund Policy</a></li>
+            <li><a href="/cancellation-refund-policy">Cancellation &amp; Refund</a></li>
+            <li><a href="/shipping-policy">Shipping &amp; Delivery</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© {year} MsgCRM by {BIZ.brand} ({BIZ.legalName}).</span>
-        <span>Made in Thane, India</span>
+        <span>© {year} {BIZ.fullName}. GSTIN {BIZ.gstin}.</span>
+        <span>Made in {BIZ.region}</span>
       </div>
+      <p class="foot-legal">MsgCRM is an independent product of {BIZ.legalName}. It is not affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC.</p>
     </div>
   </footer>
+  )}
+
+  <WhatsAppChat generic={!!minimal} />
 
   <script>
     const btn = document.querySelector<HTMLButtonElement>('.menu-btn');

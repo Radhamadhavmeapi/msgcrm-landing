@@ -39,7 +39,8 @@ RewriteRule ^index\.(php|html)$ https://%{HTTP_HOST}/ [R=301,L]
 RewriteRule ^pricing\.php$          https://%{HTTP_HOST}/pricing       [R=301,L,NC]
 RewriteRule ^privacy_policy\.php$   https://%{HTTP_HOST}/privacy       [R=301,L,NC]
 RewriteRule ^terms_of_service\.php$ https://%{HTTP_HOST}/terms         [R=301,L,NC]
-RewriteRule ^refund_policy\.php$    https://%{HTTP_HOST}/refund-policy [R=301,L,NC]
+RewriteRule ^refund_policy\.php$    https://%{HTTP_HOST}/cancellation-refund-policy [R=301,L,NC]
+RewriteRule ^refund-policy/?$      https://%{HTTP_HOST}/cancellation-refund-policy [R=301,L,NC]
 RewriteRule ^contact_us\.php$       https://%{HTTP_HOST}/contact       [R=301,L,NC]
 
 # 6. Canonical clean URLs for the new pages: /pricing.html and /pricing/ -> /pricing.

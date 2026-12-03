@@ -1,0 +1,47 @@
+---
+// Meta Pixel + attribution capture. Loaded on every page from Base.astro.
+// - Keeps utm_*, fbclid and gclid in sessionStorage from landing to form submit.
+// - Pixel: PageView everywhere, ViewContent when `viewContent` is set.
+// - window.msgcrmTrack.lead(eventId, formType) fires Lead with the same event_id sent to the server.
+//   No personal data is ever passed to the pixel.
+import { ADS } from '../config';
+interface Props { viewContent?: string }
+const { viewContent } = Astro.props;
+const pixelId = ADS.metaPixelId.trim();
+---
+<script is:inline>
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), k = 'msgcrm_attr';
+      var a = JSON.parse(sessionStorage.getItem(k) || '{}');
+      var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'fbclid', 'gclid'];
+      var fromAd = keys.some(function (n) { return p.get(n); });
+      if (fromAd) {
+        // A new ad click replaces the previous campaign data and becomes the landing page.
+        keys.forEach(function (n) { delete a[n]; }); delete a.fbclid_ts;
+        keys.forEach(function (n) { var v = p.get(n); if (v) a[n] = v.slice(0, 500); });
+        if (p.get('fbclid')) a.fbclid_ts = Date.now();
+        a.landing_page = location.href.slice(0, 1000);
+      }
+      if (!a.landing_page) a.landing_page = location.href.slice(0, 1000);
+      if (!a.first_referrer && document.referrer) a.first_referrer = document.referrer.slice(0, 1000);
+      sessionStorage.setItem(k, JSON.stringify(a));
+    } catch (e) {}
+  })();
+</script>
+{pixelId && (
+  <script is:inline define:vars={{ pixelId, viewContent: viewContent ?? null }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixelId);
+    fbq('track', 'PageView');
+    if (viewContent) fbq('track', 'ViewContent', { content_name: viewContent });
+  </script>
+)}
+{pixelId && <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} /></noscript>}
+<script is:inline>
+  window.msgcrmTrack = {
+    lead: function (eventId, formType) {
+      try { if (window.fbq) window.fbq('track', 'Lead', { content_name: formType }, { eventID: eventId }); } catch (e) {}
+    },
+  };
+</script>

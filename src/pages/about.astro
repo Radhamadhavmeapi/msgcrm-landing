@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { BIZ, URLS } from '../config';
+const products: [string, string, string][] = [
+  ['MsgCRM', 'WhatsApp-first CRM, campaigns, chatbots and team inbox using WhatsApp’s Linked Devices.', 'https://msgcrm.in'],
+  ['MeAPI', 'WhatsApp Business API panel with a separate inbox for each number.', 'https://meapi.in'],
+  ['WBOT', 'No-code chatbots, campaigns and workflow automation on Meta’s official Business API.', 'https://wbot.co.in'],
+  ['WaBaCRM', 'A Chrome extension that turns WhatsApp Web into a sales CRM.', 'https://waba-crm.com'],
+  ['WBoTCRM', 'WhatsApp chats turned into a CRM that follows up for you.', 'https://wbotcrm.com'],
+];
+---
+<Base title="About us" description={`MsgCRM is built and run by ${BIZ.brand}, the brand of ${BIZ.legalName}, a registered company in Maharashtra, India with ${BIZ.founded} of experience in WhatsApp marketing and automation.`} path="/about">
+  <style>
+    .facts-tbl { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .facts-tbl th, .facts-tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .facts-tbl th { width: 38%; color: var(--muted); font-weight: 500; }
+    .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 860px) { .split2 { grid-template-columns: 1fr; } }
+    .prods { display: grid; gap: 12px; }
+    .prods a { display: block; text-decoration: none; color: inherit; }
+    .prods .card h3 { margin-bottom: 4px; }
+  </style>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>The team behind MsgCRM</h1>
+      <p class="lead">MsgCRM is a product of {BIZ.brand}, the brand of {BIZ.legalName}. For {BIZ.founded} we have helped businesses sell and support customers on WhatsApp, and we build and run five WhatsApp and CRM software products used by businesses in India and abroad.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split2">
+      <div>
+        <h2>What we believe</h2>
+        <div class="grid" style="gap:14px;margin-top:20px">
+          <div class="card"><div class="icon"><Icon name="users" /></div><h3>Your business stays yours</h3><p>Your brand, your customers and your data stay with you. We keep the tools running.</p></div>
+          <div class="card"><div class="icon"><Icon name="shield" /></div><h3>Honest about limits</h3><p>We tell you what a product can and can’t do before you pay, including what WhatsApp and Meta decide.</p></div>
+          <div class="card"><div class="icon"><Icon name="zap" /></div><h3>Try before you buy</h3><p>Every MsgCRM plan starts with a free trial, and we’re happy to give you a demo on WhatsApp first.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Company details</h2>
+        <table class="facts-tbl" style="margin-top:20px">
+          <tbody>
+            <tr><th scope="row">Legal name</th><td>{BIZ.legalName}</td></tr>
+            <tr><th scope="row">Brand</th><td>{BIZ.brand}</td></tr>
+            <tr><th scope="row">Product</th><td>{BIZ.fullName}</td></tr>
+            <tr><th scope="row">GSTIN</th><td>{BIZ.gstin}</td></tr>
+            <tr><th scope="row">Based in</th><td>{BIZ.region}</td></tr>
+            <tr><th scope="row">Experience</th><td>{BIZ.founded[0].toUpperCase() + BIZ.founded.slice(1)} in WhatsApp marketing, automation and SaaS</td></tr>
+            <tr><th scope="row">Contact</th><td><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br /><a href={BIZ.whatsapp}>{BIZ.phone}</a> (WhatsApp &amp; calls)</td></tr>
+            <tr><th scope="row">Other websites</th><td><a href="https://thewebstore028.com">thewebstore028.com</a><br /><a href="https://radhamadhavwebstore.com">radhamadhavwebstore.com</a></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px"><a href="/contact">Registered address and all contact options</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Our products</h2>
+      <p class="lead">Five WhatsApp and CRM products, each with its own website, pricing and support.</p>
+      <div class="grid grid-3 prods" style="margin-top:28px">
+        {products.map(([n, d, u]) => <a href={u}><div class="card"><h3>{n}</h3><p>{d}</p></div></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>See MsgCRM for your business</h2>
+        <p>Book a free demo or start your trial today.</p>
+        <div class="actions"><a class="btn btn-lime" href="/demo">Book a free demo</a><a class="btn btn-outline-light" href={URLS.appSignup}>Start free trial</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

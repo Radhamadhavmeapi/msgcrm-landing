@@ -17,17 +17,17 @@ import { BIZ, URLS } from '../config';
     <div class="wrap">
       <span class="eyebrow">Contact</span>
       <h1>Talk to us</h1>
-      <p class="lead">WhatsApp is the fastest way to reach us. During business hours we usually reply within 30 minutes.</p>
+      <p class="lead">WhatsApp is the fastest way to reach us. During business hours ({BIZ.hours}) we usually reply within 30 minutes.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap contact">
       <div class="channels">
-        <div class="card"><div class="icon"><Icon name="chat" /></div><div><h3>WhatsApp</h3><p>Fastest response</p><a href={BIZ.whatsapp}>Chat with us</a></div></div>
-        <div class="card"><div class="icon"><Icon name="phone" /></div><div><h3>Phone</h3><p>{BIZ.hours}</p><a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a></div></div>
+        <div class="card"><div class="icon"><Icon name="chat" /></div><div><h3>WhatsApp (fastest)</h3><p>Demos, sales and support · {BIZ.hours}</p><a href={BIZ.whatsapp}>Chat on WhatsApp: {BIZ.phone}</a></div></div>
+        <div class="card"><div class="icon"><Icon name="phone" /></div><div><h3>Sales &amp; support phone</h3><p>{BIZ.hours}</p><a href={`tel:${BIZ.phoneRaw}`}>{BIZ.phone}</a></div></div>
         <div class="card"><div class="icon"><Icon name="mail" /></div><div><h3>Email</h3><p>Replies within 2–4 business hours</p><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></div></div>
         <div class="card"><div class="icon"><Icon name="life" /></div><div><h3>Existing customer?</h3><p>Step-by-step guides for every feature are in our docs.</p><a href={URLS.helpCentre}>Open help centre</a></div></div>
-        <div class="card"><div class="icon"><Icon name="pin" /></div><div><h3>Office</h3><p>{BIZ.legalName}<br />{BIZ.address}</p></div></div>
+        <div class="card"><div class="icon"><Icon name="pin" /></div><div><h3>Registered office</h3><p><strong>{BIZ.legalName}</strong><br />{BIZ.address}<br />GSTIN: {BIZ.gstin}<br />Official number: <a href={`tel:${BIZ.officialPhoneRaw}`}>{BIZ.officialPhone}</a></p></div></div>
       </div>
       <div class="card" style="padding:28px">
         <h2 style="font-size:1.5rem">Send us a message</h2>

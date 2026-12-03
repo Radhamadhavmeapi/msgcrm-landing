@@ -201,3 +201,13 @@ p { margin: 0 0 1em; }
 .form .hint { font-size: .85rem; color: var(--muted); margin: 0; }
 
 @media (max-width: 620px) { .hide-sm { display: none; } }
+
+.foot-legal { margin: 14px 0 0; font-size: .8rem; color: #7f948b; max-width: 90ch; }
+
+.nav-cta .demo { display: inline-flex; }
+@media (max-width: 1100px) { .nav-cta .demo { display: none; } }
+.site-footer.slim { padding: 28px 0; }
+.slim-links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; }
+.is-minimal .nav { height: 64px; }
+.is-minimal .nav .btn { white-space: nowrap; }
+@media (max-width: 420px) { .is-minimal .nav .btn { padding: 10px 14px; font-size: .88rem; } .is-minimal .nav .logo img { height: 26px; } }

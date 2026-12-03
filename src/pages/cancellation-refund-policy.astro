@@ -6,7 +6,7 @@ const toc: [string, string][] = [
   ['duplicate', 'Duplicate payments'], ['chargebacks', 'Chargebacks'], ['changes', 'Changes'], ['contact', 'Contact'],
 ];
 ---
-<Legal title="Refund Policy" path="/refund-policy" description="MsgCRM's refund policy: subscriptions are non-refundable, with exceptions for platform failure and duplicate payments." intro="Please read this before you buy. We keep it simple and transparent." toc={toc}>
+<Legal title="Cancellation & Refund Policy" path="/cancellation-refund-policy" description="MsgCRM cancellation and refund policy: cancel any time, subscriptions are non-refundable, with exceptions for platform failure and duplicate payments." intro="Please read this before you buy. We keep it simple and transparent." toc={toc}>
   <div class="note warn"><p><strong>Before you pay:</strong> MsgCRM subscription payments are non-refundable. Please use the {TRIAL_DAYS}-day free trial, which gives full access to every feature, to make sure MsgCRM is right for you.</p></div>
 
   <h2 id="no-refund">1. Subscriptions are non-refundable</h2>
@@ -83,7 +83,7 @@ const toc: [string, string][] = [
   <p>
     WhatsApp: <a href={BIZ.whatsapp}>{BIZ.phone}</a><br />
     Email: <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
-    Address: {BIZ.legalName}, {BIZ.address}
+    Company: {BIZ.legalName} (GSTIN {BIZ.gstin}). Full address on our <a href="/contact">Contact page</a>.
   </p>
   <p>We’re happy to answer any questions so you can decide with confidence.</p>
 </Legal>

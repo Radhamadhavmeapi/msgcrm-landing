@@ -1,0 +1,38 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { BIZ, URLS, TRIAL_DAYS } from '../config';
+const toc: [string, string][] = [['what', 'What we deliver'], ['how', 'How delivery works'], ['when', 'Delivery time'], ['physical', 'No physical shipping'], ['problems', 'If something goes wrong'], ['contact', 'Contact']];
+---
+<Legal title="Shipping & Delivery Policy" path="/shipping-policy" description="How MsgCRM is delivered: an online software subscription, activated instantly after payment. Nothing is shipped physically." intro="MsgCRM is online software. Nothing is shipped to you; your account is activated online." toc={toc}>
+  <div class="note"><p><strong>In short:</strong> MsgCRM is a software-as-a-service subscription sold by {BIZ.legalName}. It is delivered online through your account at <a href={URLS.appLogin}>{new URL(URLS.appLogin).host}</a>, usually instantly after payment.</p></div>
+
+  <h2 id="what">1. What we deliver</h2>
+  <p>When you buy a MsgCRM plan, you get access to the MsgCRM web application for the plan and billing period you chose, with the limits and features listed on our <a href="/pricing">Pricing page</a>. We do not sell or ship physical goods.</p>
+
+  <h2 id="how">2. How delivery works</h2>
+  <ol>
+    <li>Create an account at <a href={URLS.appSignup}>{new URL(URLS.appSignup).host}</a>. New accounts get a {TRIAL_DAYS}-day free trial.</li>
+    <li>Choose a plan and pay securely online through our payment partner.</li>
+    <li>Your plan is activated on the same account, and a GST invoice is emailed to you and kept in your account.</li>
+  </ol>
+
+  <h2 id="when">3. Delivery time</h2>
+  <ul>
+    <li><strong>Plan activation:</strong> usually instant once the payment succeeds, and always within 24 hours.</li>
+    <li><strong>Invoice:</strong> sent to your registered email right after payment.</li>
+    <li><strong>Demos and onboarding help:</strong> scheduled with you on WhatsApp or phone during business hours ({BIZ.hours}).</li>
+  </ul>
+
+  <h2 id="physical">4. No physical shipping</h2>
+  <p>There are no shipping charges, couriers or delivery addresses involved. Delivery happens online, anywhere you have an internet connection.</p>
+
+  <h2 id="problems">5. If something goes wrong</h2>
+  <p>If your plan is not active within 24 hours of a successful payment, or you were charged but can’t see your plan, contact us with your registered email and payment reference. We will activate your plan or refund the payment as described in our <a href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</a>.</p>
+
+  <h2 id="contact">6. Contact</h2>
+  <p>
+    WhatsApp / phone: <a href={BIZ.whatsapp}>{BIZ.phone}</a> ({BIZ.hours})<br />
+    Email: <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
+    Company: {BIZ.legalName}, GSTIN {BIZ.gstin}. Full address on our <a href="/contact">Contact page</a>.
+  </p>
+</Legal>

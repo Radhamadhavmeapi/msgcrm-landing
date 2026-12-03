@@ -6,7 +6,7 @@ import { URLS } from '../config';
 
 const groups: { id: string; icon: string; title: string; intro: string; items: string[] }[] = [
   { id: 'numbers', icon: 'phone', title: 'WhatsApp connection & numbers', intro: 'Connect and run several WhatsApp numbers from one workspace.',
-    items: ['Link a number by QR code or pairing code', 'Live status for every number (connected, disconnected, linking)', 'Several numbers per workspace, shared with your team', 'Choose which number sends each message or campaign'] },
+    items: ['Link your existing number with WhatsApp’s Linked Devices: scan and use', 'Live status for every number (connected, disconnected, linking)', 'Several numbers per workspace, shared with your team', 'Choose which number sends each message or campaign'] },
   { id: 'campaigns', icon: 'megaphone', title: 'Campaigns', intro: 'Reach thousands of contacts without blasting them all at once.',
     items: ['Send to a list, a segment or contacts with chosen tags', 'Schedule campaigns for later', 'Paced sending with a random delay between messages', 'Rotate sending across several numbers', 'Live progress: sent, delivered, read, replied, failed and skipped', 'Opted-out contacts are skipped automatically'] },
   { id: 'quick-send', icon: 'template', title: 'Quick Send & templates', intro: 'Send one message fast, or reuse a template every time.',
@@ -30,7 +30,7 @@ const groups: { id: string; icon: string; title: string; intro: string; items: s
   { id: 'api', icon: 'code', title: 'Developer API & webhooks', intro: 'Connect MsgCRM to your own software.',
     items: ['REST API for messages, contacts, tags, groups, campaigns and flows', 'API keys with per-key scopes', 'Idempotency keys for safe retries', 'Webhooks for incoming messages and status updates', 'OpenAPI 3.1 specification'] },
   { id: 'integrations', icon: 'globe', title: 'Integrations', intro: 'Works with the tools you already use.',
-    items: ['Google Sheets', 'Facebook Lead Ads', 'Shopify and WooCommerce', 'OpenAI and Gemini', 'Anything else through the API and webhooks'] },
+    items: ['Google Sheets', 'Shopify and WooCommerce', 'OpenAI and Gemini', 'Anything else through the API and webhooks'] },
   { id: 'reports', icon: 'chart', title: 'Reports', intro: 'See what is working.',
     items: ['Campaign results: delivered, read, replied and failed', 'Message status for every send', 'Team and inbox activity', 'Workspace usage against your plan'] },
   { id: 'billing', icon: 'receipt', title: 'Billing', intro: 'Simple plans, paid the way you prefer.',
