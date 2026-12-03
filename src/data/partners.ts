@@ -112,11 +112,12 @@ export const BILLING_POINTS = [
 ];
 
 export const ADDONS: { name: string; price: string; note?: string }[] = [
-  { name: 'Extra WhatsApp number or extra agent', price: '₹600/year each', note: 'per customer' },
-  { name: 'Branded Android app', price: '₹9,999 setup, then ₹3,999/year', note: 'White-label only. Included in 2-Year White-label.' },
+  { name: 'Extra WhatsApp number', price: '₹200/year', note: 'per customer' },
+  { name: 'Extra agent', price: '₹200/year', note: 'per customer' },
+  { name: 'Branded Android app', price: '₹2,999 setup, then ₹1,999/year', note: 'White-label only. Included in 2-Year White-label.' },
   { name: 'Branded landing page', price: '₹2,500 one-time' },
   { name: 'Branded user guide', price: '₹1,500 one-time' },
-  { name: 'Landing page and user guide together', price: '₹3,500 one-time' },
+  { name: 'Landing page and user guide together', price: '₹3,499 one-time' },
 ];
 
 /** Earnings example: first-year margin before GST at ₹599/month (₹7,188/year) per Starter customer. */
