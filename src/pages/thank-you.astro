@@ -1,24 +1,109 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { ADS, URLS, TRIAL_DAYS } from '../config';
+import { URLS, BIZ, TRIAL_DAYS, waLink } from '../config';
 // One static page; ?type=partner swaps in the partner text (see script below).
+// Default (customer) version: self-serve. Customers sign up and follow the help-centre guides;
+// WhatsApp is for when they get stuck. Guide slugs come from login.msgcrm.in/docs/<slug>.
+const doc = (slug: string) => `${URLS.helpCentre}/${slug}`;
+const steps: [string, string, string, number][] = [
+  ['Create your free account', 'Sign up with your name, email and a password.', 'create-account', 2],
+  ['Verify your email', 'Click the link we send to your inbox.', 'verify-email', 2],
+  ['Connect your number', 'Scan a QR code with your phone, just like WhatsApp Web.', 'connect-qr', 5],
+  ['Send your first message', 'Try Quick Send with your own number first.', 'send-first-message', 5],
+  ['Finish the setup checklist', 'Six simple steps on your dashboard.', 'onboarding-checklist', 3],
+];
+const more: [string, string, string, string][] = [
+  ['sheet', 'Import your contacts', 'Bring your customer list in from Excel.', 'import-contacts'],
+  ['megaphone', 'Send a campaign', 'Message many customers at once, safely.', 'campaigns'],
+  ['zap', 'Set up auto-replies', 'Answer common questions automatically.', 'keyword-replies'],
+  ['flow', 'Build a chatbot', 'Drag-and-drop flows, no coding.', 'flow-builder'],
+  ['inbox', 'Live Chat for your team', 'Share one number with your staff.', 'inbox-layout'],
+  ['sparkles', 'Let AI reply', 'Teach the AI about your business.', 'ai-replies'],
+];
+const fixes: [string, string][] = [
+  ['The QR code won’t scan', 'qr-expired'],
+  ['My number got disconnected', 'number-disconnected'],
+  ['Why did my message fail?', 'message-failed'],
+];
+const help = waLink('Hi, I signed up for MsgCRM and need help with setup');
+const total = steps.reduce((n, s) => n + s[3], 0);
 ---
 <Base title="Thank you" description="We’ve received your details." path="/thank-you" noindex minimal={{ ctaHref: URLS.appSignup, ctaLabel: 'Start free now' }}>
-  <section class="section">
+  <div data-ty="default">
+    <section class="ty-hero">
+      <div class="wrap center" style="max-width:760px">
+        <div class="ty-badge"><Icon name="check" size={30} /></div>
+        <h1>Thank you! You’re all set to start</h1>
+        <p class="lead">No need to wait for a call. Create your free account and set up MsgCRM yourself in about {total} minutes, with our simple step-by-step guides.</p>
+        <div class="ty-cta">
+          <a class="btn btn-primary btn-big" href={URLS.appSignup}>Create my free account <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost btn-big" href={URLS.helpCentre} target="_blank" rel="noopener"><Icon name="book" size={18} /> Open the step-by-step guide</a>
+        </div>
+        <p class="ty-small">Free for {TRIAL_DAYS} days · Works on your phone and computer</p>
+      </div>
+    </section>
+
+    <section class="ty-start">
+      <div class="wrap" style="max-width:880px">
+        <div class="ty-box">
+          <span class="ty-tag">Start here</span>
+          <h2>Your quick start in 5 easy steps</h2>
+          <p class="ty-sub">Follow these guides in order. Each one has pictures and takes only a few minutes.</p>
+          <ol class="ty-steps">
+            {steps.map(([t, d, slug, min], i) => (
+              <li>
+                <span class="ty-num">{i + 1}</span>
+                <div class="ty-txt"><strong>{t}</strong><span>{d}</span></div>
+                <a class="ty-go" href={doc(slug)} target="_blank" rel="noopener">Read guide <small>{min} min</small></a>
+              </li>
+            ))}
+          </ol>
+          <p class="ty-tip"><Icon name="shield" size={18} /> <span><strong>Tip:</strong> test with your own number first, and only message people who know your business and expect to hear from you.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft ty-more">
+      <div class="wrap" style="max-width:1000px">
+        <div class="center"><span class="eyebrow">Ready for more?</span><h2>Then try these</h2></div>
+        <div class="ty-grid">
+          {more.map(([ic, t, d, slug]) => (
+            <a class="ty-card" href={doc(slug)} target="_blank" rel="noopener">
+              <span class="icon"><Icon name={ic} /></span>
+              <strong>{t}</strong><span>{d}</span>
+              <em>Read guide →</em>
+            </a>
+          ))}
+        </div>
+        <p class="center" style="margin-top:22px"><a href={URLS.helpCentre} target="_blank" rel="noopener">See all guides in the help centre →</a></p>
+      </div>
+    </section>
+
+    <section class="section ty-help">
+      <div class="wrap" style="max-width:880px">
+        <div class="ty-stuck">
+          <div>
+            <h2>Stuck somewhere? We’ll help.</h2>
+            <p>Send us a message on WhatsApp and our team will guide you step by step. {BIZ.hours}.</p>
+            <a class="btn btn-lime btn-big" href={help} target="_blank" rel="noopener" data-wa-cta><Icon name="chat" size={18} /> Chat with us on WhatsApp</a>
+          </div>
+          <div class="ty-fixes">
+            <strong>Quick fixes</strong>
+            <ul>{fixes.map(([t, slug]) => <li><a href={doc(slug)} target="_blank" rel="noopener">{t}</a></li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" data-ty="partner" hidden>
     <div class="wrap center" style="max-width:640px">
       <div class="icon" style="margin:0 auto 18px;width:56px;height:56px"><Icon name="clock" size={28} /></div>
       <h1 style="font-size:clamp(2rem,5vw,2.8rem)">Thank you, we’ve got your details</h1>
-      <div data-ty="default">
-        <p class="lead">{ADS.callbackPromise} (Mon–Sat). Keep your phone handy.</p>
-        <p>Don’t want to wait? Create your account now and explore MsgCRM free for {TRIAL_DAYS} days.</p>
-        <p style="margin-top:24px"><a class="btn btn-primary" href={URLS.appSignup}>Start free now</a></p>
-      </div>
-      <div data-ty="partner" hidden>
-        <p class="lead">We’ll reply within 1 working day with your partner setup details.</p>
-        <p>Meanwhile, you can read the Partner Agreement or compare the plans again.</p>
-        <p style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="/partner-agreement">Read the Partner Agreement</a><a class="btn btn-ghost" href="/partners#plans">Compare plans</a></p>
-      </div>
+      <p class="lead">We’ll reply within 1 working day with your partner setup details.</p>
+      <p>Meanwhile, you can read the Partner Agreement or compare the plans again.</p>
+      <p style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="/partner-agreement">Read the Partner Agreement</a><a class="btn btn-ghost" href="/partners#plans">Compare plans</a></p>
     </div>
   </section>
   <script is:inline>
@@ -30,3 +115,56 @@ import { ADS, URLS, TRIAL_DAYS } from '../config';
     }
   </script>
 </Base>
+
+<style>
+  .ty-hero { padding: clamp(48px, 7vw, 84px) 0 28px; background: radial-gradient(60% 80% at 50% 0%, var(--mint), transparent 70%); }
+  .ty-hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 14px; }
+  .ty-badge { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff;
+    box-shadow: 0 0 0 10px rgba(5,133,21,.12); animation: ty-pop .5s ease-out; }
+  .ty-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .btn-big { padding: 15px 26px; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 8px; }
+  .ty-small { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+
+  .ty-start { padding: 12px 0 clamp(48px, 7vw, 80px); }
+  .ty-box { position: relative; border: 2px solid var(--green); border-radius: 24px; padding: clamp(22px, 4vw, 36px); background: #fff; box-shadow: 0 20px 50px rgba(5,133,21,.12); }
+  .ty-tag { position: absolute; top: -14px; left: 24px; background: var(--lime); color: var(--deep); font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .ty-box h2 { margin: 6px 0 6px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .ty-sub { color: var(--muted); margin: 0 0 18px; }
+  .ty-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ty-steps li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-soft); }
+  .ty-num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 700; }
+  .ty-txt { flex: 1; min-width: 0; display: grid; }
+  .ty-txt span { color: var(--muted); font-size: .92rem; }
+  .ty-go { flex: none; display: inline-flex; flex-direction: column; align-items: center; padding: 8px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--green);
+    color: var(--green-600); font-weight: 600; text-decoration: none; font-size: .92rem; line-height: 1.2; }
+  .ty-go small { color: var(--muted); font-weight: 500; font-size: .75rem; }
+  .ty-go:hover { background: var(--green); color: #fff; }
+  .ty-go:hover small { color: #e6f7ea; }
+  .ty-tip { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--mint); font-size: .92rem; }
+  .ty-tip :global(svg) { flex: none; color: var(--green-600); margin-top: 2px; }
+
+  .ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .ty-card { display: grid; gap: 6px; align-content: start; padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .ty-card:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 14px 30px rgba(10,31,26,.08); }
+  .ty-card .icon { margin-bottom: 6px; }
+  .ty-card span:not(.icon) { color: var(--muted); font-size: .92rem; }
+  .ty-card em { font-style: normal; color: var(--green-600); font-weight: 600; font-size: .9rem; margin-top: 4px; }
+
+  .ty-stuck { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: var(--deep); color: #fff; }
+  .ty-stuck h2 { color: #fff; margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .ty-stuck p { color: #c9d6d0; margin: 0 0 20px; }
+  .ty-fixes { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px; }
+  .ty-fixes ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 8px; }
+  .ty-fixes a { color: var(--lime); }
+
+  @keyframes ty-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ty-badge { animation: none; } .ty-card { transition: none; } }
+  @media (max-width: 820px) { .ty-grid { grid-template-columns: 1fr 1fr; } .ty-stuck { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .ty-grid { grid-template-columns: 1fr; }
+    .ty-steps li { display: grid; grid-template-columns: 36px 1fr; align-items: start; }
+    .ty-go { grid-column: 2; justify-self: start; flex-direction: row; gap: 6px; }
+    .btn-big { width: 100%; justify-content: center; }
+  }
+</style>
