@@ -81,7 +81,6 @@ export const ADS = {
   turnstileSiteKey: '', // TODO: paste the Cloudflare Turnstile site key. Empty = widget not shown.
   thankYouPath: '/thank-you',
   notFitPath: '/business-only',
-  callbackPromise: 'We’ll call you within 1 working hour, 10am–7pm',
   // TODO: add real customer quotes before showing social proof on /demo. Empty = section hidden.
   socialProof: [] as { quote: string; name: string; business: string }[],
 };

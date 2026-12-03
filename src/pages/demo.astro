@@ -11,7 +11,7 @@ const benefits: [string, string, string][] = [
   ['phone', 'Works with your existing number', 'Keep the number your customers already know. It keeps working on your phone as usual.'],
 ];
 const faqs: [string, string][] = [
-  ['What happens after I book a demo?', 'Our team calls you on your number within 1 working hour (10am–7pm, Mon–Sat), shows MsgCRM for your type of business and answers your questions.'],
+  ['What happens after I book a demo?', 'You get our simple step-by-step guides straight away. Create your free account and follow them to set up MsgCRM yourself in about 15 minutes. If you get stuck, message us on WhatsApp (10am–7pm, Mon–Sat) and our team will guide you.'],
   ['How much does MsgCRM cost?', `Plans start at ₹${lowest}/month + GST, billed monthly. There are no per-message fees and no long contract.`],
   ['Can I try it before paying?', `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial with full access. No credit card is needed.`],
   ['Do I need to change my number or install anything?', 'No. You keep your existing number and use MsgCRM in your browser on desktop or mobile.'],
@@ -78,9 +78,10 @@ const faqs: [string, string][] = [
     <div class="wrap book">
       <div>
         <h2>Book your free demo</h2>
-        <p class="lead">Tell us a little about your business. We’ll show you exactly how MsgCRM fits.</p>
+        <p class="lead">Tell us a little about your business. We’ll show you the quickest way to set up MsgCRM yourself.</p>
         <ul class="promise">
-          <li><Icon name="clock" size={18} /> {ADS.callbackPromise}, Mon–Sat</li>
+          <li><Icon name="book" size={18} /> Step-by-step guides straight after you submit</li>
+          <li><Icon name="chat" size={18} /> Stuck? Our team helps you on WhatsApp, Mon–Sat</li>
           <li><Icon name="shield" size={18} /> Your details are only used to contact you about MsgCRM</li>
           <li><Icon name="zap" size={18} /> {TRIAL_DAYS}-day free trial, no credit card needed</li>
         </ul>
