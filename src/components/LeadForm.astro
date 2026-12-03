@@ -108,7 +108,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
 </style>
 
 <script>
-  type Res = { status?: string; result?: string; message?: string; data?: { status?: string }; lead?: { status?: string }; errors?: Record<string, string[]>; error?: string | { message?: string } };
+  type Res = { status?: string; qualified_event_id?: string; result?: string; message?: string; data?: { status?: string }; lead?: { status?: string }; errors?: Record<string, string[]>; error?: string | { message?: string } };
 
   const cookie = (n: string) => document.cookie.split('; ').find((c) => c.startsWith(n + '='))?.split('=').slice(1).join('=') || '';
   const attribution = (): Record<string, string> => {
@@ -212,8 +212,9 @@ const siteKey = ADS.turnstileSiteKey.trim();
         }
         const status = (data.status || data.result || data.data?.status || data.lead?.status || '').toLowerCase();
         // Meta Pixel Lead only for qualified leads (same event_id as the server, for dedup).
+        // The server reports its Conversions API event id as qualified_event_id; use it so Meta dedups.
         if (status === 'qualified') {
-          (window as any).msgcrmTrack?.lead(eventId, kind);
+          (window as any).msgcrmTrack?.lead(data.qualified_event_id || eventId, kind);
           await new Promise((r) => setTimeout(r, 350)); // let the pixel request go out
         }
         location.href = status === 'not_fit' ? form.dataset.notfit! : form.dataset.thanks!;
