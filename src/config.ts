@@ -78,7 +78,7 @@ export const PLANS: Plan[] = [
 export const ADS = {
   leadEndpoint: 'https://loginapi.msgcrm.in/api/public/leads',
   metaPixelId: '1150244920930163', // Meta Pixel ID. Empty = pixel not loaded.
-  turnstileSiteKey: '', // TODO: paste the Cloudflare Turnstile site key. Empty = widget not shown.
+  turnstileSiteKey: '0x4AAAAAAGeFkFh6YO9Pf68s', // Cloudflare Turnstile site key. Empty = widget not shown.
   thankYouPath: '/thank-you',
   notFitPath: '/business-only',
   // TODO: add real customer quotes before showing social proof on /demo. Empty = section hidden.
