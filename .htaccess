@@ -18,6 +18,10 @@ RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L,NE]
 # Moved pages (301).
 RewriteRule ^resellers(\.html)?/?$ https://%{HTTP_HOST}/partners [R=301,L,NC]
 
+# Social bio short links (301) to the home page with UTM tags.
+RewriteRule ^ig/?$ https://msgcrm.in/?utm_source=instagram&utm_medium=bio [R=301,L,NC,NE]
+RewriteRule ^yt/?$ https://msgcrm.in/?utm_source=youtube&utm_medium=bio [R=301,L,NC,NE]
+
 # Clean URLs: /pricing serves pricing.html.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
