@@ -9,13 +9,13 @@ import { URLS, TRIAL_DAYS, PLANS } from '../config';
 const lowest = Math.min(...PLANS.map((p) => p.price));
 
 const promises: [string, string, string][] = [
-  ['phone', 'Connect by QR', 'Scan one QR code with your phone and you are ready in about 2 minutes. Keep using your existing number.'],
+  ['phone', 'Connect with Linked Devices', 'Scan a QR code & done. It’s WhatsApp’s own Linked Devices feature, the same one WhatsApp Web uses. Keep using your existing number.'],
   ['receipt', 'No per-message fees', 'One simple monthly plan. Send as many messages as your plan allows, with no charge per message.'],
   ['zap', 'No paperwork, no waiting', 'No forms to fill or approvals to wait for. Just scan, add your customers and start.'],
 ];
 
 const steps: [string, string, string][] = [
-  ['phone', 'Scan the QR code', 'Open WhatsApp on your phone, tap Linked devices and scan the code. Your number keeps working on your phone too.'],
+  ['phone', 'Linked Devices (scan a QR code & done)', 'On your phone open WhatsApp → Linked devices → Link a device and scan the code. Your number keeps working on your phone too.'],
   ['users', 'Add your customers', 'Upload your contact list from Excel or Google Sheets, or let new customers come in through your chat link.'],
   ['sparkles', 'Send and relax', 'Send offers, let the chatbot answer common questions, and reply to the rest with your team.'],
 ];
@@ -52,7 +52,7 @@ const stats: [number, string, string][] = [
 ];
 
 const faqs: [string, string][] = [
-  ['Do I need a new phone number?', 'No. You use the number you already have. Scan the QR code once and it works on your phone and in MsgCRM at the same time.'],
+  ['Do I need a new phone number?', 'No. You use the number you already have. Link it once with WhatsApp’s Linked Devices (scan a QR code & done) and it works on your phone and in MsgCRM at the same time.'],
   ['Is it hard to set up?', 'Not at all. Most people are ready in about 2 minutes. Our step-by-step guides show every click, and if you get stuck our team will help you on WhatsApp.'],
   ['Will I pay for every message?', `No. You pay one monthly plan price, from ₹${lowest} + GST. There are no per-message fees.`],
   ['Can my staff use it too?', 'Yes. Add your team, give each person their own login and share one inbox so every customer gets a reply.'],
@@ -157,6 +157,7 @@ const qr = Array.from({ length: 81 }, (_, i) => {
     .steps .n { position: relative; width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 22px; background: var(--deep); color: var(--lime); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(10,31,26,.25); }
     .steps .n em { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; background: var(--lime); color: var(--deep); font: 700 .8rem/26px var(--font-head); font-style: normal; }
     .steps p { color: var(--muted); }
+    .control { display: flex; gap: 10px; align-items: flex-start; justify-content: center; max-width: 720px; margin: 36px auto 0; padding: 14px 18px; border-radius: 14px; background: var(--mint); font-size: .95rem; text-align: left; } .control :global(svg) { flex: none; color: var(--green-600); margin-top: 3px; }
 
     /* ---------- Feature tabs ---------- */
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
@@ -266,7 +267,7 @@ const qr = Array.from({ length: 81 }, (_, i) => {
           <a class="btn btn-outline-light" href="/demo">Book a free demo</a>
         </div>
         <ul class="ticks">
-          <li><Icon name="check" size={16} /> Connect by QR in 2 minutes</li>
+          <li><Icon name="check" size={16} /> Linked Devices (scan a QR code & done)</li>
           <li><Icon name="check" size={16} /> No per-message fees</li>
           <li><Icon name="check" size={16} /> No credit card needed</li>
         </ul>
@@ -315,6 +316,7 @@ const qr = Array.from({ length: 81 }, (_, i) => {
           <li><div class="n"><Icon name={i} size={28} /><em>{n + 1}</em></div><h3>{t}</h3><p>{d}</p></li>
         ))}
       </ol>
+      <p class="control"><Icon name="shield" size={18} /> <span><strong>You stay in control.</strong> To disconnect, just remove MsgCRM from <em>Linked devices</em> on your phone, any time.</span></p>
     </div>
   </section>
 

@@ -7,7 +7,7 @@ import { ADS, PLANS, TRIAL_DAYS } from '../config';
 const lowest = Math.min(...PLANS.map((p) => p.price));
 const benefits: [string, string, string][] = [
   ['receipt', 'No per-message fees', 'One simple monthly price. Send campaigns and follow-ups without paying for each message.'],
-  ['zap', 'Set up in 2 minutes', 'Create your account, scan a QR code from your phone and start sending. No developers needed.'],
+  ['zap', 'Set up in 2 minutes', 'Create your account, connect your number with Linked Devices (scan a QR code & done) and start sending. No developers needed.'],
   ['phone', 'Works with your existing number', 'Keep the number your customers already know. It keeps working on your phone as usual.'],
 ];
 const faqs: [string, string][] = [
@@ -38,7 +38,9 @@ const faqs: [string, string][] = [
     .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 820px) { .quotes { grid-template-columns: 1fr; } }
     #book { scroll-margin-top: 80px; }
-  </style>
+    .control { display: flex; gap: 10px; align-items: flex-start; justify-content: center; max-width: 720px; margin: 28px auto 0; padding: 14px 18px; border-radius: 14px; background: var(--mint); font-size: .95rem; }
+  .control :global(svg) { flex: none; color: var(--green-600); margin-top: 3px; }
+</style>
 
   <section class="ad-hero">
     <div class="wrap ad-grid">
@@ -60,6 +62,7 @@ const faqs: [string, string][] = [
       <div class="benefits" style="margin-top:32px">
         {benefits.map(([i, t, d]) => <div class="card"><div class="icon"><Icon name={i} /></div><h3>{t}</h3><p>{d}</p></div>)}
       </div>
+      <p class="control"><Icon name="shield" size={18} /> <span><strong>You stay in control.</strong> To disconnect, just remove MsgCRM from <em>Linked devices</em> on your phone, any time.</span></p>
     </div>
   </section>
 
