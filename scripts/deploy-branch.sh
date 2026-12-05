@@ -14,6 +14,12 @@ rm -f "$IDX"
 GIT_INDEX_FILE="$IDX" git --work-tree=dist add -A -f .
 TREE=$(GIT_INDEX_FILE="$IDX" git write-tree)
 PARENT=$(git rev-parse -q --verify "refs/heads/$BRANCH" || true)
+# The "Sync plans" GitHub Action also pushes to deploy: build on top of the newest one.
+git fetch -q origin "$BRANCH" 2>/dev/null || true
+REMOTE=$(git rev-parse -q --verify "refs/remotes/origin/$BRANCH" || true)
+if [ -n "$REMOTE" ] && { [ -z "$PARENT" ] || ! git merge-base --is-ancestor "$REMOTE" "$PARENT"; }; then
+  PARENT=$REMOTE
+fi
 
 if [ -n "$PARENT" ] && [ "$(git rev-parse "$PARENT^{tree}")" = "$TREE" ]; then
   echo "deploy branch already matches dist/ (no changes)"

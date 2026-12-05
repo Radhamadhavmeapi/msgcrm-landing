@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Pricing from '../components/Pricing.astro';
 import Cta from '../components/Cta.astro';
 import { TRIAL_DAYS, BIZ, PLANS } from '../config';
-const [s, p] = PLANS;
+const priceLine = PLANS.map((p) => `${p.name} at ₹${p.price.toLocaleString('en-IN')}/month${p.yearly ? ` or ₹${p.yearly.toLocaleString('en-IN')}/year` : ''}`).join(', ');
 const faqs = [
   ['Is there a free trial?', `Yes. Every new business gets one ${TRIAL_DAYS}-day free trial with full access to MsgCRM. No credit card is needed.`],
   ['Can I pay yearly?', 'Yes. Switch the pricing above to Yearly to see the yearly price. Paying for a year at once costs much less than paying monthly for 12 months.'],
@@ -14,7 +14,7 @@ const faqs = [
   ['Do you offer refunds?', 'Subscription payments are non-refundable, which is why we offer a free trial first. See our Cancellation & Refund Policy for the exceptions.'],
 ];
 ---
-<Base title="Pricing" description={`MsgCRM pricing: Starter at ₹${s.price}/month or ₹${s.yearly}/year, Premium at ₹${p.price}/month or ₹${p.yearly}/year (+ GST) with unlimited messages. ${TRIAL_DAYS}-day free trial, no credit card.`} path="/pricing">
+<Base title="Pricing" description={`MsgCRM pricing: ${priceLine} (+ GST). No per-message fees. ${TRIAL_DAYS}-day free trial, no credit card.`} path="/pricing">
   <section class="page-hero">
     <div class="wrap center">
       <span class="eyebrow">Pricing</span>

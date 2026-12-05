@@ -1,0 +1,61 @@
+# Keeps the website's plan prices in sync with login.msgcrm.in/admin/plans.
+# Runs when the backend sends a "plans-updated" event (after an admin saves a plan),
+# once a day as a safety net, or by hand from the Actions tab.
+# If plans changed: commits src/data/plans.json to main, builds the site and pushes the
+# "deploy" branch, which Hostinger publishes automatically.
+name: Sync plans
+
+on:
+  repository_dispatch:
+    types: [plans-updated]
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST every day
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: 'Build and deploy even if plans did not change'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-plans
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Fetch plans from the backend
+        id: sync
+        run: node scripts/sync-plans.mjs
+
+      - name: Commit plans.json to main
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "msgcrm-plans-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/plans.json
+          git commit -m "Sync plans from login.msgcrm.in"
+          git push origin main
+
+      - name: Build and push the deploy branch
+        if: steps.sync.outputs.changed == 'true' || inputs.force_deploy
+        run: |
+          npm ci
+          git fetch origin deploy:deploy || true
+          npm run deploy:branch
+          git push origin deploy

@@ -1,0 +1,60 @@
+{
+  "plans": [
+    {
+      "slug": "starter",
+      "name": "Starter Plan",
+      "price_monthly": 599,
+      "price_yearly": 3999,
+      "sort": 1,
+      "limits": {
+        "numbers": 2,
+        "messages_per_month": 10000,
+        "contacts": 10000,
+        "storage_mb": 250,
+        "team_members": 2,
+        "campaigns_per_month": 100,
+        "chatbot_flows": 10,
+        "api_calls_per_month": 15000,
+        "ai_tokens_per_month": null
+      },
+      "features": {
+        "developer_api": true,
+        "webhooks": true,
+        "chatbot": true,
+        "flow_builder": true,
+        "ai_features": true,
+        "group_tools": true,
+        "white_label": false,
+        "crm_pipeline": true
+      }
+    },
+    {
+      "slug": "premium",
+      "name": "Premium Plan",
+      "price_monthly": 799,
+      "price_yearly": 5999,
+      "sort": 2,
+      "limits": {
+        "numbers": 5,
+        "messages_per_month": null,
+        "contacts": null,
+        "storage_mb": null,
+        "team_members": 5,
+        "campaigns_per_month": null,
+        "chatbot_flows": null,
+        "api_calls_per_month": null,
+        "ai_tokens_per_month": null
+      },
+      "features": {
+        "developer_api": true,
+        "webhooks": true,
+        "chatbot": true,
+        "flow_builder": true,
+        "ai_features": true,
+        "group_tools": true,
+        "white_label": false,
+        "crm_pipeline": true
+      }
+    }
+  ]
+}

@@ -43,8 +43,14 @@ export const BIZ = {
 export const TRIAL_DAYS = 2;
 export const LEGAL_UPDATED = '3 December 2026';
 
-// Mirrors login.msgcrm.in/admin/plans. null = unlimited.
+// Customer plans come from src/data/plans.json, a snapshot of the backend's public plans list
+// (GET https://loginapi.msgcrm.in/api/public/plans). Don't edit prices here: change them in
+// login.msgcrm.in/admin/plans and the "Sync plans" GitHub Action refreshes plans.json and redeploys.
+// To refresh by hand: `npm run sync:plans`. null = unlimited.
+import plansData from './data/plans.json';
+
 export type Plan = {
+  slug: string;
   name: string;
   price: number; // monthly, before GST
   yearly: number | null; // yearly price before GST (null = no yearly option)
@@ -54,28 +60,43 @@ export type Plan = {
   features: string[];
 };
 
-export const PLAN_FEATURES = ['Developer API', 'Webhooks', 'Chatbot', 'Flow builder', 'AI features', 'Group tools', 'CRM pipeline'];
+// Website-only extras, keyed by plan slug (marketing text and the "Most popular" badge).
+const PLAN_EXTRAS: Record<string, { blurb: string; featured?: boolean }> = {
+  starter: { blurb: 'For small teams getting started with WhatsApp sales and support.' },
+  premium: { blurb: 'Unlimited messages, contacts and campaigns for growing businesses.', featured: true },
+};
 
-export const PLANS: Plan[] = [
-  {
-    name: 'Starter',
-    price: 599,
-    yearly: 3999,
-    blurb: 'For small teams getting started with WhatsApp sales and support.',
-    featured: false,
-    limits: { numbers: 2, messages: 10000, contacts: 10000, storageMb: 250, team: 2, campaigns: 100, flows: 10, apiCalls: 15000, aiTokens: null },
-    features: PLAN_FEATURES,
-  },
-  {
-    name: 'Premium',
-    price: 799,
-    yearly: 5999,
-    blurb: 'Unlimited messages, contacts and campaigns for growing businesses.',
-    featured: true,
-    limits: { numbers: 5, messages: null, contacts: null, storageMb: null, team: 5, campaigns: null, flows: null, apiCalls: null, aiTokens: null },
-    features: PLAN_FEATURES,
-  },
+// Backend feature keys -> labels shown on the site (in this order). White-label is for partners, not shown here.
+const FEATURE_LABELS: [string, string][] = [
+  ['developer_api', 'Developer API'], ['webhooks', 'Webhooks'], ['chatbot', 'Chatbot'], ['flow_builder', 'Flow builder'],
+  ['ai_features', 'AI features'], ['group_tools', 'Group tools'], ['crm_pipeline', 'CRM pipeline'],
 ];
+
+type RawPlan = (typeof plansData.plans)[number];
+const toPlan = (r: RawPlan): Plan => {
+  const l = r.limits as Record<string, number | null>;
+  const f = r.features as Record<string, boolean>;
+  const extra = PLAN_EXTRAS[r.slug] ?? { blurb: '' };
+  return {
+    slug: r.slug,
+    name: r.name.replace(/\s+plan$/i, ''),
+    price: r.price_monthly,
+    yearly: r.price_yearly ?? null,
+    blurb: extra.blurb,
+    featured: !!extra.featured,
+    limits: {
+      numbers: l.numbers, messages: l.messages_per_month, contacts: l.contacts, storageMb: l.storage_mb,
+      team: l.team_members, campaigns: l.campaigns_per_month, flows: l.chatbot_flows,
+      apiCalls: l.api_calls_per_month, aiTokens: l.ai_tokens_per_month,
+    },
+    features: FEATURE_LABELS.filter(([k]) => f[k]).map(([, label]) => label),
+  };
+};
+
+export const PLANS: Plan[] = [...plansData.plans].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0) || a.price_monthly - b.price_monthly).map(toPlan);
+
+/** Features every plan has (shown as "Both plans: ..."). */
+export const PLAN_FEATURES = PLANS.length ? PLANS[0].features.filter((x) => PLANS.every((p) => p.features.includes(x))) : [];
 
 // ---------- Ads, lead forms and tracking ----------
 export const ADS = {
