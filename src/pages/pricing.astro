@@ -2,17 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Pricing from '../components/Pricing.astro';
 import Cta from '../components/Cta.astro';
-import { TRIAL_DAYS, BIZ } from '../config';
+import { TRIAL_DAYS, BIZ, PLANS } from '../config';
+const [s, p] = PLANS;
 const faqs = [
   ['Is there a free trial?', `Yes. Every new business gets one ${TRIAL_DAYS}-day free trial with full access to MsgCRM. No credit card is needed.`],
+  ['Can I pay yearly?', 'Yes. Switch the pricing above to Yearly to see the yearly price. Paying for a year at once costs much less than paying monthly for 12 months.'],
   ['Can I switch plans later?', 'Yes. Upgrade or downgrade from your dashboard at any time. Changes apply from your next billing cycle.'],
   ['Is GST included?', 'No. Prices are shown before GST. GST at the applicable rate is added at checkout and shown on your GST invoice.'],
   ['How can I pay?', 'Cards, UPI, net banking and wallets through Razorpay. Corporate billing is available for larger teams.'],
-  ['Is there a contract or lock-in?', 'No. Plans are billed monthly and you can cancel any time before your next renewal.'],
+  ['Is there a contract or lock-in?', 'No. Pay monthly and cancel any time before your next renewal, or pay yearly and save more. Either way there is no long contract.'],
   ['Do you offer refunds?', 'Subscription payments are non-refundable, which is why we offer a free trial first. See our Cancellation & Refund Policy for the exceptions.'],
 ];
 ---
-<Base title="Pricing" description={`MsgCRM pricing: Starter at ₹599/month and Premium at ₹799/month (+ GST) with unlimited messages. ${TRIAL_DAYS}-day free trial, no credit card.`} path="/pricing">
+<Base title="Pricing" description={`MsgCRM pricing: Starter at ₹${s.price}/month or ₹${s.yearly}/year, Premium at ₹${p.price}/month or ₹${p.yearly}/year (+ GST) with unlimited messages. ${TRIAL_DAYS}-day free trial, no credit card.`} path="/pricing">
   <section class="page-hero">
     <div class="wrap center">
       <span class="eyebrow">Pricing</span>

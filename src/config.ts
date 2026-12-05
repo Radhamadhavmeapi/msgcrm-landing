@@ -46,7 +46,8 @@ export const LEGAL_UPDATED = '3 December 2026';
 // Mirrors login.msgcrm.in/admin/plans. null = unlimited.
 export type Plan = {
   name: string;
-  price: number;
+  price: number; // monthly, before GST
+  yearly: number | null; // yearly price before GST (null = no yearly option)
   blurb: string;
   featured: boolean;
   limits: { numbers: number | null; messages: number | null; contacts: number | null; storageMb: number | null; team: number | null; campaigns: number | null; flows: number | null; apiCalls: number | null; aiTokens: number | null };
@@ -59,14 +60,16 @@ export const PLANS: Plan[] = [
   {
     name: 'Starter',
     price: 599,
+    yearly: 3999,
     blurb: 'For small teams getting started with WhatsApp sales and support.',
     featured: false,
-    limits: { numbers: 2, messages: 10000, contacts: 10000, storageMb: null, team: 2, campaigns: 100, flows: 10, apiCalls: 10000, aiTokens: null },
+    limits: { numbers: 2, messages: 10000, contacts: 10000, storageMb: 250, team: 2, campaigns: 100, flows: 10, apiCalls: 15000, aiTokens: null },
     features: PLAN_FEATURES,
   },
   {
     name: 'Premium',
     price: 799,
+    yearly: 5999,
     blurb: 'Unlimited messages, contacts and campaigns for growing businesses.',
     featured: true,
     limits: { numbers: 5, messages: null, contacts: null, storageMb: null, team: 5, campaigns: null, flows: null, apiCalls: null, aiTokens: null },

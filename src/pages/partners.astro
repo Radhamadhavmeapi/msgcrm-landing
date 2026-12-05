@@ -191,7 +191,7 @@ const faqLd = {
         {CUSTOMER_PLANS.map((c) => (
           <div class="card">
             <h3>{c.name}</h3>
-            <p class="fee">{inr(c.price)} <small>/month list price</small></p>
+            <p class="fee">{inr(c.price)} <small>/month list price{c.yearly ? ` · or ${inr(c.yearly)}/year` : ''}</small></p>
             <dl>
               <dt>WhatsApp numbers</dt><dd>{fmt(c.limits.numbers)}</dd>
               <dt>Team members</dt><dd>{fmt(c.limits.team)}</dd>

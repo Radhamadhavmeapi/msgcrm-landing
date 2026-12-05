@@ -5,6 +5,7 @@ import LeadForm from '../components/LeadForm.astro';
 import ProductShot from '../components/ProductShot.astro';
 import { ADS, PLANS, TRIAL_DAYS } from '../config';
 const lowest = Math.min(...PLANS.map((p) => p.price));
+const lowestYear = Math.min(...PLANS.map((p) => p.yearly ?? Infinity)).toLocaleString('en-IN');
 const benefits: [string, string, string][] = [
   ['receipt', 'No per-message fees', 'One simple monthly price. Send campaigns and follow-ups without paying for each message.'],
   ['zap', 'Set up in 2 minutes', 'Create your account, connect your number with Linked Devices (scan a QR code & done) and start sending. No developers needed.'],
@@ -12,7 +13,7 @@ const benefits: [string, string, string][] = [
 ];
 const faqs: [string, string][] = [
   ['What happens after I book a demo?', 'You get our simple step-by-step guides straight away. Create your free account and follow them to set up MsgCRM yourself in about 15 minutes. If you get stuck, message us on WhatsApp (10am–7pm, Mon–Sat) and our team will guide you.'],
-  ['How much does MsgCRM cost?', `Plans start at ₹${lowest}/month + GST, billed monthly. There are no per-message fees and no long contract.`],
+  ['How much does MsgCRM cost?', `Plans start at ₹${lowest}/month + GST, or ₹${lowestYear}/year if you pay yearly. There are no per-message fees and no long contract.`],
   ['Can I try it before paying?', `Yes. Every account starts with a ${TRIAL_DAYS}-day free trial with full access. No credit card is needed.`],
   ['Do I need to change my number or install anything?', 'No. You keep your existing number and use MsgCRM in your browser on desktop or mobile.'],
 ];
