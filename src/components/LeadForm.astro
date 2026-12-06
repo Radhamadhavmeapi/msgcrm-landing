@@ -89,6 +89,11 @@ const siteKey = ADS.turnstileSiteKey.trim();
 
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
 
+  <div class="consent">
+    <label class="agree-label"><input type="checkbox" name="whatsapp_consent" checked /> <span>Send me setup help and updates on WhatsApp</span></label>
+    <small>Reply STOP anytime to opt out.</small>
+  </div>
+
   <p class="form-error" role="alert" hidden></p>
   <button class="btn btn-primary submit" type="submit">{submitLabel}</button>
   <p class="hint">By submitting, you agree to be contacted about MsgCRM. See our <a href="/privacy">Privacy Policy</a>.</p>
@@ -112,6 +117,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
   .lead-form .check input { width: auto; accent-color: var(--green); }
   .lead-form .agree-label { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
   .lead-form .agree-label input { width: 20px; height: 20px; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--green); }
+  .lead-form .consent small { display: block; margin: 4px 0 0 30px; font-size: .8rem; color: var(--muted); }
   .lead-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .lead-form .form-error { background: #fef3f2; border: 1px solid #fecdca; color: #b42318; border-radius: 10px; padding: 12px 14px; margin: 0; font-size: .92rem; }
   .lead-form .submit { width: 100%; padding: 15px; font-size: 1.02rem; }
@@ -185,7 +191,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
 
       const fields: Record<string, unknown> = {};
       fd.forEach((v, k) => {
-        if (k === 'company_fax' || k === 'cf-turnstile-response' || k === 'agree') return;
+        if (k === 'company_fax' || k === 'cf-turnstile-response' || k === 'agree' || k === 'whatsapp_consent') return;
         if (k === 'automate' || k === 'services') ((fields[k] ||= []) as string[]).push(String(v));
         else fields[k] = String(v).trim();
       });
@@ -210,6 +216,7 @@ const siteKey = ADS.turnstileSiteKey.trim();
         landing_page: attr.landing_page || '', referrer: attr.first_referrer || document.referrer || '',
         page_url: location.href, event_id: eventId,
         turnstile_token: token,
+        whatsapp_consent: !!form.querySelector<HTMLInputElement>('[name="whatsapp_consent"]')?.checked,
       };
 
       btn.disabled = true; btn.textContent = 'Sending…';
