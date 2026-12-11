@@ -4,6 +4,7 @@
 export const URLS = {
   appSignup: 'https://login.msgcrm.in/register',
   appLogin: 'https://login.msgcrm.in/login',
+  app: 'https://login.msgcrm.in/app', // install page for the phone app (Android APK + iPhone home-screen app)
   helpCentre: 'https://login.msgcrm.in/docs',
   apiDocs: 'https://login.msgcrm.in/docs/api', // full API reference
   developers: '/developers', // our own API overview page

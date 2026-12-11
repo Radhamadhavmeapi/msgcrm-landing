@@ -244,6 +244,48 @@ const qr = Array.from({ length: 81 }, (_, i) => {
     .final p { color: #c9d6d0; max-width: 56ch; margin-inline: auto; }
     .final .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
 
+    /* Get the app */
+    .app-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .app-copy h2 { margin: 0 0 10px; }
+    .app-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+    .app-btn { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px; border-radius: 14px; background: var(--deep); color: #fff; text-decoration: none;
+      border: 1px solid var(--deep); transition: transform .2s ease, background .2s ease; }
+    .app-btn:hover { transform: translateY(-2px); background: var(--deep-2); }
+    .app-btn :global(svg) { color: var(--lime); flex: none; }
+    .app-btn span { display: grid; font: 700 1.05rem/1.15 var(--font-head); }
+    .app-btn small { font: 500 .74rem/1.2 var(--font-body); color: #a9bcb3; }
+    .app-btn.alt { background: #fff; color: var(--ink); border-color: var(--line); }
+    .app-btn.alt :global(svg) { color: var(--green); }
+    .app-btn.alt small { color: var(--muted); }
+    .app-btn.alt:hover { border-color: var(--green); background: #fff; }
+    .app-qr { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 14px; width: fit-content; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .app-qr img { display: block; border-radius: 8px; }
+    .app-qr p { margin: 0; max-width: 220px; font-size: .9rem; color: var(--muted); }
+    .app-qr strong { display: block; color: var(--ink); }
+    .app-phone { display: grid; place-items: center; }
+    .aph { position: relative; width: 270px; padding: 34px 14px 14px; border-radius: 40px; background: #fff; border: 10px solid var(--deep); box-shadow: 0 30px 70px rgba(10,31,26,.28); font-size: .8rem; color: var(--ink); }
+    .aph-notch { position: absolute; top: 8px; left: 50%; width: 76px; height: 18px; margin-left: -38px; border-radius: 12px; background: var(--deep); }
+    .aph-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .aph-top b { font: 700 1rem var(--font-head); flex: 1; }
+    .aph-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(142,229,0,.25); }
+    .aph-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .aph-stats div { padding: 10px; border-radius: 12px; background: var(--mint); }
+    .aph-stats small { display: block; color: var(--muted); font-size: .68rem; }
+    .aph-stats b { font: 800 1.1rem var(--font-head); color: var(--green-600); }
+    .aph-label { margin: 14px 0 6px; font-weight: 700; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .aph-chat { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .aph-chat em { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--deep); color: var(--lime); font-style: normal; font-weight: 700; font-size: .7rem; }
+    .aph-chat p { margin: 0; flex: 1; min-width: 0; display: grid; }
+    .aph-chat small { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .aph-chat u { text-decoration: none; background: var(--green); color: #fff; border-radius: 999px; font-size: .68rem; padding: 2px 7px; font-weight: 700; }
+    .aph-tabs { display: flex; justify-content: space-between; margin-top: 12px; padding: 8px 6px 0; font-size: .72rem; color: var(--muted); }
+    .aph-tabs .on { color: var(--green-600); font-weight: 700; }
+    @media (max-width: 860px) {
+      .app-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .app-btns { justify-content: center; }
+      .app-qr { display: none; }
+    }
+    @media (max-width: 420px) { .app-btn { flex: 1 1 100%; justify-content: center; } }
     @media (prefers-reduced-motion: reduce) {
       .hero .blob, .phone, .float, .pill i, .track, .wire, .qrbox::after, .typing span { animation: none !important; }
       .m, .float { opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -384,6 +426,48 @@ const qr = Array.from({ length: 81 }, (_, i) => {
         ))}
       </div>
       <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features">See all features <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <!-- ================= GET THE APP ================= -->
+  <section class="section soft app-sec">
+    <div class="wrap app-grid">
+      <div class="app-copy rv">
+        <span class="eyebrow">Get the MsgCRM app</span>
+        <h2>MsgCRM on your phone</h2>
+        <p class="lead">Reply to customers, run campaigns and manage chats on the go.</p>
+        <div class="app-btns">
+          <a class="app-btn" href={`${URLS.app}#android`}>
+            <Icon name="download" size={22} />
+            <span><small>Download for</small>Android</span>
+          </a>
+          <a class="app-btn alt" href={`${URLS.app}#iphone`}>
+            <Icon name="android" size={22} />
+            <span><small>Add to</small>iPhone</span>
+          </a>
+        </div>
+        <div class="app-qr">
+          <img src="/app-qr.svg" width="112" height="112" alt="QR code to open login.msgcrm.in/app" loading="lazy" />
+          <p><strong>On a computer?</strong> Scan with your phone camera to get the app.</p>
+        </div>
+      </div>
+      <div class="app-phone rv" aria-hidden="true">
+        <div class="aph">
+          <div class="aph-notch"></div>
+          <div class="aph-top"><img src="/favicon.svg" alt="" width="22" height="22" /><b>Dashboard</b><span class="aph-dot"></span></div>
+          <div class="aph-stats">
+            <div><small>New chats</small><b>24</b></div>
+            <div><small>Campaign sent</small><b>1,240</b></div>
+            <div><small>Replied by bot</small><b>86%</b></div>
+            <div><small>Deals won</small><b>₹38k</b></div>
+          </div>
+          <div class="aph-label">Recent chats</div>
+          <div class="aph-chat"><em>PS</em><p><b>Priya Shah</b><small>Is size M available?</small></p><u>2</u></div>
+          <div class="aph-chat"><em>AK</em><p><b>Aarav K.</b><small>Thanks, received! ✓✓</small></p></div>
+          <div class="aph-chat"><em>NJ</em><p><b>Neha Joshi</b><small>Booked for Friday</small></p></div>
+          <div class="aph-tabs"><span class="on">Chats</span><span>Campaigns</span><span>Contacts</span></div>
+        </div>
+      </div>
     </div>
   </section>
 

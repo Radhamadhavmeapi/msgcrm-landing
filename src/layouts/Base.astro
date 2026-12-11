@@ -24,6 +24,7 @@ const nav = [
   { href: URLS.developers, label: 'Developers' },
   { href: URLS.helpCentre, label: 'Docs' },
   { href: URLS.support, label: 'Contact' },
+  { href: URLS.app, label: 'Get the app' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -119,6 +120,8 @@ const year = new Date().getFullYear();
             <li><a href="/partners">Partners</a></li>
             <li><a href={URLS.developers}>Developers &amp; API</a></li>
             <li><a href={URLS.appSignup}>Start free trial</a></li>
+            <li><a href={`${URLS.app}#android`}>Android app</a></li>
+            <li><a href={`${URLS.app}#iphone`}>iPhone app</a></li>
             <li><a href="/about">About us</a></li>
           </ul>
         </div>

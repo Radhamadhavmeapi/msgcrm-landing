@@ -79,6 +79,12 @@ p { margin: 0 0 1em; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--green); }
 .nav-cta { display: flex; gap: 10px; align-items: center; }
 .nav-cta .btn { padding: 10px 18px; font-size: .92rem; }
+.nav-links a, .nav-cta .btn { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: .9rem; }
+  .nav-cta .btn { padding: 9px 14px; }
+}
 .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
 .nav-links .mobile-only { display: none; }
 .nav-links.open .mobile-only { display: inline-flex; }
