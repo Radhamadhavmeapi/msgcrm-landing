@@ -10,8 +10,13 @@ for attempt in 1 2 3 4; do
   npm ci --no-audit --no-fund
   npm run deploy:branch
   git fetch -q origin main
-  if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && git push origin deploy; then exit 0; fi
+  if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; then
+    # No local deploy branch means the build is the same as what is already published.
+    if ! git rev-parse -q --verify refs/heads/deploy >/dev/null; then echo "Nothing new to publish"; exit 0; fi
+    if git push origin deploy; then exit 0; fi
+  fi
   echo "main or deploy changed during the build (attempt $attempt), starting again"
-  git update-ref -d refs/heads/deploy
+  git update-ref -d refs/heads/deploy || true
+  git fetch -q origin deploy
 done
 echo "::error::Could not deploy after 4 attempts"; exit 1

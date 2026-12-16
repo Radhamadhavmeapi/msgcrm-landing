@@ -12,8 +12,9 @@ export interface Episode {
   description: string;
   transcript: string;
   cover: string;
+  // The player on the page: exactly one of these is set (or neither). The API's video_source decides.
   video: string; // MP4
-  youtubeId: string; // played on the page while there is no MP4
+  youtubeId: string;
   industries: string[];
   features: string[];
   publishedAt: string; // ISO, '' when unknown
@@ -73,6 +74,11 @@ function normalise(r: Raw): Episode {
   const title = cleanTitle(text(first(r, 'title', 'name')));
   if (!/^[a-z0-9][a-z0-9_-]*$/i.test(slug) || !title) throw new Error(`[episodes] Episode without a valid slug or title. Fields received: ${Object.keys(r).join(', ')}`);
   const date = new Date(r.published_at ?? NaN);
+  // video_source: "mp4" | "youtube". Without it (or if that video is missing) use the MP4 if there is one, else YouTube.
+  const mp4 = url(r.video_url);
+  const yt = ytId(url(r.youtube_url)) || ytId(mp4);
+  const isMp4 = !!mp4 && !ytId(mp4);
+  const useYoutube = !!yt && (String(r.video_source ?? '').toLowerCase() === 'youtube' || !isMp4);
   const ep: Episode = {
     slug, title,
     label: text(r.label) || (r.episode_no ? `EP ${r.episode_no}` : ''),
@@ -80,19 +86,19 @@ function normalise(r: Raw): Episode {
     description: cleanDesc(text(r.description)),
     transcript: text(r.transcript),
     cover: url(r.cover_url),
-    video: url(r.video_url),
-    youtubeId: ytId(url(r.youtube_url)),
+    video: !useYoutube && isMp4 ? mp4 : '',
+    youtubeId: useYoutube ? yt : '',
     industries: labels(r.industry),
     features: labels(r.feature),
     publishedAt: isNaN(+date) ? '' : date.toISOString(),
     duration: seconds(r.duration_sec),
     links: {
       instagram: url(r.instagram_url),
-      youtube: url(r.youtube_url),
+      youtube: url(r.youtube_url) || (yt ? `https://www.youtube.com/watch?v=${yt}` : ''),
       facebook: url(r.facebook_url),
     },
   };
-  const missing = (['cover', 'video', 'description', 'transcript', 'publishedAt'] as const).filter((k) => !ep[k]);
+  const missing = (['cover', 'video', 'description', 'transcript', 'publishedAt'] as const).filter((k) => !ep[k] && !(k === 'video' && ep.youtubeId));
   if (missing.length) console.log(`[episodes] ${ep.label || slug}: no ${missing.join(', ')}`);
   return ep;
 }
