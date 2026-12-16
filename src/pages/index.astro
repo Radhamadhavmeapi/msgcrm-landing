@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Pricing from '../components/Pricing.astro';
+import EpisodesSection from '../components/EpisodesSection.astro';
 import { URLS, TRIAL_DAYS, PLANS } from '../config';
 
 const lowest = Math.min(...PLANS.map((p) => p.price));
@@ -428,6 +429,9 @@ const qr = Array.from({ length: 81 }, (_, i) => {
       <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features">See all features <Icon name="arrow" size={18} /></a></p>
     </div>
   </section>
+
+  <!-- ================= EPISODES (hidden until one is published) ================= -->
+  <EpisodesSection />
 
   <!-- ================= GET THE APP ================= -->
   <section class="section soft app-sec">

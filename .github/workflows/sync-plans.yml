@@ -54,8 +54,4 @@ jobs:
 
       - name: Build and push the deploy branch
         if: steps.sync.outputs.changed == 'true' || inputs.force_deploy
-        run: |
-          npm ci
-          git fetch origin deploy:deploy || true
-          npm run deploy:branch
-          git push origin deploy
+        run: sh scripts/ci-deploy.sh

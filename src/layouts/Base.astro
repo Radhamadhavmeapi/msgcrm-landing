@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import WhatsAppChat from '../components/WhatsAppChat.astro';
 import Tracking from '../components/Tracking.astro';
+import SocialIcons from '../components/SocialIcons.astro';
 import { BIZ, URLS } from '../config';
 
 interface Props {
@@ -13,8 +14,11 @@ interface Props {
   viewContent?: string;
   /** Use the plain chat icon (ad landing pages) even with the full header. */
   genericChat?: boolean;
+  /** Open Graph overrides (absolute image URL). */
+  ogImage?: string;
+  ogType?: string;
 }
-const { title, description, path, noindex = false, minimal, viewContent, genericChat = false } = Astro.props;
+const { title, description, path, noindex = false, minimal, viewContent, genericChat = false, ogImage = `${BIZ.site}/og.png`, ogType = 'website' } = Astro.props;
 const canonical = `${BIZ.site}${path}`;
 const fullTitle = path === '/' ? title : `${title} | MsgCRM`;
 const nav = [
@@ -42,12 +46,12 @@ const year = new Date().getFullYear();
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="MsgCRM" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={`${BIZ.site}/og.png`} />
+  <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,6 +115,7 @@ const year = new Date().getFullYear();
             <a href={`mailto:${BIZ.email}`}>{BIZ.email}</a><br />
             {BIZ.hours}
           </p>
+          <SocialIcons />
         </div>
         <div>
           <h4>Product</h4>

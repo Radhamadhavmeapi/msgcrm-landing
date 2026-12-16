@@ -1,0 +1,70 @@
+---
+// Home page: latest 12 episodes. Renders nothing while no episode is published.
+import EpisodeCard from './EpisodeCard.astro';
+import Icon from './Icon.astro';
+import { EPISODES } from '../data/episodes';
+import { SOCIAL } from '../config';
+const latest = EPISODES.filter((e) => e.onHome).slice(0, 12);
+---
+{latest.length > 0 && (
+  <section class="section eps" id="episodes" aria-labelledby="eps-title">
+    <div class="wrap">
+      <div class="eps-head">
+        <div>
+          <span class="eyebrow">MSGCRM SOLUTIONS</span>
+          <h2 id="eps-title">One business problem solved every day</h2>
+          <p class="lead">Short videos: a real problem, and how WhatsApp fixes it with MsgCRM.</p>
+        </div>
+        <div class="eps-nav" hidden>
+          <button type="button" data-dir="-1" aria-label="Previous episodes"><Icon name="arrow" size={20} /></button>
+          <button type="button" data-dir="1" aria-label="More episodes"><Icon name="arrow" size={20} /></button>
+        </div>
+      </div>
+      <ul class="eps-track">{latest.map((ep) => <li><EpisodeCard ep={ep} /></li>)}</ul>
+      <div class="eps-btns">
+        <a class="btn btn-primary" href="/episodes">See all episodes</a>
+        <a class="btn btn-ghost" href={SOCIAL.instagram} target="_blank" rel="noopener">Follow on Instagram</a>
+        <a class="btn btn-ghost" href={SOCIAL.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
+        <a class="btn btn-ghost" href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook page</a>
+      </div>
+    </div>
+  </section>
+)}
+<script>
+  const track = document.querySelector<HTMLElement>('.eps-track');
+  const nav = document.querySelector<HTMLElement>('.eps-nav');
+  if (track && nav) {
+    const btns = nav.querySelectorAll<HTMLButtonElement>('button');
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      nav.hidden = max < 8;
+      btns[0].disabled = track.scrollLeft < 8;
+      btns[1].disabled = track.scrollLeft > max - 8;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => track.scrollBy({
+      left: Number(b.dataset.dir) * track.clientWidth * 0.8,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+</script>
+<style>
+  .eps-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .eps-nav { display: flex; gap: 10px; }
+  .eps-nav[hidden] { display: none; }
+  .eps-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .eps-nav button:first-child :global(svg) { transform: rotate(180deg); }
+  .eps-nav button:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+  .eps-nav button:disabled { opacity: .4; cursor: default; }
+  .eps-track { display: flex; gap: 20px; list-style: none; margin: 28px -8px 0; padding: 8px 8px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 8px; }
+  .eps-track li { flex: 0 0 220px; scroll-snap-align: start; }
+  .eps-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  @media (max-width: 700px) {
+    .eps-nav { display: none; }
+    .eps-track li { flex-basis: 62vw; max-width: 240px; }
+    .eps-btns { display: grid; grid-template-columns: 1fr; }
+    .eps-btns .btn { justify-content: center; text-align: center; }
+  }
+</style>

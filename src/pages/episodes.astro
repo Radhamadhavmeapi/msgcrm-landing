@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import { EPISODES } from '../data/episodes';
+import { SOCIAL, URLS, TRIAL_DAYS } from '../config';
+const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
+const industries = uniq(EPISODES.flatMap((e) => e.industries));
+const features = uniq(EPISODES.flatMap((e) => e.features));
+const any = EPISODES.length > 0;
+---
+<Base title="Episodes: one business problem solved every day" description="Short videos from MsgCRM: a real business problem, and how WhatsApp fixes it. Browse by industry and feature." path="/episodes" noindex={!any}>
+  <section class="page-hero">
+    <div class="wrap center">
+      <span class="eyebrow">MSGCRM SOLUTIONS</span>
+      <h1>One business problem solved every day</h1>
+      <p class="lead">Short videos: a real problem, and how WhatsApp fixes it with MsgCRM.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      {any ? (<>
+        <form class="ep-filters" id="ep-filters" role="search" aria-label="Filter episodes">
+          <label class="grow">Search<input type="search" name="q" placeholder="Try “orders” or “reminders”" autocomplete="off" /></label>
+          {industries.length > 0 && <label>Industry<select name="industry"><option value="">All industries</option>{industries.map((x) => <option>{x}</option>)}</select></label>}
+          {features.length > 0 && <label>Feature<select name="feature"><option value="">All features</option>{features.map((x) => <option>{x}</option>)}</select></label>}
+        </form>
+        <p class="ep-count" id="ep-count" aria-live="polite">{EPISODES.length} {EPISODES.length === 1 ? 'episode' : 'episodes'}</p>
+        <ul class="ep-grid" id="ep-grid">
+          {EPISODES.map((ep) => (
+            <li data-industry={JSON.stringify(ep.industries)} data-feature={JSON.stringify(ep.features)}
+              data-text={[ep.label, ep.title, ep.description, ...ep.industries, ...ep.features].join(' ').toLowerCase()}><EpisodeCard ep={ep} heading="h2" /></li>
+          ))}
+        </ul>
+        <div class="ep-none center" id="ep-none" hidden><h2>No episodes match</h2><p>Try a different word, or clear the filters.</p><button type="button" class="btn btn-ghost" id="ep-clear">Clear filters</button></div>
+      </>) : (
+        <div class="center">
+          <h2>Coming soon</h2>
+          <p class="lead">The first episodes are on their way. Follow us to see them first.</p>
+          <div class="ep-follow">
+            <a class="btn btn-primary" href={SOCIAL.instagram} target="_blank" rel="noopener">Follow on Instagram</a>
+            <a class="btn btn-ghost" href={SOCIAL.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
+            <a class="btn btn-ghost" href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook page</a>
+          </div>
+          <p style="margin-top:28px"><a href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('ep-filters') as HTMLFormElement | null;
+  if (form) {
+    const items = [...document.querySelectorAll<HTMLElement>('#ep-grid > li')];
+    const count = document.getElementById('ep-count')!;
+    const none = document.getElementById('ep-none')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | null;
+    const names = ['q', 'industry', 'feature'];
+    const apply = () => {
+      const [q, industry, feature] = names.map((n) => field(n)?.value.trim() ?? '');
+      const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const li of items) {
+        const ok = words.every((w) => li.dataset.text!.includes(w))
+          && (!industry || JSON.parse(li.dataset.industry!).includes(industry))
+          && (!feature || JSON.parse(li.dataset.feature!).includes(feature));
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      count.textContent = `${n} ${n === 1 ? 'episode' : 'episodes'}`;
+      none.hidden = n > 0;
+      // Keep the filters in the address, so a filtered list can be shared and other tags (utm, ref) stay.
+      const u = new URL(location.href);
+      names.forEach((k, i) => { const v = [q, industry, feature][i]; if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); });
+      history.replaceState(null, '', u);
+    };
+    const params = new URLSearchParams(location.search);
+    names.forEach((n) => {
+      const el = field(n); const v = params.get(n);
+      if (el && v) { el.value = v; if (el.value !== v) el.value = ''; }
+    });
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+    document.getElementById('ep-clear')!.addEventListener('click', () => { names.forEach((n) => { const el = field(n); if (el) el.value = ''; }); apply(); field('q')?.focus(); });
+    if (names.some((n) => params.get(n))) apply();
+  }
+</script>
+<style>
+  .ep-filters { display: flex; flex-wrap: wrap; gap: 14px; }
+  .ep-filters label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; flex: 1 1 190px; min-width: 0; }
+  .ep-filters .grow { flex: 2 1 280px; }
+  .ep-filters input, .ep-filters select { width: 100%; min-width: 0; font: 400 1rem var(--font-body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .ep-count { color: var(--muted); margin: 18px 0; }
+  .ep-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 32px 22px; }
+  .ep-grid li[hidden], .ep-none[hidden] { display: none; }
+  .ep-none { padding: 40px 0; }
+  .ep-follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+  @media (max-width: 560px) { .ep-grid { grid-template-columns: 1fr 1fr; gap: 26px 14px; } }
+</style>

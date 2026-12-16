@@ -1,0 +1,36 @@
+# Rebuilds and publishes the site when the backend sends an "episodes-updated" event
+# (an episode was published, changed or removed), or by hand from the Actions tab.
+# Episodes are read from https://loginapi.msgcrm.in/api/public/episodes during the build.
+# If that can't be read, the run fails and the live site stays as it is.
+name: Update episodes
+
+on:
+  repository_dispatch:
+    types: [episodes-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time; a newer event waits and then builds the latest data.
+concurrency:
+  group: update-episodes
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and push the deploy branch
+        run: sh scripts/ci-deploy.sh

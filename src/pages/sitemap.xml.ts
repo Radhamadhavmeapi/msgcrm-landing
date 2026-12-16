@@ -1,4 +1,7 @@
-const pages = ['/', '/features', '/pricing', '/demo', '/partners', '/partner-agreement', '/developers', '/about', '/contact', '/privacy', '/terms', '/cancellation-refund-policy', '/shipping-policy'];
+import { EPISODES } from '../data/episodes';
+
+const pages = ['/', '/features', '/pricing', '/demo', '/partners', '/partner-agreement', '/developers', '/about', '/contact', '/privacy', '/terms', '/cancellation-refund-policy', '/shipping-policy',
+  ...(EPISODES.length ? ['/episodes', ...EPISODES.map((e) => `/episodes/${e.slug}`)] : [])];
 
 export function GET() {
   const urls = pages

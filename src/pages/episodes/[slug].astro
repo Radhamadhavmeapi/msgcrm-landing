@@ -1,0 +1,154 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { EPISODES, EPISODE_REDIRECTS, FALLBACK_COVER, type Episode } from '../../data/episodes';
+import { BIZ, SOCIAL, URLS, TRIAL_DAYS } from '../../config';
+
+export function getStaticPaths() {
+  return [
+    // Newest first: the one before in the list is the newer (next) episode.
+    ...EPISODES.map((ep, i) => ({ params: { slug: ep.slug }, props: { ep, next: EPISODES[i - 1], prev: EPISODES[i + 1], to: '' } })),
+    ...EPISODE_REDIRECTS.map((r) => ({ params: { slug: r.from }, props: { to: r.to } })),
+  ];
+}
+interface Props { ep: Episode; next?: Episode; prev?: Episode; to?: string }
+const { ep, next, prev, to } = Astro.props as Props;
+if (to) return Astro.redirect(`/episodes/${to}`, 301);
+
+const path = `/episodes/${ep.slug}`;
+const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
+const desc = clip((ep.description || `${ep.title}. A short MsgCRM video: a real business problem, and how WhatsApp fixes it.`).replace(/\s+/g, ' '), 158);
+const paras = (s: string) => s.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+const date = ep.publishedAt && new Date(ep.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const watch = [
+  ['Instagram', ep.links.instagram || SOCIAL.instagram],
+  ['YouTube', ep.links.youtube || SOCIAL.youtube],
+  ['Facebook', ep.links.facebook || SOCIAL.facebook],
+];
+const ld = ep.cover && ep.publishedAt && {
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: ep.title, description: ep.description || desc, thumbnailUrl: [ep.cover], uploadDate: ep.publishedAt,
+  url: `${BIZ.site}${path}`,
+  ...(ep.video && { contentUrl: ep.video }),
+  ...(ep.youtubeId && { embedUrl: `https://www.youtube.com/embed/${ep.youtubeId}` }),
+  ...(ep.duration && { duration: `PT${ep.duration}S` }),
+  ...(ep.transcript && { transcript: ep.transcript }),
+  publisher: { '@type': 'Organization', name: 'MsgCRM', url: BIZ.site, logo: { '@type': 'ImageObject', url: `${BIZ.site}/icon-512.png` } },
+};
+// Plain text with clickable links (split keeps the URLs at odd positions; Astro escapes the rest).
+const parts = (s: string) => s.split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/);
+const q = (k: string, v: string) => `/episodes?${k}=${encodeURIComponent(v)}`;
+---
+<Base title={ep.title} description={desc} path={path} ogImage={ep.cover || undefined} ogType="video.other">
+  <Fragment slot="head">
+    {ep.video && <meta property="og:video" content={ep.video} />}
+    {ep.video && <meta property="og:video:type" content="video/mp4" />}
+    {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+  </Fragment>
+  <article class="section ep">
+    <div class="wrap">
+      <p class="crumb"><a href="/episodes">All episodes</a></p>
+      <div class="ep-main">
+        <div class="player" id="player">
+          {ep.video ? (<>
+            <video src={ep.video} poster={ep.cover || FALLBACK_COVER} muted loop playsinline preload="metadata" aria-label={ep.title}></video>
+            <button type="button" class="sound" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg><span>Tap for sound</span></button>
+            <noscript><a class="sound" href={ep.video}>Play video</a></noscript>
+          </>) : ep.youtubeId ? (<>
+            <a class="yt" href={ep.links.youtube} data-yt={ep.youtubeId} data-title={ep.title} target="_blank" rel="noopener">
+              <img src={ep.cover || FALLBACK_COVER} alt="" width="270" height="480" />
+              <span class="sound"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>Play video</span>
+            </a>
+          </>) : (
+            <a href={watch[1][1]} target="_blank" rel="noopener"><img src={ep.cover || FALLBACK_COVER} alt="" width="270" height="480" /><span class="sound">Watch on YouTube</span></a>
+          )}
+        </div>
+        <div class="ep-info">
+          {(ep.label || date) && <p class="ep-top">{ep.label && <b>{ep.label}</b>}{date && <time datetime={ep.publishedAt}>{date}</time>}</p>}
+          <h1>{ep.title}</h1>
+          <div class="chips">
+            {ep.industries.map((x) => <a href={q('industry', x)}>{x}</a>)}
+            {ep.features.map((x) => <a href={q('feature', x)}>{x}</a>)}
+          </div>
+          {paras(ep.description).map((p) => <p class="ep-desc">{parts(p).map((x, i) => (i % 2 ? <a href={x}>{x.replace(/^https?:\/\/(www\.)?/, '')}</a> : x))}</p>)}
+          <a class="btn btn-primary" href={URLS.appSignup}>Start {TRIAL_DAYS}-day free trial <Icon name="arrow" size={18} /></a>
+          <p class="watch"><span>Also on</span>{watch.map(([l, h]) => <a href={h} target="_blank" rel="noopener">{l}</a>)}</p>
+          {ep.transcript && (<details class="script" open><summary>Transcript</summary>{paras(ep.transcript).map((p) => <p>{p}</p>)}</details>)}
+        </div>
+      </div>
+      {(prev || next) && (
+        <nav class="pn" aria-label="More episodes">
+          {prev ? <a href={`/episodes/${prev.slug}`} rel="prev"><small>Previous episode</small><b>{prev.title}</b></a> : <span />}
+          {next ? <a class="r" href={`/episodes/${next.slug}`} rel="next"><small>Next episode</small><b>{next.title}</b></a> : <span />}
+        </nav>
+      )}
+    </div>
+  </article>
+</Base>
+<script>
+  const box = document.getElementById('player');
+  // No MP4 yet: load the YouTube player only when the visitor asks for it.
+  const yt = box?.querySelector<HTMLAnchorElement>('a[data-yt]');
+  yt?.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    f.title = yt.dataset.title || 'Episode video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    yt.replaceWith(f);
+    f.focus();
+  });
+  const video = box?.querySelector('video');
+  const btn = box?.querySelector<HTMLButtonElement>('button.sound');
+  if (video && btn) {
+    btn.hidden = false;
+    const label = btn.querySelector('span')!;
+    // Silent preview, unless the visitor prefers less motion. If autoplay is refused, the button starts the video.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) label.textContent = 'Play video';
+    else video.play().catch(() => { if (video.muted) label.textContent = 'Play video'; });
+    const start = () => {
+      if (btn.hidden) return;
+      btn.hidden = true;
+      video.muted = false; video.loop = false; video.controls = true; video.currentTime = 0;
+      video.play().catch(() => {});
+      video.focus();
+    };
+    btn.addEventListener('click', start);
+    video.addEventListener('click', start);
+  }
+</script>
+<style>
+  .ep { padding-top: 32px; }
+  .crumb { margin: 0 0 20px; font-size: .95rem; }
+  .ep-main { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .player { position: sticky; top: 92px; aspect-ratio: 9 / 16; max-height: calc(100vh - 175px); width: 100%; border-radius: 22px; overflow: hidden; background: var(--deep); }
+  .player :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  .player video, .player img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .sound { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; border: 0; border-radius: 999px; padding: 12px 20px; background: var(--lime); color: var(--deep); font: 700 .95rem var(--font-body); text-decoration: none; cursor: pointer; }
+  .sound[hidden] { display: none; }
+  .ep-top { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+  .ep-top b { background: var(--lime); color: var(--deep); border-radius: 999px; padding: 5px 11px; font-size: .8rem; }
+  h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); margin: 0 0 16px; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chips a { padding: 7px 13px; border-radius: 999px; background: var(--mint); color: var(--green-600); font-weight: 600; font-size: .86rem; text-decoration: none; }
+  .chips a:hover { text-decoration: underline; }
+  .ep-desc { max-width: 65ch; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .ep-info > .btn { margin-top: 10px; }
+  .watch { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 22px 0 0; }
+  .watch span { color: var(--muted); }
+  .script { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 20px; max-width: 65ch; }
+  .script summary { font: 700 1.1rem var(--font-head); cursor: pointer; }
+  .script p { color: var(--muted); margin: 12px 0 0; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+  .pn a { display: grid; gap: 4px; align-content: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+  .pn a:hover { border-color: var(--green); }
+  .pn small { color: var(--muted); }
+  .pn .r { text-align: right; }
+  @media (max-width: 800px) {
+    .ep-main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .player { position: relative; top: 0; max-height: 72vh; max-width: 340px; margin: 0 auto; }
+  }
+</style>

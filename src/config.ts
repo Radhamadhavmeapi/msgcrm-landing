@@ -16,6 +16,12 @@ export const URLS = {
   email: 'Connect@msgcrm.in',
 };
 
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/msgcrm.in/',
+  youtube: 'https://www.youtube.com/playlist?list=PLC35L9IoDTqOLYnbqbs5Znd1WDQydjG40',
+  facebook: 'https://www.facebook.com/msgcrm.in',
+};
+
 export const waLink = (text: string | null = URLS.whatsappText) =>
   `https://wa.me/${URLS.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 

@@ -1,0 +1,26 @@
+---
+import { FALLBACK_COVER, meta, type Episode } from '../data/episodes';
+interface Props { ep: Episode; heading?: 'h2' | 'h3' }
+const { ep, heading: H = 'h3' } = Astro.props;
+---
+<a class="ep-card" href={`/episodes/${ep.slug}`}>
+  <span class="ep-cover">
+    <img src={ep.cover || FALLBACK_COVER} alt="" width="270" height="480" loading="lazy" decoding="async" />
+    {ep.label && <b class="ep-badge">{ep.label}</b>}
+    <span class="ep-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z" /></svg></span>
+  </span>
+  <H>{ep.title}</H>
+  {meta(ep) && <p>{meta(ep)}</p>}
+</a>
+<style>
+  .ep-card { display: block; color: var(--ink); text-decoration: none; }
+  .ep-cover { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--deep); box-shadow: 0 10px 26px rgba(10,31,26,.14); }
+  .ep-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .ep-card:hover .ep-cover img { transform: scale(1.04); }
+  .ep-badge { position: absolute; bottom: 18px; left: 12px; background: var(--lime); color: var(--deep); font: 700 .76rem/1 var(--font-body); padding: 7px 10px; border-radius: 999px; }
+  .ep-play { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--green); }
+  .ep-card h2, .ep-card h3 { font-size: 1.02rem; line-height: 1.35; margin: 14px 0 4px; overflow-wrap: anywhere; }
+  .ep-card:hover h2, .ep-card:hover h3 { color: var(--green); }
+  .ep-card p { margin: 0; font-size: .88rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .ep-cover img { transition: none; } .ep-card:hover .ep-cover img { transform: none; } }
+</style>
